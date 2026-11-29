@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "version": "0.1.46-rc.5",
+  "date": "2026-11-29",
+  "approvedBy": "项目维护者（用户）",
+  "authorization": "验收通过，可以开始着手后续的合并以及制作发布包了",
+  "testedSourceCommit": "b3cba4f",
+  "testedPluginFiles": {
+    "sample-texts.json": "bc09ac44a13a9f1dafc9d5ded5a41fa1df57853561520c108749ad0545f01b7d",
+    "NotoSansCJKsc-Regular.otf": "2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b",
+    "NotoSansCJKsc-Bold.otf": "c3db0d4817dca38f2c5a7f0f08a6f5fb5b4b9d0d4669297ec32052dc6c3862e1",
+    "OFL.txt": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+    "villain-logos.bytes": "624675b69cbc97cd092e4bf96a7448c0bee2f29ed19d8ba7a23128bed4e5fb7c",
+    "villain-deckbacks.bytes": "0ae834b243d1ea7eef2ee3c731b33725155f429e0e96825c2257c1be839c780d",
+    "SotM2ChinesePrototype.dll": "9c0a48f3b319ed622bd925de8c27b4894471c8367eea09113568980e1370b576",
+    "surface-probe.json": "8a393faca6a8bb23bdbf258268fb83e4fe7108fab5aa0a65996e366f2e2360c2",
+    "hero-art.zip": "2627908d93cb67a7bc9532cab97e61ba06e0f0937de0ddebf869268619813979"
+  },
+  "pureStateVerified": true,
+  "evidence": [
+    {
+      "file": "SotM2-Dynamic-Evidence-20261129-104238-f39e9a.zip",
+      "sha256": "0a3781999b6d95597826e3b989079a9da9731de1a047494a25d2a90251c2aa95",
+      "originalArchive": "SotM2-Dynamic-Evidence-20261129-104238-f39e9a.7z",
+      "originalArchiveSha256": "81a7cfde6542321dc9b849d9e7901cc62aa6e79450ec26c6ccf366eafbd01293",
+      "conversion": "无损重新封装四个文件为ZIP供既有intake导入",
+      "observations": 133,
+      "issues": [],
+      "runtimeWarnings": [],
+      "captureLimitReached": false
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "image(20261129-024142).png",
+      "sha256": "5f23a7a638c1297c731ad0081f7f5c3b9432a6d437858715c1a26973779ca6a5"
+    },
+    {
+      "file": "image(20261129-024144).png",
+      "sha256": "95623003dbc4a22821285aebab7476f3050769c4539b46be50b9d6dc8a7cdc49"
+    },
+    {
+      "file": "image(20261129-024153).png",
+      "sha256": "68778114d2bab823475bcfdb0ac56c6e8ee5057295f1181dca120c8cedf7d82b"
+    },
+    {
+      "file": "image(20261129-024210).png",
+      "sha256": "0d2266f950c65469411828c44d4bb90bd3299d957f30f3da54c15105df9dcae1"
+    }
+  ],
+  "acceptedScenarios": [
+    "hero-art/all-static-fronts",
+    "hero-art/all-deckbacks",
+    "hero-art/reuse",
+    "hero-art/reload"
+  ],
+  "evidenceBoundary": "四场景以用户整批验收确认关闭；四张截图及单份日志不等同12英雄或所有布局、交互逐一观察。日志直接记录3正面、3缩略图和银音秘师大卡背应用。",
+  "scopeBoundary": "基础静态卡面、本轮大卡背和缩略图；首次登场变体、失能面原图、独立动态立绘不在新增替换范围；历史技术待办继续保留。",
+  "playerBuild": "0.1.46以PlayerRelease=true独立构建；移除诊断，不修改已验收显示规则；玩家最终DLL需与rc.5实机证据区分。"
+}

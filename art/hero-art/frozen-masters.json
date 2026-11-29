@@ -1,0 +1,378 @@
+{
+  "version": "frozen-v1.0",
+  "releasePayload": false,
+  "entries": [
+    {
+      "owner": "Legacy",
+      "name": "传承侠",
+      "sprite": "LegacyLogo",
+      "kind": "logo",
+      "file": "masters/LegacyLogo.zh-CN.png",
+      "width": 1000,
+      "height": 512,
+      "sourceSha256": "1eabeb0d6401a412c3bf2884eb87d1b33fbdffca031cdf77bc34dc38a995af4a",
+      "artReview": "frozen-v1.0-approved",
+      "liveStatus": "pending-user-test",
+      "sourceEvidence": {
+        "name": "LegacyLogo",
+        "file": "original-png/LegacyLogo.png",
+        "width": 1000,
+        "height": 512,
+        "alpha_range": [
+          0,
+          255
+        ],
+        "texture_name": "sactx-0-2048x2048-DXT5|BC3-Hero Logos Atlas-a0ed6e39",
+        "texture_path_id": 40,
+        "texture_rect": {
+          "x": 1004.0,
+          "y": 0.0,
+          "width": 1000.0,
+          "height": 512.0
+        },
+        "sha256": "dbf26826d71e6fc28c51f5c61306c015a141a099244410565d02cafe1b56fed3"
+      }
+    },
+    {
+      "owner": "Bunker",
+      "name": "堡垒",
+      "sprite": "BunkerLogo",
+      "kind": "logo",
+      "file": "masters/BunkerLogo.zh-CN.png",
+      "width": 1000,
+      "height": 461,
+      "sourceSha256": "dd89291c890a0c6fd1d9d0a2d76d110b08b938dd698ca046f2a4230de9335ea6",
+      "artReview": "frozen-v1.0-approved",
+      "liveStatus": "pending-user-test",
+      "sourceEvidence": {
+        "name": "BunkerLogo",
+        "file": "original-png/BunkerLogo.png",
+        "width": 1000,
+        "height": 461,
+        "alpha_range": [
+          0,
+          255
+        ],
+        "texture_name": "sactx-0-2048x2048-DXT5|BC3-Hero Logos Atlas-a0ed6e39",
+        "texture_path_id": 40,
+        "texture_rect": {
+          "x": 1004.0,
+          "y": 1001.0,
+          "width": 1000.0,
+          "height": 461.0
+        },
+        "sha256": "431b318c134cc3138fcf4d1cf7aae4dc38de1716f21007c3b66672a1127551ad"
+      }
+    },
+    {
+      "owner": "TheWraith",
+      "name": "幽魂",
+      "sprite": "TheWraithLogo",
+      "kind": "logo",
+      "file": "masters/TheWraithLogo.zh-CN.png",
+      "width": 1000,
+      "height": 448,
+      "sourceSha256": "a8b0ee57732aa6ae189e0dd605458c4c350aaed2166af82ce21fe1c20379d08b",
+      "artReview": "frozen-v1.0-approved",
+      "liveStatus": "pending-user-test",
+      "sourceEvidence": {
+        "name": "TheWraithLogo",
+        "file": "original-png/TheWraithLogo.png",
+        "width": 1000,
+        "height": 448,
+        "alpha_range": [
+          0,
+          255
+        ],
+        "texture_name": "sactx-0-2048x2048-DXT5|BC3-Hero Logos Atlas-a0ed6e39",
+        "texture_path_id": 40,
+        "texture_rect": {
+          "x": 1004.0,
+          "y": 1466.0,
+          "width": 1000.0,
+          "height": 448.0
+        },
+        "sha256": "85d610c7dc1dd377ee87490d3bb73af29e191c1f9050bfa91f96ca13f0e07ac1"
+      }
+    },
+    {
+      "owner": "Tachyon",
+      "name": "快子",
+      "sprite": "TachyonLogo",
+      "kind": "logo",
+      "file": "masters/TachyonLogo.zh-CN.png",
+      "width": 1000,
+      "height": 280,
+      "sourceSha256": "ff000d98c5783478b5988995245b46c5d7fb51beeae96e77fedae3acc2b1e640",
+      "artReview": "frozen-v1.0-approved",
+      "liveStatus": "pending-user-test",
+      "sourceEvidence": {
+        "name": "TachyonLogo",
+        "file": "original-png/TachyonLogo.png",
+        "width": 1000,
+        "height": 280,
+        "alpha_range": [
+          0,
+          255
+        ],
+        "texture_name": "sactx-1-1024x2048-DXT5|BC3-Hero Logos Atlas-a0ed6e39",
+        "texture_path_id": 89,
+        "texture_rect": {
+          "x": 0.0,
+          "y": 1106.0,
+          "width": 1000.0,
+          "height": 280.0
+        },
+        "sha256": "3d0ae7397c04a45735744b9ab5c0ce7a28d0dbdc25713ce7fb76a162d622d4af"
+      }
+    },
+    {
+      "owner": "AbsoluteZero",
+      "name": "绝对零度",
+      "sprite": "AbsoluteZeroLogo",
+      "kind": "logo",
+      "file": "masters/AbsoluteZeroLogo.zh-CN.png",
+      "width": 1000,
+      "height": 400,
+      "sourceSha256": "167aea44d02354fed007eff44b051d721210a1c764d906572b3e1b45366d1aaa",
+      "artReview": "frozen-v1.0-approved",
+      "liveStatus": "pending-user-test",
+      "sourceEvidence": {
+        "name": "AbsoluteZeroLogo",
+        "file": "original-png/AbsoluteZeroLogo.png",
+        "width": 1000,
+        "height": 400,
+        "alpha_range": [
+          0,
+          255
+        ],
+        "texture_name": "sactx-1-1024x2048-DXT5|BC3-Hero Logos Atlas-a0ed6e39",
+        "texture_path_id": 89,
+        "texture_rect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 1000.0,
+          "height": 400.0
+        },
+        "sha256": "98a9398695e2c0809442da2e10e5a8253ef1229cd88a52a8bf93cea6b40df726"
+      }
+    },
+    {
+      "owner": "Unity",
+      "name": "优妮蒂",
+      "sprite": "UnityLogo",
+      "kind": "logo",
+      "file": "masters/UnityLogo.zh-CN.png",
+      "width": 1000,
+      "height": 630,
+      "sourceSha256": "84e481480bbb18fc9d94b1508fa0d6be44ba56e48e89d5c721143ba57ed2c4e5",
+      "artReview": "frozen-v1.0-approved",
+      "liveStatus": "pending-user-test",
+      "sourceEvidence": {
+        "name": "UnityLogo",
+        "file": "original-png/UnityLogo.png",
+        "width": 1000,
+        "height": 630,
+        "alpha_range": [
+          0,
+          255
+        ],
+        "texture_name": "sactx-0-2048x2048-DXT5|BC3-Hero Logos Atlas-a0ed6e39",
+        "texture_path_id": 40,
+        "texture_rect": {
+          "x": 0.0,
+          "y": 704.0,
+          "width": 1000.0,
+          "height": 630.0
+        },
+        "sha256": "8f8f77c63bbc690266753e07506fa851a4fa8cfe1ec797f15097677052ae490f"
+      }
+    },
+    {
+      "owner": "Ra",
+      "name": "拉神",
+      "sprite": "RaLogo",
+      "kind": "logo",
+      "file": "masters/RaLogo.zh-CN.png",
+      "width": 1000,
+      "height": 700,
+      "sourceSha256": "e67e1d4ebb2c76b134885bba9fc5d187d6715f5655043e8d43ec6b8bf75c7c1c",
+      "artReview": "frozen-v1.0-approved",
+      "liveStatus": "pending-user-test",
+      "sourceEvidence": {
+        "name": "RaLogo",
+        "file": "original-png/RaLogo.png",
+        "width": 1000,
+        "height": 700,
+        "alpha_range": [
+          0,
+          255
+        ],
+        "texture_name": "sactx-0-2048x2048-DXT5|BC3-Hero Logos Atlas-a0ed6e39",
+        "texture_path_id": 40,
+        "texture_rect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 1000.0,
+          "height": 700.0
+        },
+        "sha256": "d86dc8510fba921cccfc9dd501ef2327bb665192ea7db075851fe0659a8f26f4"
+      }
+    },
+    {
+      "owner": "Haka",
+      "name": "哈卡",
+      "sprite": "HakaLogo",
+      "kind": "logo",
+      "file": "masters/HakaLogo.zh-CN.png",
+      "width": 1000,
+      "height": 380,
+      "sourceSha256": "7a13759b97b7cf91d026ea809fd7c8fe6343e28fb0bbe9f114c10a1a7aef2551",
+      "artReview": "frozen-v1.0-approved",
+      "liveStatus": "pending-user-test",
+      "sourceEvidence": {
+        "name": "HakaLogo",
+        "file": "original-png/HakaLogo.png",
+        "width": 1000,
+        "height": 380,
+        "alpha_range": [
+          0,
+          255
+        ],
+        "texture_name": "sactx-1-1024x2048-DXT5|BC3-Hero Logos Atlas-a0ed6e39",
+        "texture_path_id": 89,
+        "texture_rect": {
+          "x": 0.0,
+          "y": 404.0,
+          "width": 1000.0,
+          "height": 380.0
+        },
+        "sha256": "bbea736f98563b872653ceca734d75d9c13d7e5c114187770f2e44466b73c478"
+      }
+    },
+    {
+      "owner": "Fanatic",
+      "name": "狂信",
+      "sprite": "FanaticLogo",
+      "kind": "logo",
+      "file": "masters/FanaticLogo.zh-CN.png",
+      "width": 1000,
+      "height": 536,
+      "sourceSha256": "e9ab437e722ec73c53aae20a9cef29c589238470aa13dab2339b40180e584a1d",
+      "artReview": "frozen-v1.0-approved",
+      "liveStatus": "pending-user-test",
+      "sourceEvidence": {
+        "name": "FanaticLogo",
+        "file": "original-png/FanaticLogo.png",
+        "width": 1000,
+        "height": 536,
+        "alpha_range": [
+          0,
+          255
+        ],
+        "texture_name": "sactx-0-2048x2048-DXT5|BC3-Hero Logos Atlas-a0ed6e39",
+        "texture_path_id": 40,
+        "texture_rect": {
+          "x": 0.0,
+          "y": 1338.0,
+          "width": 1000.0,
+          "height": 536.0
+        },
+        "sha256": "add81e1dca31135e1908b219b8261d4462fcc59e86e1db7a0aa5585e2eaf0b00"
+      }
+    },
+    {
+      "owner": "Tempest",
+      "name": "风暴",
+      "sprite": "TempestLogo",
+      "kind": "logo",
+      "file": "masters/TempestLogo.zh-CN.png",
+      "width": 1000,
+      "height": 314,
+      "sourceSha256": "7add1151d36ef1daf148dece2975e5beed324d73b4f0bbcc7b19717827191ddb",
+      "artReview": "frozen-v1.0-approved",
+      "liveStatus": "pending-user-test",
+      "sourceEvidence": {
+        "name": "TempestLogo",
+        "file": "original-png/TempestLogo.png",
+        "width": 1000,
+        "height": 314,
+        "alpha_range": [
+          0,
+          255
+        ],
+        "texture_name": "sactx-1-1024x2048-DXT5|BC3-Hero Logos Atlas-a0ed6e39",
+        "texture_path_id": 89,
+        "texture_rect": {
+          "x": 0.0,
+          "y": 788.0,
+          "width": 1000.0,
+          "height": 314.0
+        },
+        "sha256": "ee752848b8829b49373b84bacd7af5e45021c8f473f57992173f7390f2e00e5c"
+      }
+    },
+    {
+      "owner": "CaptainCosmic",
+      "name": "宇宙队长",
+      "sprite": "CaptainCosmicLogo",
+      "kind": "logo",
+      "file": "masters/CaptainCosmicLogo.zh-CN.png",
+      "width": 1000,
+      "height": 481,
+      "sourceSha256": "d2b494464b349d39e5b13663725a5313d95c7294e8eb2d32b78999fb301013d9",
+      "artReview": "frozen-v1.0-approved",
+      "liveStatus": "pending-user-test",
+      "sourceEvidence": {
+        "name": "CaptainCosmicLogo",
+        "file": "original-png/CaptainCosmicLogo.png",
+        "width": 1000,
+        "height": 481,
+        "alpha_range": [
+          0,
+          255
+        ],
+        "texture_name": "sactx-0-2048x2048-DXT5|BC3-Hero Logos Atlas-a0ed6e39",
+        "texture_path_id": 40,
+        "texture_rect": {
+          "x": 1004.0,
+          "y": 516.0,
+          "width": 1000.0,
+          "height": 481.0
+        },
+        "sha256": "6ecb7389edbe20563ec0c74bce00bd589f972d394039555e4ce746e15a34d9ed"
+      }
+    },
+    {
+      "owner": "TheArgentAdept",
+      "name": "银音秘师",
+      "sprite": "TheArgentAdeptLogo",
+      "kind": "logo",
+      "file": "masters/TheArgentAdeptLogo.zh-CN.png",
+      "width": 1000,
+      "height": 261,
+      "sourceSha256": "b82dc64884ac78967309d8ce5eff768c24f87a4d10b3b2cb57a4247b99d2f9d6",
+      "artReview": "frozen-v1.0-approved",
+      "liveStatus": "pending-user-test",
+      "sourceEvidence": {
+        "name": "TheArgentAdeptLogo",
+        "file": "original-png/TheArgentAdeptLogo.png",
+        "width": 1000,
+        "height": 261,
+        "alpha_range": [
+          0,
+          255
+        ],
+        "texture_name": "sactx-1-1024x2048-DXT5|BC3-Hero Logos Atlas-a0ed6e39",
+        "texture_path_id": 89,
+        "texture_rect": {
+          "x": 0.0,
+          "y": 1390.0,
+          "width": 1000.0,
+          "height": 261.0
+        },
+        "sha256": "455ad8f63cd64e8f3d18dada40dd95759721c2ef8f9171cddb5beb80629f5492"
+      }
+    }
+  ]
+}

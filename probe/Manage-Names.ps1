@@ -34,6 +34,7 @@ $names=@('SotM2ChinesePrototype.dll','surface-probe.json','sample-texts.json','N
 if($manifest.pluginFiles.PSObject.Properties.Name -contains 'NotoSansCJKsc-Bold.otf'){$names+=@('NotoSansCJKsc-Bold.otf')}
 if($manifest.pluginFiles.PSObject.Properties.Name -contains 'villain-deckbacks.bytes'){$names+=@('villain-deckbacks.bytes')}
 if($manifest.pluginFiles.PSObject.Properties.Name -contains 'villain-logos.bytes'){$names+=@('villain-logos.bytes')}
+if($manifest.pluginFiles.PSObject.Properties.Name -contains 'hero-art.zip'){$names+=@('hero-art.zip')}
 if((($manifest.pluginFiles.PSObject.Properties.Name | Sort-Object) -join '|') -ne (($names | Sort-Object) -join '|')){throw 'Unexpected package file list.'}
 function ChineseConfig([string]$p){
  if(!(Test-Path -LiteralPath $p -PathType Leaf)){return $false}
@@ -85,6 +86,13 @@ if($Action -eq 'Collect'){
  foreach($f in $manifest.runtimeFiles.PSObject.Properties){$p=SafePath $GamePath $f.Name;if(Test-Path -LiteralPath $p){$report.runtimeFiles[$f.Name]=Digest $p}else{$report.runtimeFiles[$f.Name]='ABSENT'}}
  try{VerifyInstalled;$report.pureStateVerified=$true}catch{$report.verificationError=$_.Exception.Message}
  WriteJson (Join-Path $out 'clean-state-check.json') $report
+ if($manifest.PSObject.Properties.Name -contains 'heroArtKeys'){
+  $logLines=@(Get-Content -LiteralPath (Join-Path $out 'LogOutput.log'))
+  $applied=@($logLines | ForEach-Object {if($_ -match 'HERO_ART_APPLIED key=([^ ]+)'){$Matches[1]}} | Sort-Object -Unique)
+  $heroReport=@{version=$manifest.version;expected=@($manifest.heroArtKeys);applied=$applied;unobserved=@($manifest.heroArtKeys | Where-Object {$_ -notin $applied});signals=@($logLines | Where-Object {$_ -match 'HERO_(ART|LOGO)_'});visualAcceptance='pending-human-confirmation';note='Applied is a runtime signal, not proof of visible quality. Unobserved is not automatically a failure.'}
+  WriteJson (Join-Path $out 'hero-art-check.json') $heroReport
+ }
+
  Compress-Archive -LiteralPath $out -DestinationPath ($out+'.zip');Write-Host ('Evidence: '+$out+'.zip');exit 0
 }
 AssertClosed

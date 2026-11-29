@@ -1,0 +1,9 @@
+{
+  "acceptedVersion": "0.1.46-rc.5",
+  "testedSourceCommit": "b3cba4f",
+  "sha256": "2627908d93cb67a7bc9532cab97e61ba06e0f0937de0ddebf869268619813979",
+  "entries": 36,
+  "scope": "12-static-base-fronts+12-full-deckbacks+12-thumbnails",
+  "encoding": "native-BC1-full-deckbacks; lossless-RGB24-fronts-and-thumbnails",
+  "acceptanceRef": "coverage/acceptance-closeout-0.1.46.json"
+}
