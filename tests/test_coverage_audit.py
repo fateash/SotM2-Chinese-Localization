@@ -12,6 +12,24 @@ audit = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(audit)
 
 class CoverageAuditTests(unittest.TestCase):
+    def test_diagnostic_kit_version_retains_exact_plugin_identity_check(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / 'diagnostic.zip'
+            manifest = dict(version='0.1.46-diag.1', pluginVersion='0.1.46', buildId='26880829',
+                            sourceCommit='fixture', dllSha256='dll', probeSha256='probe')
+            for loaded, expected_issue in [('0.1.46', False), ('0.1.45', True), ('0.1.46-diag.1', True)]:
+                with zipfile.ZipFile(path, 'w') as z:
+                    z.writestr('manifest.json', json.dumps(manifest))
+                    z.writestr('installed-hashes.json', json.dumps({'SotM2ChinesePrototype.dll': 'dll', 'surface-probe.json': 'probe'}))
+                    row = dict(objectName='Fixture Label', path='Fixture/Label', cardId='', source='Fixture text',
+                               inCardView=False, inputSource='TextString', truncated=False, markerCandidate=False)
+                    z.writestr('LogOutput.log', f'PROTOTYPE_LOADED {loaded} build=26880829 mode=Chinese\nSURFACE_PROBE ' + json.dumps(row) + '\n')
+                result = audit.intake([path])
+                session = result['sessions'][0]
+                self.assertEqual(session['version'], '0.1.46-diag.1')
+                self.assertEqual(session['pluginVersion'], '0.1.46')
+                self.assertEqual('loaded-version-or-mode-unverified' in session['issues'], expected_issue)
+
     def setUp(self):
         self.snapshot = audit.read(ROOT / 'coverage/evidence/latest.json')
         self.contracts = audit.read(ROOT / 'coverage/contracts.json')

@@ -62,6 +62,8 @@ def intake(paths, existing=None):
                 installed = json.loads(z.read(names['installed-hashes.json']).decode('utf-8-sig'))
             session.update(version=manifest['version'], buildId=manifest['buildId'], installed=installed,
                            manifestSourceCommit=manifest['sourceCommit'])
+            if 'pluginVersion' in manifest:
+                session['pluginVersion'] = manifest['pluginVersion']
             for name, key in [('SotM2ChinesePrototype.dll', 'dllSha256'), ('surface-probe.json', 'probeSha256')]:
                 if installed.get(name) != manifest[key]:
                     session['issues'].append('installed-manifest-mismatch:' + name)
@@ -69,7 +71,7 @@ def intake(paths, existing=None):
             log = data.decode('utf-8-sig')
             session.update(version='unknown', buildId='26880829', installed={})
             session['issues'].append('missing-installed-hashes')
-        if f"PROTOTYPE_LOADED {session['version']} build={session['buildId']} mode=Chinese" not in log:
+        if f"PROTOTYPE_LOADED {session.get('pluginVersion', session['version'])} build={session['buildId']} mode=Chinese" not in log:
             session['issues'].append('loaded-version-or-mode-unverified')
         errors = ['SURFACE_PROBE_STOPPED', 'UI_RENDER_FALLBACK', 'FONT_GLYPHS_MISSING', 'UPDATE_ERROR', 'INLINE_FONT_UNAVAILABLE', 'ENVIRONMENT_TITLE_INPUT_FALLBACK']
         session['runtimeWarnings'] = [token for token in errors if token in log]
