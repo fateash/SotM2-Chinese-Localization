@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "0.1.49",
+  "version": "0.1.50",
   "policy": "按功能与代表场景验收；所有离线组合仍必须通过，未知拼接与独立特殊结算另列。",
   "groups": [
     {
@@ -1582,6 +1582,63 @@
           "id": "lt006-lt008",
           "check": "熵蚀菌群、地动山摇提示",
           "passCriteria": "完整翻译，保留后果、目标数上限及优先顺序，点击结算正常",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "id": "native-slots-0.1.50",
+      "kind": "live-functional",
+      "purpose": "原生插入字段组合、宿敌图标双入口与风味引文",
+      "families": [
+        "native-slots-0.1.50"
+      ],
+      "inventoryKeys": [],
+      "representativeCases": [
+        {
+          "family": "native-slots-0.1.50",
+          "id": "ptero-fullFalse"
+        },
+        {
+          "family": "native-slots-0.1.50",
+          "id": "phalanges-fullFalse"
+        },
+        {
+          "family": "native-slots-0.1.50",
+          "id": "fungi-fullFalse"
+        },
+        {
+          "family": "native-slots-0.1.50",
+          "id": "nemesis-hero0"
+        },
+        {
+          "family": "native-slots-0.1.50",
+          "id": "anky-flavor"
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "native-slots",
+          "check": "动态正文组合与刷新",
+          "passCriteria": "三四五英雄、候选并列及解除、第二顺位、H±算式、X=0和非0；原文数值和目标范围保持；悬浮、全卡、临时大图均可读",
+          "status": "pending"
+        },
+        {
+          "id": "nemesis",
+          "check": "反派及英雄宿敌图标",
+          "passCriteria": "红蓝两侧中文，角色名与实际宿敌配对一致，+1保留",
+          "status": "pending"
+        },
+        {
+          "id": "flavor",
+          "check": "受困甲龙风味引文",
+          "passCriteria": "审定中文、引号换行和粗体正常",
+          "status": "pending"
+        },
+        {
+          "id": "blank",
+          "check": "规则空白兼容性继续复验",
+          "passCriteria": "合法期间仍为空白，离场再入场后实际结算正常；不把单纯删除线恢复替代结算验收",
           "status": "pending"
         }
       ]

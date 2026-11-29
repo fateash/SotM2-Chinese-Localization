@@ -589,4 +589,50 @@ foreach(var entry049 in catalog.Cards.Where(e049=>e049.Source.Contains("where X"
  }
 }
 
+
+// 0.1.50: source-wide native annotation/H coverage. All mutations are explicit synthetic input.
+var selectors050=new[]{("second highest HP","生命值第二高"),("second lowest HP","生命值第二低"),("highest HP","生命值最高"),("lowest HP","生命值最低"),("most Ongoing cards in play","场上持续牌最多"),("most cards in play","场上卡牌最多"),("fewest cards in hand","手牌最少")};
+var selectorRegex050=new System.Text.RegularExpressions.Regex(string.Join("|",selectors050.Select(p=>System.Text.RegularExpressions.Regex.Escape(p.Item1))));
+string H050(string s,int h)=>System.Text.RegularExpressions.Regex.Replace(s,@"\{H(?: (?<op>[+-]) (?<n>[12]))?\}",m=>"<b>*"+(h+(m.Groups["op"].Success?(m.Groups["op"].Value=="-"?-1:1)*int.Parse(m.Groups["n"].Value):0))+"*</b>");
+string Native050(string s,int h,bool zh)=>Expand049(H050(s,h),zh,"\r\n");
+string Finish050(string s,string card)=>RenderedDisplayRules.EmphasizeCardHeadings(catalog.DisplayRules.Apply("Body Label",card,s)??s);
+int hRules050=0,selectorRules050=0;
+foreach(var e in catalog.Cards){
+ bool hasH=e.Source.Contains("{H"),hasSelector=selectorRegex050.IsMatch(e.Source);
+ if(!hasH&&!hasSelector)continue;
+ if(hasH)hRules050++;if(hasSelector)selectorRules050++;
+ foreach(int h in new[]{3,4,5})foreach(var decoration in hasSelector?new[]{("", ""),(" <b>(Legacy/Fanatic)</b>"," <b>(传承侠/狂信)</b>"),(" <b>(Akash'Bhuta, Legacy/Fanatic)</b>"," <b>(阿卡什怖妲, 传承侠/狂信)</b>"),(" (Living Rockslide)"," (活体岩崩)"),(" <b>(5 tied)</b>"," <b>(并列：5)</b>")}:new[]{("","")}){
+  string en=Native050(e.Source,h,false),zh=Native050(e.Target,h,true);
+  // Explicit anchor correspondence is audited against every catalog row.
+  foreach(var pair in selectors050){
+   int n=selectorRegex050.Matches(en).Count(m=>m.Value==pair.Item1);
+   if(n>0){Check(System.Text.RegularExpressions.Regex.Matches(zh,System.Text.RegularExpressions.Regex.Escape(pair.Item2)).Count==n,"selector alignment "+e.Card+" "+pair.Item1);}
+  }
+  en=selectorRegex050.Replace(en,m=>m.Value+decoration.Item1);
+  // One union replacement prevents 'highest' being applied inside 'second highest'.
+  var zhRx=new System.Text.RegularExpressions.Regex(string.Join("|",selectors050.Select(p=>System.Text.RegularExpressions.Regex.Escape(p.Item2))));
+  zh=zhRx.Replace(zh,m=>m.Value+decoration.Item2);
+  if(en.Contains("where X")){
+   int dot=en.IndexOf('.',en.IndexOf("where X"));en=en.Insert(dot," <b>(7)</b>");
+   int dotZh=zh.IndexOf('。',zh.IndexOf("X为"));zh=zh.Insert(dotZh," <b>(7)</b>");
+  }
+  zh=Finish050(zh,e.Card);
+  foreach(bool blank in new[]{false,true}){
+   var input=(blank?"<s>":"")+en+(blank?"</s>":"");var expected=(blank?"<s>":"")+zh+(blank?"</s>":"");
+   var got=native049.Apply("Full Card Canvas/Full Card Panel/Card Parent/CardView "+e.Card+"-0 FullCardFront/Body Box/Body Label","Body Label",e.Card,true,false,input)??input;
+   if(got!=expected)Console.WriteLine("EXPECTED="+expected+" ACTUAL="+got);
+   Check(got==expected,"composed native annotations "+e.Card+" H="+h+" "+decoration.Item1+" blank="+blank);
+   Check(native049.Apply("Full Card Canvas/Full Card Panel/Card Parent/CardView "+e.Card+"-0 FullCardFront/Body Box/Body Label","Body Label",e.Card,true,false,got)==null,"native annotation idempotence "+e.Card);
+  }
+ }
+}
+Console.WriteLine("NATIVE_SLOT_INVENTORY H="+hRules050+" comparator="+selectorRules050);
+// Multiple different candidates in one body; H values bind to their own clause.
+const string voss050="Grand Warlord Voss deals the Hero target with the highest HP <b>(Legacy)</b> <b>*4*</b> energy damage. Grand Warlord Voss deals the Hero target with the lowest HP <b>(The Argent Adept)</b> <b>*3*</b> fire damage.";
+Check(native049.Apply("Card","Body Label","GrandWarlordVossCharacter",true,false,voss050)=="大军阀沃斯对生命值最高 <b>(传承侠)</b>的英雄目标造成<b>*4*</b>点能量伤害。大军阀沃斯对生命值最低 <b>(银音秘师)</b>的英雄目标造成<b>*3*</b>点火焰伤害。","distinct candidates and H slots");
+var ankylosaurus050=catalog.Display.Where(e=>e.Card=="CorneredAnkylosaurus"&&e.ObjectName=="Flavor Text Label").ToArray();
+Check(ankylosaurus050.Length==12,"ankylosaurus exact source and corrected flavor variants");
+var broken050=ankylosaurus050.First(e=>e.Source.Contains("<b>cannot<b>"));
+Check(Catalog.AuthoredFlavorSource(broken050).Contains("<b>cannot</b>"),"ankylosaurus reviewed tag repair");
+foreach(var bad in new[]{new DisplayEntry{ObjectName="Body Label",Card="CorneredAnkylosaurus",Source=broken050.Source},new DisplayEntry{ObjectName="Flavor Text Label",Card="OtherCard",Source=broken050.Source},new DisplayEntry{ObjectName="Flavor Text Label",Card="CorneredAnkylosaurus",Source=broken050.Source+"!"}})Check(Catalog.AuthoredFlavorSource(bad)==bad.Source,"no broad flavor markup waiver");
 Console.WriteLine("FINAL_RUNTIME_CHECKS "+count);

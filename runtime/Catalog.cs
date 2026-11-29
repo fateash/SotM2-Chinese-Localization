@@ -28,14 +28,15 @@ public sealed class Catalog {
   string Tokens(string s)=>string.Join("\n",Regex.Matches(s,@"\{[^{}]+\}|<[^<>]+>").Cast<Match>().Select(m=>m.Value).OrderBy(s=>s,StringComparer.Ordinal));
   if(Tokens(source)!=Tokens(target)) throw new InvalidDataException("Token/tag mismatch: "+source);
  }
- // One authored source defect, scoped to the full Smoke Bombs flavor quote.
- // Keep the actual source for exact display matching; validate the reviewed closing tag.
+ // Reviewed authored defects only; retain actual source bytes for exact display matching.
  public static string AuthoredFlavorSource(DisplayEntry e) {
-  const string source="You think some smoke can stop me? You can’t hide{BR}from me. I’ve got you <b>right<b> where I want you!";
-  if(e.ObjectName=="Flavor Text Label" && e.Card=="SmokeBombs" && e.Mode=="exact" && e.Style=="")
-   foreach(var br in new[]{"\r\n","\n"})foreach(var quotes in new[]{("",""),("“","”"),("\"","\"")})
-    if(e.Source==quotes.Item1+source.Replace("{BR}",br)+quotes.Item2)
-     return e.Source.Replace("<b>right<b>","<b>right</b>");
+  var repairs=new[]{
+   ("SmokeBombs","You think some smoke can stop me? You can’t hide{BR}from me. I’ve got you <b>right<b> where I want you!","<b>right<b>","<b>right</b>"),
+   ("CorneredAnkylosaurus","You think your armored hide will{BR}protect you? The fires of Ra <b>cannot<b> be{BR}extinguished!","<b>cannot<b>","<b>cannot</b>")};
+  if(e.ObjectName=="Flavor Text Label" && e.Mode=="exact" && e.Style=="")
+   foreach(var repair in repairs)if(e.Card==repair.Item1)
+    foreach(var br in new[]{"\r\n","\n"})foreach(var quotes in new[]{("",""),("“","”"),("\"","\"")})
+     if(e.Source==quotes.Item1+repair.Item2.Replace("{BR}",br)+quotes.Item2)return e.Source.Replace(repair.Item3,repair.Item4);
   return e.Source;
  }
  public string? UiText(string name,string source)=>Ui.FirstOrDefault(e=>e.ObjectName==name&&e.Source==source)?.Target;

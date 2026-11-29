@@ -7,12 +7,18 @@ ROUTES={'inventory','ui','body','card-exact','card-style','keyword','phase','pow
 OBJECTS={'Title Label','Card Name Label','Flavor Text Label','Flavor Reference Label','Keywords Label','Phase Label','Body Label','Setup Label','Advanced Label','Advanced Heading Label'}
 SMOKE_KEY='TheWraithDeckList.json::turnTakers/@TheWraith/decks/@TheWraith/cards/@SmokeBombs/flavorQuotes/@Spite/text'
 SMOKE_SOURCE='You think some smoke can stop me? You can’t hide{BR}from me. I’ve got you <b>right<b> where I want you!'
+ANKY_KEY='InsulaPrimalisDeckList.json::turnTakers/@InsulaPrimalis/decks/@InsulaPrimalis/cards/@CorneredAnkylosaurus/flavorQuotes/@Ra/text'
+ANKY_SOURCE='You think your armored hide will{BR}protect you? The fires of Ra <b>cannot<b> be{BR}extinguished!'
 def validation_source(e):
     s=e['original']
     if e.get('authoredMarkupRepair'):
-        if (e.get('authoredMarkupRepair'),e['key'],e['route'],e.get('card'),e.get('objectName'),s)!=('smokebombs-bold-v1',SMOKE_KEY,'card-exact','SmokeBombs','Flavor Text Label',SMOKE_SOURCE):
-            raise Invalid('Unrecognized authored markup repair')
-        return s.replace('<b>right<b>','<b>right</b>')
+        repairs={
+            ('smokebombs-bold-v1',SMOKE_KEY,'card-exact','SmokeBombs','Flavor Text Label',SMOKE_SOURCE):('<b>right<b>','<b>right</b>'),
+            ('ankylosaurus-bold-v1',ANKY_KEY,'card-exact','CorneredAnkylosaurus','Flavor Text Label',ANKY_SOURCE):('<b>cannot<b>','<b>cannot</b>'),
+        }
+        key=(e.get('authoredMarkupRepair'),e['key'],e['route'],e.get('card'),e.get('objectName'),s)
+        if key not in repairs:raise Invalid('Unrecognized authored markup repair')
+        return s.replace(*repairs[key])
     return s
 def safe_path(name):
     if not isinstance(name,str) or not re.fullmatch(r'[A-Za-z0-9_-]+(?:/[A-Za-z0-9_-]+)*\.json',name):

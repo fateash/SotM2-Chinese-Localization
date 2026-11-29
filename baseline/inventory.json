@@ -4842,15 +4842,15 @@
       "sourceSha256": "21ad4c51c9c60c04e3d0730dda254cefc844d88af7a90c661edd140073acaaac",
       "context": "卡组：InsulaPrimalis；对象：CorneredAnkylosaurus / Ra；类型：flavor.quote。\n来源：InsulaPrimalisDeckList.json#/turnTakers/0/decks/0/cards/0/flavorQuotes/0/text。\n保留占位符、富文本标签、数字及原有换行；译文使用项目术语库。",
       "kind": "flavor.quote",
-      "route": "inventory",
-      "holdReason": "source-markup-needs-review",
+      "route": "card-exact",
       "origin": {
         "resource": "InsulaPrimalisDeckList.json",
         "pointer": "/turnTakers/0/decks/0/cards/0/flavorQuotes/0/text",
         "baselineKey": "InsulaPrimalisDeckList.json::turnTakers/@InsulaPrimalis/decks/@InsulaPrimalis/cards/@CorneredAnkylosaurus/flavorQuotes/@Ra/text"
       },
       "card": "CorneredAnkylosaurus",
-      "objectName": "Flavor Text Label"
+      "objectName": "Flavor Text Label",
+      "authoredMarkupRepair": "ankylosaurus-bold-v1"
     },
     {
       "key": "InsulaPrimalisDeckList.json::turnTakers/@InsulaPrimalis/decks/@InsulaPrimalis/cards/@CorneredAnkylosaurus/flavorReference",

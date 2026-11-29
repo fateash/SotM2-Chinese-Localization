@@ -3,11 +3,11 @@
   "reviewedFiles": {
     "runtime/DynamicDisplayRules.cs": "36a8b6bcb99ea5eb44899dce0c36a93f434868c6d9f1bc1148f8ec5d7828fb1e",
     "runtime/SurfaceProbeRules.cs": "b90856a8f40e3eda3a77ab0711edf9109fd04628f10a6e114a9c8f5db9dd8e66",
-    "runtime/SurfaceProbe.cs": "b61b3f110f46cf08b9ad86d9c12ec434539e26ae4a64e189f6c121757977445f",
-    "runtime/Plugin.cs": "feb4880479c7127a3dcdbcb8878debe58759e2612ab4bd34c7280133f6698fda",
+    "runtime/SurfaceProbe.cs": "624ca181361b5c8152874c7c31b36f2155bbb666ea91407cce4198e6ba57d71e",
+    "runtime/Plugin.cs": "1b04348c2474d755417d01f94166a63599f9c8a86b6ac20003279104ebcd4596",
     "runtime/DisplayRules.cs": "a2d9ce20b06781608cdd07b35eb364c7ea930f0d5934a7e8a124655d253ca6a4",
     "probe/dynamic-pilot.json": "a7710715fc6e000623e539ec4a3fc3f9117cad7f1141f07b60463f6fb6d80e9e",
-    "runtime/RenderedDisplayRules.cs": "67e0232deb19b077448e26d44afbd80e7b4aebb71559d68b3189c3681de967b8",
+    "runtime/RenderedDisplayRules.cs": "c3b2fd4a53a15082d96f00baea4646f918d5468691302b1334e83cecdaa5fee4",
     "runtime/EnvironmentTitleFont.cs": "6a83ff32aba9e014a85fa58f243e6872570fb907ec0132828e173da48fe78796",
     "runtime/VillainLogoRules.cs": "a60a35f1dc9ad9d6a77218c0a12b1e5433a3c6ace8377744a70fd4c0f6fb5dee",
     "runtime/VillainLogos.cs": "12083c91670eb495e7cf014ed2805d23e71e3d9b6b8895bf631062b0753cd030",
@@ -15,8 +15,8 @@
     "runtime/VillainDeckBackRules.cs": "ef1e774de577a5fddb580e822ae7460424d8be0da3455ebcbe7a261ea5a9adfc",
     "runtime/HeroArtwork.cs": "b52ad008dd51a3ece9a947bcc973b25ed3939c86158213a015d4c5df97b290bc",
     "runtime/HeroArtRules.cs": "0380ed49413e1001c0d6d65931f1ea7c4907336c6ec30f5dd7477a5dc3d9477f",
-    "runtime/Catalog.cs": "0cecf938a569159c3ea9939b62a47d874148d4648d7eb778aeaafd97f83e211f",
-    "tools/inventory.py": "e90b4d607b07f256f8758a3fd44164a6e68e98c6795b36763c15e3e86508481c"
+    "runtime/Catalog.cs": "220281a9792392469431fd0038d91f67e471ff000e111b5a5d33eb8873709f59",
+    "tools/inventory.py": "af0b213c8dd07c71861a4f40a7a4cc61bd24a0722e7cd91b7fb66b26377b32f9"
   },
   "families": [
     {
@@ -89793,6 +89793,2216 @@
             "inCardView": false,
             "source": "Click a card to play it. Click a power to use it.",
             "expected": "点击一张牌以打出。点击一个异能以使用。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "native-slots-0.1.50",
+      "templates": [],
+      "contexts": [
+        {
+          "id": "fungi-fullFalse",
+          "status": "offline-covered",
+          "view": "full",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView EntropicFungi-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "EntropicFungi",
+            "inCardView": true,
+            "source": "This card deals each target in the Hero play area with the most cards in play <b>(5 tied)</b> 2 toxic damage. Destroy 1 Ongoing card and 1 Item card in that play area.",
+            "expected": "此牌对场上卡牌最多 <b>(并列：5)</b>的英雄场地区域中的每个目标造成2点毒素伤害。破坏该场地区域中的1张持续牌和1张物品牌。"
+          }
+        },
+        {
+          "id": "fungi-fullTrue",
+          "status": "offline-covered",
+          "view": "full",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView EntropicFungi-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "EntropicFungi",
+            "inCardView": true,
+            "source": "<s>This card deals each target in the Hero play area with the most cards in play <b>(5 tied)</b> 2 toxic damage. Destroy 1 Ongoing card and 1 Item card in that play area.</s>",
+            "expected": "<s>此牌对场上卡牌最多 <b>(并列：5)</b>的英雄场地区域中的每个目标造成2点毒素伤害。破坏该场地区域中的1张持续牌和1张物品牌。</s>"
+          }
+        },
+        {
+          "id": "fungi-temporaryFalse",
+          "status": "offline-covered",
+          "view": "temporary",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Canvas/Temporary Full Card Panel/CardView EntropicFungi-0 FullCardFront (Temporary)/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "EntropicFungi",
+            "inCardView": true,
+            "source": "This card deals each target in the Hero play area with the most cards in play <b>(5 tied)</b> 2 toxic damage. Destroy 1 Ongoing card and 1 Item card in that play area.",
+            "expected": "此牌对场上卡牌最多 <b>(并列：5)</b>的英雄场地区域中的每个目标造成2点毒素伤害。破坏该场地区域中的1张持续牌和1张物品牌。"
+          }
+        },
+        {
+          "id": "fungi-temporaryTrue",
+          "status": "offline-covered",
+          "view": "temporary",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Canvas/Temporary Full Card Panel/CardView EntropicFungi-0 FullCardFront (Temporary)/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "EntropicFungi",
+            "inCardView": true,
+            "source": "<s>This card deals each target in the Hero play area with the most cards in play <b>(5 tied)</b> 2 toxic damage. Destroy 1 Ongoing card and 1 Item card in that play area.</s>",
+            "expected": "<s>此牌对场上卡牌最多 <b>(并列：5)</b>的英雄场地区域中的每个目标造成2点毒素伤害。破坏该场地区域中的1张持续牌和1张物品牌。</s>"
+          }
+        },
+        {
+          "id": "fungi-tooltipFalse",
+          "status": "offline-covered",
+          "view": "tooltip",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Canvas/Main Panel/Environment/Play Area/CardView EntropicFungi-0 SmallCardFront/Tooltip/CardView EntropicFungi-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "EntropicFungi",
+            "inCardView": true,
+            "source": "This card deals each target in the Hero play area with the most cards in play <b>(5 tied)</b> 2 toxic damage. Destroy 1 Ongoing card and 1 Item card in that play area.",
+            "expected": "此牌对场上卡牌最多 <b>(并列：5)</b>的英雄场地区域中的每个目标造成2点毒素伤害。破坏该场地区域中的1张持续牌和1张物品牌。"
+          }
+        },
+        {
+          "id": "fungi-tooltipTrue",
+          "status": "offline-covered",
+          "view": "tooltip",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Canvas/Main Panel/Environment/Play Area/CardView EntropicFungi-0 SmallCardFront/Tooltip/CardView EntropicFungi-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "EntropicFungi",
+            "inCardView": true,
+            "source": "<s>This card deals each target in the Hero play area with the most cards in play <b>(5 tied)</b> 2 toxic damage. Destroy 1 Ongoing card and 1 Item card in that play area.</s>",
+            "expected": "<s>此牌对场上卡牌最多 <b>(并列：5)</b>的英雄场地区域中的每个目标造成2点毒素伤害。破坏该场地区域中的1张持续牌和1张物品牌。</s>"
+          }
+        },
+        {
+          "id": "fungi-idempotent",
+          "status": "excluded",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView EntropicFungi-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "EntropicFungi",
+            "inCardView": true,
+            "source": "此牌对场上卡牌最多 <b>(并列：5)</b>的英雄场地区域中的每个目标造成2点毒素伤害。破坏该场地区域中的1张持续牌和1张物品牌。",
+            "expected": null
+          }
+        },
+        {
+          "id": "fungi-wrong-card",
+          "status": "excluded",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView UnknownCard-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "UnknownCard",
+            "inCardView": true,
+            "source": "This card deals each target in the Hero play area with the most cards in play <b>(5 tied)</b> 2 toxic damage. Destroy 1 Ongoing card and 1 Item card in that play area.",
+            "expected": null
+          }
+        },
+        {
+          "id": "fungi-wrong-role",
+          "status": "excluded",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView EntropicFungi-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Description Label",
+            "cardId": "EntropicFungi",
+            "inCardView": true,
+            "source": "This card deals each target in the Hero play area with the most cards in play <b>(5 tied)</b> 2 toxic damage. Destroy 1 Ongoing card and 1 Item card in that play area.",
+            "expected": null
+          }
+        },
+        {
+          "id": "phalanges-fullFalse",
+          "status": "offline-covered",
+          "view": "full",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView ArborealPhalanges-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "ArborealPhalanges",
+            "inCardView": true,
+            "source": "This card deals the non-Villain target with the highest HP <b>(Legacy/Fanatic)</b> <b>*5*</b> melee damage.",
+            "expected": "此牌对生命值最高 <b>(传承侠/狂信)</b>的非反派目标造成<b>*5*</b>点近战伤害。"
+          }
+        },
+        {
+          "id": "phalanges-fullTrue",
+          "status": "offline-covered",
+          "view": "full",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView ArborealPhalanges-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "ArborealPhalanges",
+            "inCardView": true,
+            "source": "<s>This card deals the non-Villain target with the highest HP <b>(Legacy/Fanatic)</b> <b>*5*</b> melee damage.</s>",
+            "expected": "<s>此牌对生命值最高 <b>(传承侠/狂信)</b>的非反派目标造成<b>*5*</b>点近战伤害。</s>"
+          }
+        },
+        {
+          "id": "phalanges-temporaryFalse",
+          "status": "offline-covered",
+          "view": "temporary",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Canvas/Temporary Full Card Panel/CardView ArborealPhalanges-0 FullCardFront (Temporary)/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "ArborealPhalanges",
+            "inCardView": true,
+            "source": "This card deals the non-Villain target with the highest HP <b>(Legacy/Fanatic)</b> <b>*5*</b> melee damage.",
+            "expected": "此牌对生命值最高 <b>(传承侠/狂信)</b>的非反派目标造成<b>*5*</b>点近战伤害。"
+          }
+        },
+        {
+          "id": "phalanges-temporaryTrue",
+          "status": "offline-covered",
+          "view": "temporary",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Canvas/Temporary Full Card Panel/CardView ArborealPhalanges-0 FullCardFront (Temporary)/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "ArborealPhalanges",
+            "inCardView": true,
+            "source": "<s>This card deals the non-Villain target with the highest HP <b>(Legacy/Fanatic)</b> <b>*5*</b> melee damage.</s>",
+            "expected": "<s>此牌对生命值最高 <b>(传承侠/狂信)</b>的非反派目标造成<b>*5*</b>点近战伤害。</s>"
+          }
+        },
+        {
+          "id": "phalanges-tooltipFalse",
+          "status": "offline-covered",
+          "view": "tooltip",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Canvas/Main Panel/Environment/Play Area/CardView ArborealPhalanges-0 SmallCardFront/Tooltip/CardView ArborealPhalanges-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "ArborealPhalanges",
+            "inCardView": true,
+            "source": "This card deals the non-Villain target with the highest HP <b>(Legacy/Fanatic)</b> <b>*5*</b> melee damage.",
+            "expected": "此牌对生命值最高 <b>(传承侠/狂信)</b>的非反派目标造成<b>*5*</b>点近战伤害。"
+          }
+        },
+        {
+          "id": "phalanges-tooltipTrue",
+          "status": "offline-covered",
+          "view": "tooltip",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Canvas/Main Panel/Environment/Play Area/CardView ArborealPhalanges-0 SmallCardFront/Tooltip/CardView ArborealPhalanges-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "ArborealPhalanges",
+            "inCardView": true,
+            "source": "<s>This card deals the non-Villain target with the highest HP <b>(Legacy/Fanatic)</b> <b>*5*</b> melee damage.</s>",
+            "expected": "<s>此牌对生命值最高 <b>(传承侠/狂信)</b>的非反派目标造成<b>*5*</b>点近战伤害。</s>"
+          }
+        },
+        {
+          "id": "phalanges-idempotent",
+          "status": "excluded",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView ArborealPhalanges-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "ArborealPhalanges",
+            "inCardView": true,
+            "source": "此牌对生命值最高 <b>(传承侠/狂信)</b>的非反派目标造成<b>*5*</b>点近战伤害。",
+            "expected": null
+          }
+        },
+        {
+          "id": "phalanges-wrong-card",
+          "status": "excluded",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView UnknownCard-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "UnknownCard",
+            "inCardView": true,
+            "source": "This card deals the non-Villain target with the highest HP <b>(Legacy/Fanatic)</b> <b>*5*</b> melee damage.",
+            "expected": null
+          }
+        },
+        {
+          "id": "phalanges-wrong-role",
+          "status": "excluded",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView ArborealPhalanges-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Description Label",
+            "cardId": "ArborealPhalanges",
+            "inCardView": true,
+            "source": "This card deals the non-Villain target with the highest HP <b>(Legacy/Fanatic)</b> <b>*5*</b> melee damage.",
+            "expected": null
+          }
+        },
+        {
+          "id": "stalagmites-fullFalse",
+          "status": "offline-covered",
+          "view": "full",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView InterposingStalagmites-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "InterposingStalagmites",
+            "inCardView": true,
+            "source": "This card deals the non-Villain target with the lowest HP <b>(The Argent Adept)</b> 2 melee damage.",
+            "expected": "此牌对生命值最低 <b>(银音秘师)</b>的非反派目标造成2点近战伤害。"
+          }
+        },
+        {
+          "id": "stalagmites-fullTrue",
+          "status": "offline-covered",
+          "view": "full",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView InterposingStalagmites-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "InterposingStalagmites",
+            "inCardView": true,
+            "source": "<s>This card deals the non-Villain target with the lowest HP <b>(The Argent Adept)</b> 2 melee damage.</s>",
+            "expected": "<s>此牌对生命值最低 <b>(银音秘师)</b>的非反派目标造成2点近战伤害。</s>"
+          }
+        },
+        {
+          "id": "stalagmites-temporaryFalse",
+          "status": "offline-covered",
+          "view": "temporary",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Canvas/Temporary Full Card Panel/CardView InterposingStalagmites-0 FullCardFront (Temporary)/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "InterposingStalagmites",
+            "inCardView": true,
+            "source": "This card deals the non-Villain target with the lowest HP <b>(The Argent Adept)</b> 2 melee damage.",
+            "expected": "此牌对生命值最低 <b>(银音秘师)</b>的非反派目标造成2点近战伤害。"
+          }
+        },
+        {
+          "id": "stalagmites-temporaryTrue",
+          "status": "offline-covered",
+          "view": "temporary",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Canvas/Temporary Full Card Panel/CardView InterposingStalagmites-0 FullCardFront (Temporary)/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "InterposingStalagmites",
+            "inCardView": true,
+            "source": "<s>This card deals the non-Villain target with the lowest HP <b>(The Argent Adept)</b> 2 melee damage.</s>",
+            "expected": "<s>此牌对生命值最低 <b>(银音秘师)</b>的非反派目标造成2点近战伤害。</s>"
+          }
+        },
+        {
+          "id": "stalagmites-tooltipFalse",
+          "status": "offline-covered",
+          "view": "tooltip",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Canvas/Main Panel/Environment/Play Area/CardView InterposingStalagmites-0 SmallCardFront/Tooltip/CardView InterposingStalagmites-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "InterposingStalagmites",
+            "inCardView": true,
+            "source": "This card deals the non-Villain target with the lowest HP <b>(The Argent Adept)</b> 2 melee damage.",
+            "expected": "此牌对生命值最低 <b>(银音秘师)</b>的非反派目标造成2点近战伤害。"
+          }
+        },
+        {
+          "id": "stalagmites-tooltipTrue",
+          "status": "offline-covered",
+          "view": "tooltip",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Canvas/Main Panel/Environment/Play Area/CardView InterposingStalagmites-0 SmallCardFront/Tooltip/CardView InterposingStalagmites-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "InterposingStalagmites",
+            "inCardView": true,
+            "source": "<s>This card deals the non-Villain target with the lowest HP <b>(The Argent Adept)</b> 2 melee damage.</s>",
+            "expected": "<s>此牌对生命值最低 <b>(银音秘师)</b>的非反派目标造成2点近战伤害。</s>"
+          }
+        },
+        {
+          "id": "stalagmites-idempotent",
+          "status": "excluded",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView InterposingStalagmites-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "InterposingStalagmites",
+            "inCardView": true,
+            "source": "此牌对生命值最低 <b>(银音秘师)</b>的非反派目标造成2点近战伤害。",
+            "expected": null
+          }
+        },
+        {
+          "id": "stalagmites-wrong-card",
+          "status": "excluded",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView UnknownCard-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "UnknownCard",
+            "inCardView": true,
+            "source": "This card deals the non-Villain target with the lowest HP <b>(The Argent Adept)</b> 2 melee damage.",
+            "expected": null
+          }
+        },
+        {
+          "id": "stalagmites-wrong-role",
+          "status": "excluded",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView InterposingStalagmites-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Description Label",
+            "cardId": "InterposingStalagmites",
+            "inCardView": true,
+            "source": "This card deals the non-Villain target with the lowest HP <b>(The Argent Adept)</b> 2 melee damage.",
+            "expected": null
+          }
+        },
+        {
+          "id": "brambles-fullFalse",
+          "status": "offline-covered",
+          "view": "full",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView EnsnaringBrambles-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "EnsnaringBrambles",
+            "inCardView": true,
+            "source": "Select the Hero target with the lowest HP <b>(The Argent Adept)</b>. −2 damage dealt by that target until the Villain <nobr><b>START PHASE</b></nobr>.",
+            "expected": "选择生命值最低 <b>(银音秘师)</b>的英雄目标。直到反派<nobr><b>开始阶段</b></nobr>，该目标造成的伤害−2。"
+          }
+        },
+        {
+          "id": "brambles-fullTrue",
+          "status": "offline-covered",
+          "view": "full",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView EnsnaringBrambles-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "EnsnaringBrambles",
+            "inCardView": true,
+            "source": "<s>Select the Hero target with the lowest HP <b>(The Argent Adept)</b>. −2 damage dealt by that target until the Villain <nobr><b>START PHASE</b></nobr>.</s>",
+            "expected": "<s>选择生命值最低 <b>(银音秘师)</b>的英雄目标。直到反派<nobr><b>开始阶段</b></nobr>，该目标造成的伤害−2。</s>"
+          }
+        },
+        {
+          "id": "brambles-temporaryFalse",
+          "status": "offline-covered",
+          "view": "temporary",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Canvas/Temporary Full Card Panel/CardView EnsnaringBrambles-0 FullCardFront (Temporary)/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "EnsnaringBrambles",
+            "inCardView": true,
+            "source": "Select the Hero target with the lowest HP <b>(The Argent Adept)</b>. −2 damage dealt by that target until the Villain <nobr><b>START PHASE</b></nobr>.",
+            "expected": "选择生命值最低 <b>(银音秘师)</b>的英雄目标。直到反派<nobr><b>开始阶段</b></nobr>，该目标造成的伤害−2。"
+          }
+        },
+        {
+          "id": "brambles-temporaryTrue",
+          "status": "offline-covered",
+          "view": "temporary",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Canvas/Temporary Full Card Panel/CardView EnsnaringBrambles-0 FullCardFront (Temporary)/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "EnsnaringBrambles",
+            "inCardView": true,
+            "source": "<s>Select the Hero target with the lowest HP <b>(The Argent Adept)</b>. −2 damage dealt by that target until the Villain <nobr><b>START PHASE</b></nobr>.</s>",
+            "expected": "<s>选择生命值最低 <b>(银音秘师)</b>的英雄目标。直到反派<nobr><b>开始阶段</b></nobr>，该目标造成的伤害−2。</s>"
+          }
+        },
+        {
+          "id": "brambles-tooltipFalse",
+          "status": "offline-covered",
+          "view": "tooltip",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Canvas/Main Panel/Environment/Play Area/CardView EnsnaringBrambles-0 SmallCardFront/Tooltip/CardView EnsnaringBrambles-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "EnsnaringBrambles",
+            "inCardView": true,
+            "source": "Select the Hero target with the lowest HP <b>(The Argent Adept)</b>. −2 damage dealt by that target until the Villain <nobr><b>START PHASE</b></nobr>.",
+            "expected": "选择生命值最低 <b>(银音秘师)</b>的英雄目标。直到反派<nobr><b>开始阶段</b></nobr>，该目标造成的伤害−2。"
+          }
+        },
+        {
+          "id": "brambles-tooltipTrue",
+          "status": "offline-covered",
+          "view": "tooltip",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Canvas/Main Panel/Environment/Play Area/CardView EnsnaringBrambles-0 SmallCardFront/Tooltip/CardView EnsnaringBrambles-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "EnsnaringBrambles",
+            "inCardView": true,
+            "source": "<s>Select the Hero target with the lowest HP <b>(The Argent Adept)</b>. −2 damage dealt by that target until the Villain <nobr><b>START PHASE</b></nobr>.</s>",
+            "expected": "<s>选择生命值最低 <b>(银音秘师)</b>的英雄目标。直到反派<nobr><b>开始阶段</b></nobr>，该目标造成的伤害−2。</s>"
+          }
+        },
+        {
+          "id": "brambles-idempotent",
+          "status": "excluded",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView EnsnaringBrambles-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "EnsnaringBrambles",
+            "inCardView": true,
+            "source": "选择生命值最低 <b>(银音秘师)</b>的英雄目标。直到反派<nobr><b>开始阶段</b></nobr>，该目标造成的伤害−2。",
+            "expected": null
+          }
+        },
+        {
+          "id": "brambles-wrong-card",
+          "status": "offline-covered",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。 错卡身份仅允许既有通用阶段词翻译，正文必须保留英文。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView UnknownCard-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "UnknownCard",
+            "inCardView": true,
+            "source": "Select the Hero target with the lowest HP <b>(The Argent Adept)</b>. −2 damage dealt by that target until the Villain <nobr><b>START PHASE</b></nobr>.",
+            "expected": "Select the Hero target with the lowest HP <b>(The Argent Adept)</b>. −2 damage dealt by that target until the Villain <nobr><b>开始阶段</b></nobr>."
+          }
+        },
+        {
+          "id": "brambles-wrong-role",
+          "status": "excluded",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView EnsnaringBrambles-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Description Label",
+            "cardId": "EnsnaringBrambles",
+            "inCardView": true,
+            "source": "Select the Hero target with the lowest HP <b>(The Argent Adept)</b>. −2 damage dealt by that target until the Villain <nobr><b>START PHASE</b></nobr>.",
+            "expected": null
+          }
+        },
+        {
+          "id": "eruption-discover-fullFalse",
+          "status": "offline-covered",
+          "view": "full",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView PrimevalEruption-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "PrimevalEruption",
+            "inCardView": true,
+            "source": "Discover <b>*4*</b> Primeval Limb cards.",
+            "expected": "发现<b>*4*</b>张原肢牌。"
+          }
+        },
+        {
+          "id": "eruption-discover-fullTrue",
+          "status": "offline-covered",
+          "view": "full",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView PrimevalEruption-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "PrimevalEruption",
+            "inCardView": true,
+            "source": "<s>Discover <b>*4*</b> Primeval Limb cards.</s>",
+            "expected": "<s>发现<b>*4*</b>张原肢牌。</s>"
+          }
+        },
+        {
+          "id": "eruption-discover-temporaryFalse",
+          "status": "offline-covered",
+          "view": "temporary",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Canvas/Temporary Full Card Panel/CardView PrimevalEruption-0 FullCardFront (Temporary)/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "PrimevalEruption",
+            "inCardView": true,
+            "source": "Discover <b>*4*</b> Primeval Limb cards.",
+            "expected": "发现<b>*4*</b>张原肢牌。"
+          }
+        },
+        {
+          "id": "eruption-discover-temporaryTrue",
+          "status": "offline-covered",
+          "view": "temporary",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Canvas/Temporary Full Card Panel/CardView PrimevalEruption-0 FullCardFront (Temporary)/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "PrimevalEruption",
+            "inCardView": true,
+            "source": "<s>Discover <b>*4*</b> Primeval Limb cards.</s>",
+            "expected": "<s>发现<b>*4*</b>张原肢牌。</s>"
+          }
+        },
+        {
+          "id": "eruption-discover-tooltipFalse",
+          "status": "offline-covered",
+          "view": "tooltip",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Canvas/Main Panel/Environment/Play Area/CardView PrimevalEruption-0 SmallCardFront/Tooltip/CardView PrimevalEruption-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "PrimevalEruption",
+            "inCardView": true,
+            "source": "Discover <b>*4*</b> Primeval Limb cards.",
+            "expected": "发现<b>*4*</b>张原肢牌。"
+          }
+        },
+        {
+          "id": "eruption-discover-tooltipTrue",
+          "status": "offline-covered",
+          "view": "tooltip",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Canvas/Main Panel/Environment/Play Area/CardView PrimevalEruption-0 SmallCardFront/Tooltip/CardView PrimevalEruption-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "PrimevalEruption",
+            "inCardView": true,
+            "source": "<s>Discover <b>*4*</b> Primeval Limb cards.</s>",
+            "expected": "<s>发现<b>*4*</b>张原肢牌。</s>"
+          }
+        },
+        {
+          "id": "eruption-discover-idempotent",
+          "status": "excluded",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView PrimevalEruption-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "PrimevalEruption",
+            "inCardView": true,
+            "source": "发现<b>*4*</b>张原肢牌。",
+            "expected": null
+          }
+        },
+        {
+          "id": "eruption-discover-wrong-card",
+          "status": "excluded",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView UnknownCard-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "UnknownCard",
+            "inCardView": true,
+            "source": "Discover <b>*4*</b> Primeval Limb cards.",
+            "expected": null
+          }
+        },
+        {
+          "id": "eruption-discover-wrong-role",
+          "status": "excluded",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView PrimevalEruption-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Description Label",
+            "cardId": "PrimevalEruption",
+            "inCardView": true,
+            "source": "Discover <b>*4*</b> Primeval Limb cards.",
+            "expected": null
+          }
+        },
+        {
+          "id": "eruption-discard-fullFalse",
+          "status": "offline-covered",
+          "view": "full",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView PrimevalEruption-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "PrimevalEruption",
+            "inCardView": true,
+            "source": "Discard the top <b>*6*</b> cards of the Environment deck.",
+            "expected": "弃置环境牌库顶的<b>*6*</b>张牌。"
+          }
+        },
+        {
+          "id": "eruption-discard-fullTrue",
+          "status": "offline-covered",
+          "view": "full",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView PrimevalEruption-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "PrimevalEruption",
+            "inCardView": true,
+            "source": "<s>Discard the top <b>*6*</b> cards of the Environment deck.</s>",
+            "expected": "<s>弃置环境牌库顶的<b>*6*</b>张牌。</s>"
+          }
+        },
+        {
+          "id": "eruption-discard-temporaryFalse",
+          "status": "offline-covered",
+          "view": "temporary",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Canvas/Temporary Full Card Panel/CardView PrimevalEruption-0 FullCardFront (Temporary)/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "PrimevalEruption",
+            "inCardView": true,
+            "source": "Discard the top <b>*6*</b> cards of the Environment deck.",
+            "expected": "弃置环境牌库顶的<b>*6*</b>张牌。"
+          }
+        },
+        {
+          "id": "eruption-discard-temporaryTrue",
+          "status": "offline-covered",
+          "view": "temporary",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Canvas/Temporary Full Card Panel/CardView PrimevalEruption-0 FullCardFront (Temporary)/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "PrimevalEruption",
+            "inCardView": true,
+            "source": "<s>Discard the top <b>*6*</b> cards of the Environment deck.</s>",
+            "expected": "<s>弃置环境牌库顶的<b>*6*</b>张牌。</s>"
+          }
+        },
+        {
+          "id": "eruption-discard-tooltipFalse",
+          "status": "offline-covered",
+          "view": "tooltip",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Canvas/Main Panel/Environment/Play Area/CardView PrimevalEruption-0 SmallCardFront/Tooltip/CardView PrimevalEruption-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "PrimevalEruption",
+            "inCardView": true,
+            "source": "Discard the top <b>*6*</b> cards of the Environment deck.",
+            "expected": "弃置环境牌库顶的<b>*6*</b>张牌。"
+          }
+        },
+        {
+          "id": "eruption-discard-tooltipTrue",
+          "status": "offline-covered",
+          "view": "tooltip",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Canvas/Main Panel/Environment/Play Area/CardView PrimevalEruption-0 SmallCardFront/Tooltip/CardView PrimevalEruption-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "PrimevalEruption",
+            "inCardView": true,
+            "source": "<s>Discard the top <b>*6*</b> cards of the Environment deck.</s>",
+            "expected": "<s>弃置环境牌库顶的<b>*6*</b>张牌。</s>"
+          }
+        },
+        {
+          "id": "eruption-discard-idempotent",
+          "status": "excluded",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView PrimevalEruption-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "PrimevalEruption",
+            "inCardView": true,
+            "source": "弃置环境牌库顶的<b>*6*</b>张牌。",
+            "expected": null
+          }
+        },
+        {
+          "id": "eruption-discard-wrong-card",
+          "status": "excluded",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView UnknownCard-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "UnknownCard",
+            "inCardView": true,
+            "source": "Discard the top <b>*6*</b> cards of the Environment deck.",
+            "expected": null
+          }
+        },
+        {
+          "id": "eruption-discard-wrong-role",
+          "status": "excluded",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView PrimevalEruption-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Description Label",
+            "cardId": "PrimevalEruption",
+            "inCardView": true,
+            "source": "Discard the top <b>*6*</b> cards of the Environment deck.",
+            "expected": null
+          }
+        },
+        {
+          "id": "earth-fullFalse",
+          "status": "offline-covered",
+          "view": "full",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView ReturnToTheEarth-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "ReturnToTheEarth",
+            "inCardView": true,
+            "source": "Destroy <b>*4*</b> Item cards.",
+            "expected": "破坏<b>*4*</b>张物品牌。"
+          }
+        },
+        {
+          "id": "earth-fullTrue",
+          "status": "offline-covered",
+          "view": "full",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView ReturnToTheEarth-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "ReturnToTheEarth",
+            "inCardView": true,
+            "source": "<s>Destroy <b>*4*</b> Item cards.</s>",
+            "expected": "<s>破坏<b>*4*</b>张物品牌。</s>"
+          }
+        },
+        {
+          "id": "earth-temporaryFalse",
+          "status": "offline-covered",
+          "view": "temporary",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Canvas/Temporary Full Card Panel/CardView ReturnToTheEarth-0 FullCardFront (Temporary)/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "ReturnToTheEarth",
+            "inCardView": true,
+            "source": "Destroy <b>*4*</b> Item cards.",
+            "expected": "破坏<b>*4*</b>张物品牌。"
+          }
+        },
+        {
+          "id": "earth-temporaryTrue",
+          "status": "offline-covered",
+          "view": "temporary",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Canvas/Temporary Full Card Panel/CardView ReturnToTheEarth-0 FullCardFront (Temporary)/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "ReturnToTheEarth",
+            "inCardView": true,
+            "source": "<s>Destroy <b>*4*</b> Item cards.</s>",
+            "expected": "<s>破坏<b>*4*</b>张物品牌。</s>"
+          }
+        },
+        {
+          "id": "earth-tooltipFalse",
+          "status": "offline-covered",
+          "view": "tooltip",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Canvas/Main Panel/Environment/Play Area/CardView ReturnToTheEarth-0 SmallCardFront/Tooltip/CardView ReturnToTheEarth-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "ReturnToTheEarth",
+            "inCardView": true,
+            "source": "Destroy <b>*4*</b> Item cards.",
+            "expected": "破坏<b>*4*</b>张物品牌。"
+          }
+        },
+        {
+          "id": "earth-tooltipTrue",
+          "status": "offline-covered",
+          "view": "tooltip",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Canvas/Main Panel/Environment/Play Area/CardView ReturnToTheEarth-0 SmallCardFront/Tooltip/CardView ReturnToTheEarth-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "ReturnToTheEarth",
+            "inCardView": true,
+            "source": "<s>Destroy <b>*4*</b> Item cards.</s>",
+            "expected": "<s>破坏<b>*4*</b>张物品牌。</s>"
+          }
+        },
+        {
+          "id": "earth-idempotent",
+          "status": "excluded",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView ReturnToTheEarth-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "ReturnToTheEarth",
+            "inCardView": true,
+            "source": "破坏<b>*4*</b>张物品牌。",
+            "expected": null
+          }
+        },
+        {
+          "id": "earth-wrong-card",
+          "status": "excluded",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView UnknownCard-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "UnknownCard",
+            "inCardView": true,
+            "source": "Destroy <b>*4*</b> Item cards.",
+            "expected": null
+          }
+        },
+        {
+          "id": "earth-wrong-role",
+          "status": "excluded",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView ReturnToTheEarth-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Description Label",
+            "cardId": "ReturnToTheEarth",
+            "inCardView": true,
+            "source": "Destroy <b>*4*</b> Item cards.",
+            "expected": null
+          }
+        },
+        {
+          "id": "anky-fullFalse",
+          "status": "offline-covered",
+          "view": "full",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView CorneredAnkylosaurus-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "CorneredAnkylosaurus",
+            "inCardView": true,
+            "source": "This card deals the 2 targets other than itself with the highest HP <b>(Akash'Bhuta, Legacy/Fanatic)</b> 3 melee damage.",
+            "expected": "此牌对除自身以外生命值最高 <b>(阿卡什怖妲, 传承侠/狂信)</b>的2个目标各造成3点近战伤害。"
+          }
+        },
+        {
+          "id": "anky-fullTrue",
+          "status": "offline-covered",
+          "view": "full",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView CorneredAnkylosaurus-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "CorneredAnkylosaurus",
+            "inCardView": true,
+            "source": "<s>This card deals the 2 targets other than itself with the highest HP <b>(Akash'Bhuta, Legacy/Fanatic)</b> 3 melee damage.</s>",
+            "expected": "<s>此牌对除自身以外生命值最高 <b>(阿卡什怖妲, 传承侠/狂信)</b>的2个目标各造成3点近战伤害。</s>"
+          }
+        },
+        {
+          "id": "anky-temporaryFalse",
+          "status": "offline-covered",
+          "view": "temporary",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Canvas/Temporary Full Card Panel/CardView CorneredAnkylosaurus-0 FullCardFront (Temporary)/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "CorneredAnkylosaurus",
+            "inCardView": true,
+            "source": "This card deals the 2 targets other than itself with the highest HP <b>(Akash'Bhuta, Legacy/Fanatic)</b> 3 melee damage.",
+            "expected": "此牌对除自身以外生命值最高 <b>(阿卡什怖妲, 传承侠/狂信)</b>的2个目标各造成3点近战伤害。"
+          }
+        },
+        {
+          "id": "anky-temporaryTrue",
+          "status": "offline-covered",
+          "view": "temporary",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Canvas/Temporary Full Card Panel/CardView CorneredAnkylosaurus-0 FullCardFront (Temporary)/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "CorneredAnkylosaurus",
+            "inCardView": true,
+            "source": "<s>This card deals the 2 targets other than itself with the highest HP <b>(Akash'Bhuta, Legacy/Fanatic)</b> 3 melee damage.</s>",
+            "expected": "<s>此牌对除自身以外生命值最高 <b>(阿卡什怖妲, 传承侠/狂信)</b>的2个目标各造成3点近战伤害。</s>"
+          }
+        },
+        {
+          "id": "anky-tooltipFalse",
+          "status": "offline-covered",
+          "view": "tooltip",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Canvas/Main Panel/Environment/Play Area/CardView CorneredAnkylosaurus-0 SmallCardFront/Tooltip/CardView CorneredAnkylosaurus-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "CorneredAnkylosaurus",
+            "inCardView": true,
+            "source": "This card deals the 2 targets other than itself with the highest HP <b>(Akash'Bhuta, Legacy/Fanatic)</b> 3 melee damage.",
+            "expected": "此牌对除自身以外生命值最高 <b>(阿卡什怖妲, 传承侠/狂信)</b>的2个目标各造成3点近战伤害。"
+          }
+        },
+        {
+          "id": "anky-tooltipTrue",
+          "status": "offline-covered",
+          "view": "tooltip",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Canvas/Main Panel/Environment/Play Area/CardView CorneredAnkylosaurus-0 SmallCardFront/Tooltip/CardView CorneredAnkylosaurus-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "CorneredAnkylosaurus",
+            "inCardView": true,
+            "source": "<s>This card deals the 2 targets other than itself with the highest HP <b>(Akash'Bhuta, Legacy/Fanatic)</b> 3 melee damage.</s>",
+            "expected": "<s>此牌对除自身以外生命值最高 <b>(阿卡什怖妲, 传承侠/狂信)</b>的2个目标各造成3点近战伤害。</s>"
+          }
+        },
+        {
+          "id": "anky-idempotent",
+          "status": "excluded",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView CorneredAnkylosaurus-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "CorneredAnkylosaurus",
+            "inCardView": true,
+            "source": "此牌对除自身以外生命值最高 <b>(阿卡什怖妲, 传承侠/狂信)</b>的2个目标各造成3点近战伤害。",
+            "expected": null
+          }
+        },
+        {
+          "id": "anky-wrong-card",
+          "status": "excluded",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView UnknownCard-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "UnknownCard",
+            "inCardView": true,
+            "source": "This card deals the 2 targets other than itself with the highest HP <b>(Akash'Bhuta, Legacy/Fanatic)</b> 3 melee damage.",
+            "expected": null
+          }
+        },
+        {
+          "id": "anky-wrong-role",
+          "status": "excluded",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView CorneredAnkylosaurus-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Description Label",
+            "cardId": "CorneredAnkylosaurus",
+            "inCardView": true,
+            "source": "This card deals the 2 targets other than itself with the highest HP <b>(Akash'Bhuta, Legacy/Fanatic)</b> 3 melee damage.",
+            "expected": null
+          }
+        },
+        {
+          "id": "ptero-fullFalse",
+          "status": "offline-covered",
+          "view": "full",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView PterodactylThief-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "PterodactylThief",
+            "inCardView": true,
+            "source": "This card deals the target other than itself with the highest HP <b>(Akash'Bhuta)</b> X sonic damage, where X is the number of cards under this card plus 1 <b>(1)</b>.",
+            "expected": "此牌对除自身以外生命值最高 <b>(阿卡什怖妲)</b>的目标造成X点音波伤害，X为此牌下方的卡牌数量加1 <b>(1)</b>。"
+          }
+        },
+        {
+          "id": "ptero-fullTrue",
+          "status": "offline-covered",
+          "view": "full",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView PterodactylThief-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "PterodactylThief",
+            "inCardView": true,
+            "source": "<s>This card deals the target other than itself with the highest HP <b>(Akash'Bhuta)</b> X sonic damage, where X is the number of cards under this card plus 1 <b>(1)</b>.</s>",
+            "expected": "<s>此牌对除自身以外生命值最高 <b>(阿卡什怖妲)</b>的目标造成X点音波伤害，X为此牌下方的卡牌数量加1 <b>(1)</b>。</s>"
+          }
+        },
+        {
+          "id": "ptero-temporaryFalse",
+          "status": "offline-covered",
+          "view": "temporary",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Canvas/Temporary Full Card Panel/CardView PterodactylThief-0 FullCardFront (Temporary)/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "PterodactylThief",
+            "inCardView": true,
+            "source": "This card deals the target other than itself with the highest HP <b>(Akash'Bhuta)</b> X sonic damage, where X is the number of cards under this card plus 1 <b>(1)</b>.",
+            "expected": "此牌对除自身以外生命值最高 <b>(阿卡什怖妲)</b>的目标造成X点音波伤害，X为此牌下方的卡牌数量加1 <b>(1)</b>。"
+          }
+        },
+        {
+          "id": "ptero-temporaryTrue",
+          "status": "offline-covered",
+          "view": "temporary",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Canvas/Temporary Full Card Panel/CardView PterodactylThief-0 FullCardFront (Temporary)/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "PterodactylThief",
+            "inCardView": true,
+            "source": "<s>This card deals the target other than itself with the highest HP <b>(Akash'Bhuta)</b> X sonic damage, where X is the number of cards under this card plus 1 <b>(1)</b>.</s>",
+            "expected": "<s>此牌对除自身以外生命值最高 <b>(阿卡什怖妲)</b>的目标造成X点音波伤害，X为此牌下方的卡牌数量加1 <b>(1)</b>。</s>"
+          }
+        },
+        {
+          "id": "ptero-tooltipFalse",
+          "status": "offline-covered",
+          "view": "tooltip",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Canvas/Main Panel/Environment/Play Area/CardView PterodactylThief-0 SmallCardFront/Tooltip/CardView PterodactylThief-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "PterodactylThief",
+            "inCardView": true,
+            "source": "This card deals the target other than itself with the highest HP <b>(Akash'Bhuta)</b> X sonic damage, where X is the number of cards under this card plus 1 <b>(1)</b>.",
+            "expected": "此牌对除自身以外生命值最高 <b>(阿卡什怖妲)</b>的目标造成X点音波伤害，X为此牌下方的卡牌数量加1 <b>(1)</b>。"
+          }
+        },
+        {
+          "id": "ptero-tooltipTrue",
+          "status": "offline-covered",
+          "view": "tooltip",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Canvas/Main Panel/Environment/Play Area/CardView PterodactylThief-0 SmallCardFront/Tooltip/CardView PterodactylThief-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "PterodactylThief",
+            "inCardView": true,
+            "source": "<s>This card deals the target other than itself with the highest HP <b>(Akash'Bhuta)</b> X sonic damage, where X is the number of cards under this card plus 1 <b>(1)</b>.</s>",
+            "expected": "<s>此牌对除自身以外生命值最高 <b>(阿卡什怖妲)</b>的目标造成X点音波伤害，X为此牌下方的卡牌数量加1 <b>(1)</b>。</s>"
+          }
+        },
+        {
+          "id": "ptero-idempotent",
+          "status": "excluded",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView PterodactylThief-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "PterodactylThief",
+            "inCardView": true,
+            "source": "此牌对除自身以外生命值最高 <b>(阿卡什怖妲)</b>的目标造成X点音波伤害，X为此牌下方的卡牌数量加1 <b>(1)</b>。",
+            "expected": null
+          }
+        },
+        {
+          "id": "ptero-wrong-card",
+          "status": "excluded",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView UnknownCard-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "UnknownCard",
+            "inCardView": true,
+            "source": "This card deals the target other than itself with the highest HP <b>(Akash'Bhuta)</b> X sonic damage, where X is the number of cards under this card plus 1 <b>(1)</b>.",
+            "expected": null
+          }
+        },
+        {
+          "id": "ptero-wrong-role",
+          "status": "excluded",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView PterodactylThief-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Description Label",
+            "cardId": "PterodactylThief",
+            "inCardView": true,
+            "source": "This card deals the target other than itself with the highest HP <b>(Akash'Bhuta)</b> X sonic damage, where X is the number of cards under this card plus 1 <b>(1)</b>.",
+            "expected": null
+          }
+        },
+        {
+          "id": "trex-fullFalse",
+          "status": "offline-covered",
+          "view": "full",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView EnragedTRex-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "EnragedTRex",
+            "inCardView": true,
+            "source": "This card deals the target other than itself with the second lowest HP <b>(Living Rockslide)</b> 5 melee damage.",
+            "expected": "此牌对除自身以外生命值第二低 <b>(活体岩崩)</b>的目标造成5点近战伤害。"
+          }
+        },
+        {
+          "id": "trex-fullTrue",
+          "status": "offline-covered",
+          "view": "full",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView EnragedTRex-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "EnragedTRex",
+            "inCardView": true,
+            "source": "<s>This card deals the target other than itself with the second lowest HP <b>(Living Rockslide)</b> 5 melee damage.</s>",
+            "expected": "<s>此牌对除自身以外生命值第二低 <b>(活体岩崩)</b>的目标造成5点近战伤害。</s>"
+          }
+        },
+        {
+          "id": "trex-temporaryFalse",
+          "status": "offline-covered",
+          "view": "temporary",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Canvas/Temporary Full Card Panel/CardView EnragedTRex-0 FullCardFront (Temporary)/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "EnragedTRex",
+            "inCardView": true,
+            "source": "This card deals the target other than itself with the second lowest HP <b>(Living Rockslide)</b> 5 melee damage.",
+            "expected": "此牌对除自身以外生命值第二低 <b>(活体岩崩)</b>的目标造成5点近战伤害。"
+          }
+        },
+        {
+          "id": "trex-temporaryTrue",
+          "status": "offline-covered",
+          "view": "temporary",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Canvas/Temporary Full Card Panel/CardView EnragedTRex-0 FullCardFront (Temporary)/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "EnragedTRex",
+            "inCardView": true,
+            "source": "<s>This card deals the target other than itself with the second lowest HP <b>(Living Rockslide)</b> 5 melee damage.</s>",
+            "expected": "<s>此牌对除自身以外生命值第二低 <b>(活体岩崩)</b>的目标造成5点近战伤害。</s>"
+          }
+        },
+        {
+          "id": "trex-tooltipFalse",
+          "status": "offline-covered",
+          "view": "tooltip",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Canvas/Main Panel/Environment/Play Area/CardView EnragedTRex-0 SmallCardFront/Tooltip/CardView EnragedTRex-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "EnragedTRex",
+            "inCardView": true,
+            "source": "This card deals the target other than itself with the second lowest HP <b>(Living Rockslide)</b> 5 melee damage.",
+            "expected": "此牌对除自身以外生命值第二低 <b>(活体岩崩)</b>的目标造成5点近战伤害。"
+          }
+        },
+        {
+          "id": "trex-tooltipTrue",
+          "status": "offline-covered",
+          "view": "tooltip",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Canvas/Main Panel/Environment/Play Area/CardView EnragedTRex-0 SmallCardFront/Tooltip/CardView EnragedTRex-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "EnragedTRex",
+            "inCardView": true,
+            "source": "<s>This card deals the target other than itself with the second lowest HP <b>(Living Rockslide)</b> 5 melee damage.</s>",
+            "expected": "<s>此牌对除自身以外生命值第二低 <b>(活体岩崩)</b>的目标造成5点近战伤害。</s>"
+          }
+        },
+        {
+          "id": "trex-idempotent",
+          "status": "excluded",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView EnragedTRex-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "EnragedTRex",
+            "inCardView": true,
+            "source": "此牌对除自身以外生命值第二低 <b>(活体岩崩)</b>的目标造成5点近战伤害。",
+            "expected": null
+          }
+        },
+        {
+          "id": "trex-wrong-card",
+          "status": "excluded",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView UnknownCard-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "UnknownCard",
+            "inCardView": true,
+            "source": "This card deals the target other than itself with the second lowest HP <b>(Living Rockslide)</b> 5 melee damage.",
+            "expected": null
+          }
+        },
+        {
+          "id": "trex-wrong-role",
+          "status": "excluded",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView EnragedTRex-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Description Label",
+            "cardId": "EnragedTRex",
+            "inCardView": true,
+            "source": "This card deals the target other than itself with the second lowest HP <b>(Living Rockslide)</b> 5 melee damage.",
+            "expected": null
+          }
+        },
+        {
+          "id": "raptors-fullFalse",
+          "status": "offline-covered",
+          "view": "full",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView VelociraptorPack-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "VelociraptorPack",
+            "inCardView": true,
+            "source": "This card deals the non-Velociraptor Pack target with the lowest HP <b>(Ensnaring Brambles)</b> 2 melee damage.",
+            "expected": "此牌对“迅猛龙群”以外生命值最低 <b>(缠身荆棘)</b>的目标造成2点近战伤害。"
+          }
+        },
+        {
+          "id": "raptors-fullTrue",
+          "status": "offline-covered",
+          "view": "full",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView VelociraptorPack-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "VelociraptorPack",
+            "inCardView": true,
+            "source": "<s>This card deals the non-Velociraptor Pack target with the lowest HP <b>(Ensnaring Brambles)</b> 2 melee damage.</s>",
+            "expected": "<s>此牌对“迅猛龙群”以外生命值最低 <b>(缠身荆棘)</b>的目标造成2点近战伤害。</s>"
+          }
+        },
+        {
+          "id": "raptors-temporaryFalse",
+          "status": "offline-covered",
+          "view": "temporary",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Canvas/Temporary Full Card Panel/CardView VelociraptorPack-0 FullCardFront (Temporary)/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "VelociraptorPack",
+            "inCardView": true,
+            "source": "This card deals the non-Velociraptor Pack target with the lowest HP <b>(Ensnaring Brambles)</b> 2 melee damage.",
+            "expected": "此牌对“迅猛龙群”以外生命值最低 <b>(缠身荆棘)</b>的目标造成2点近战伤害。"
+          }
+        },
+        {
+          "id": "raptors-temporaryTrue",
+          "status": "offline-covered",
+          "view": "temporary",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Canvas/Temporary Full Card Panel/CardView VelociraptorPack-0 FullCardFront (Temporary)/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "VelociraptorPack",
+            "inCardView": true,
+            "source": "<s>This card deals the non-Velociraptor Pack target with the lowest HP <b>(Ensnaring Brambles)</b> 2 melee damage.</s>",
+            "expected": "<s>此牌对“迅猛龙群”以外生命值最低 <b>(缠身荆棘)</b>的目标造成2点近战伤害。</s>"
+          }
+        },
+        {
+          "id": "raptors-tooltipFalse",
+          "status": "offline-covered",
+          "view": "tooltip",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Canvas/Main Panel/Environment/Play Area/CardView VelociraptorPack-0 SmallCardFront/Tooltip/CardView VelociraptorPack-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "VelociraptorPack",
+            "inCardView": true,
+            "source": "This card deals the non-Velociraptor Pack target with the lowest HP <b>(Ensnaring Brambles)</b> 2 melee damage.",
+            "expected": "此牌对“迅猛龙群”以外生命值最低 <b>(缠身荆棘)</b>的目标造成2点近战伤害。"
+          }
+        },
+        {
+          "id": "raptors-tooltipTrue",
+          "status": "offline-covered",
+          "view": "tooltip",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Canvas/Main Panel/Environment/Play Area/CardView VelociraptorPack-0 SmallCardFront/Tooltip/CardView VelociraptorPack-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "VelociraptorPack",
+            "inCardView": true,
+            "source": "<s>This card deals the non-Velociraptor Pack target with the lowest HP <b>(Ensnaring Brambles)</b> 2 melee damage.</s>",
+            "expected": "<s>此牌对“迅猛龙群”以外生命值最低 <b>(缠身荆棘)</b>的目标造成2点近战伤害。</s>"
+          }
+        },
+        {
+          "id": "raptors-idempotent",
+          "status": "excluded",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView VelociraptorPack-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "VelociraptorPack",
+            "inCardView": true,
+            "source": "此牌对“迅猛龙群”以外生命值最低 <b>(缠身荆棘)</b>的目标造成2点近战伤害。",
+            "expected": null
+          }
+        },
+        {
+          "id": "raptors-wrong-card",
+          "status": "excluded",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView UnknownCard-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "UnknownCard",
+            "inCardView": true,
+            "source": "This card deals the non-Velociraptor Pack target with the lowest HP <b>(Ensnaring Brambles)</b> 2 melee damage.",
+            "expected": null
+          }
+        },
+        {
+          "id": "raptors-wrong-role",
+          "status": "excluded",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView VelociraptorPack-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Description Label",
+            "cardId": "VelociraptorPack",
+            "inCardView": true,
+            "source": "This card deals the non-Velociraptor Pack target with the lowest HP <b>(Ensnaring Brambles)</b> 2 melee damage.",
+            "expected": null
+          }
+        },
+        {
+          "id": "reject-0",
+          "status": "excluded",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView InterposingStalagmites-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "InterposingStalagmites",
+            "inCardView": true,
+            "source": "This card deals the non-Villain target with the lowest HP <b>(Unknown New Target)</b> 2 melee damage.",
+            "expected": null
+          }
+        },
+        {
+          "id": "reject-1",
+          "status": "excluded",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView InterposingStalagmites-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "InterposingStalagmites",
+            "inCardView": true,
+            "source": "This card deals the non-Villain target with the lowest HP <b>(The Argent Adept)</b> 3 melee damage.",
+            "expected": null
+          }
+        },
+        {
+          "id": "reject-2",
+          "status": "excluded",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView InterposingStalagmites-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "InterposingStalagmites",
+            "inCardView": true,
+            "source": "This card deals the Villain target with the lowest HP <b>(The Argent Adept)</b> 2 melee damage.",
+            "expected": null
+          }
+        },
+        {
+          "id": "reject-3",
+          "status": "excluded",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView InterposingStalagmites-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "InterposingStalagmites",
+            "inCardView": true,
+            "source": "This card deals the non-Villain target with the lowest HP <i>(The Argent Adept)</i> 2 melee damage.",
+            "expected": null
+          }
+        },
+        {
+          "id": "reject-4",
+          "status": "excluded",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView InterposingStalagmites-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "InterposingStalagmites",
+            "inCardView": true,
+            "source": "This card deals the non-Villain target with the lowest HP <b>(The Argent Adept)</b> <b>*2*</b> melee damage.",
+            "expected": null
+          }
+        },
+        {
+          "id": "reject-5",
+          "status": "excluded",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView InterposingStalagmites-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "InterposingStalagmites",
+            "inCardView": true,
+            "source": "This card deals the non-Villain target with the highest HP <b>(The Argent Adept)</b> 2 melee damage.",
+            "expected": null
+          }
+        },
+        {
+          "id": "reject-6",
+          "status": "excluded",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView InterposingStalagmites-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "InterposingStalagmites",
+            "inCardView": true,
+            "source": "This card deals the non-Villain target with the lowest HP <b>(The Argent Adept)</b> 2 melee damage. EXTRA",
+            "expected": null
+          }
+        },
+        {
+          "id": "annotation-format-0",
+          "status": "offline-covered",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView InterposingStalagmites-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "InterposingStalagmites",
+            "inCardView": true,
+            "source": "This card deals the non-Villain target with the lowest HP (Legacy) 2 melee damage.",
+            "expected": "此牌对生命值最低 (传承侠)的非反派目标造成2点近战伤害。"
+          }
+        },
+        {
+          "id": "annotation-format-1",
+          "status": "offline-covered",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView InterposingStalagmites-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "InterposingStalagmites",
+            "inCardView": true,
+            "source": "This card deals the non-Villain target with the lowest HP (<b>Legacy</b>) 2 melee damage.",
+            "expected": "此牌对生命值最低 (<b>传承侠</b>)的非反派目标造成2点近战伤害。"
+          }
+        },
+        {
+          "id": "annotation-format-2",
+          "status": "offline-covered",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView InterposingStalagmites-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "InterposingStalagmites",
+            "inCardView": true,
+            "source": "This card deals the non-Villain target with the lowest HP <b>(Legacy)</b> 2 melee damage.",
+            "expected": "此牌对生命值最低 <b>(传承侠)</b>的非反派目标造成2点近战伤害。"
+          }
+        },
+        {
+          "id": "annotation-format-3",
+          "status": "offline-covered",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView InterposingStalagmites-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "InterposingStalagmites",
+            "inCardView": true,
+            "source": "This card deals the non-Villain target with the lowest HP (5 tied) 2 melee damage.",
+            "expected": "此牌对生命值最低 (并列：5)的非反派目标造成2点近战伤害。"
+          }
+        },
+        {
+          "id": "annotation-format-4",
+          "status": "offline-covered",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView InterposingStalagmites-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "InterposingStalagmites",
+            "inCardView": true,
+            "source": "This card deals the non-Villain target with the lowest HP (Akash'Bhuta, Legacy/Fanatic) 2 melee damage.",
+            "expected": "此牌对生命值最低 (阿卡什怖妲, 传承侠/狂信)的非反派目标造成2点近战伤害。"
+          }
+        },
+        {
+          "id": "h-value-0",
+          "status": "offline-covered",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView ReturnToTheEarth-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "ReturnToTheEarth",
+            "inCardView": true,
+            "source": "Destroy <b>*0*</b> Item cards.",
+            "expected": "破坏<b>*0*</b>张物品牌。"
+          }
+        },
+        {
+          "id": "h-value-1",
+          "status": "offline-covered",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView ReturnToTheEarth-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "ReturnToTheEarth",
+            "inCardView": true,
+            "source": "Destroy <b>*1*</b> Item cards.",
+            "expected": "破坏<b>*1*</b>张物品牌。"
+          }
+        },
+        {
+          "id": "h-value-3",
+          "status": "offline-covered",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView ReturnToTheEarth-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "ReturnToTheEarth",
+            "inCardView": true,
+            "source": "Destroy <b>*3*</b> Item cards.",
+            "expected": "破坏<b>*3*</b>张物品牌。"
+          }
+        },
+        {
+          "id": "h-value-6",
+          "status": "offline-covered",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView ReturnToTheEarth-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "ReturnToTheEarth",
+            "inCardView": true,
+            "source": "Destroy <b>*6*</b> Item cards.",
+            "expected": "破坏<b>*6*</b>张物品牌。"
+          }
+        },
+        {
+          "id": "h-value-123",
+          "status": "offline-covered",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView ReturnToTheEarth-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "ReturnToTheEarth",
+            "inCardView": true,
+            "source": "Destroy <b>*123*</b> Item cards.",
+            "expected": "破坏<b>*123*</b>张物品牌。"
+          }
+        },
+        {
+          "id": "h-reject-0",
+          "status": "excluded",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView ReturnToTheEarth-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "ReturnToTheEarth",
+            "inCardView": true,
+            "source": "Destroy 4 Item cards.",
+            "expected": null
+          }
+        },
+        {
+          "id": "h-reject-1",
+          "status": "excluded",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView ReturnToTheEarth-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "ReturnToTheEarth",
+            "inCardView": true,
+            "source": "Destroy <b>*4</b> Item cards.",
+            "expected": null
+          }
+        },
+        {
+          "id": "h-reject-2",
+          "status": "excluded",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView ReturnToTheEarth-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "ReturnToTheEarth",
+            "inCardView": true,
+            "source": "Destroy <b>4</b> Item cards.",
+            "expected": null
+          }
+        },
+        {
+          "id": "h-reject-3",
+          "status": "excluded",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView ReturnToTheEarth-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "ReturnToTheEarth",
+            "inCardView": true,
+            "source": "Destroy <b>*4*</b> Ongoing cards.",
+            "expected": null
+          }
+        },
+        {
+          "id": "nemesis-hero0",
+          "status": "offline-covered",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Synthetic/NemesisIconView/hero/TooltipLabel",
+            "objectName": "TooltipLabel",
+            "cardId": "",
+            "inCardView": false,
+            "source": "Any time Akash'Bhuta and The Argent Adept deal damage to one another, that damage is increased by +1",
+            "expected": "阿卡什怖妲与银音秘师相互造成伤害时，该伤害+1。",
+            "nemesisTooltip": true
+          }
+        },
+        {
+          "id": "nemesis-hero1",
+          "status": "offline-covered",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Synthetic/NemesisIconView/hero/TooltipLabel",
+            "objectName": "TooltipLabel",
+            "cardId": "",
+            "inCardView": false,
+            "source": "ANY TIME AKASH'BHUTA AND THE ARGENT ADEPT DEAL DAMAGE TO ONE ANOTHER, THAT DAMAGE IS INCREASED BY +1",
+            "expected": "阿卡什怖妲与银音秘师相互造成伤害时，该伤害+1。",
+            "nemesisTooltip": true
+          }
+        },
+        {
+          "id": "nemesis-hero2",
+          "status": "offline-covered",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Synthetic/NemesisIconView/hero/TooltipLabel",
+            "objectName": "TooltipLabel",
+            "cardId": "",
+            "inCardView": false,
+            "source": "Any time Akash'Bhuta and The Argent Adept deal damage to one another, that damage is increased by +1.",
+            "expected": "阿卡什怖妲与银音秘师相互造成伤害时，该伤害+1。",
+            "nemesisTooltip": true
+          }
+        },
+        {
+          "id": "nemesis-hero3",
+          "status": "offline-covered",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Synthetic/NemesisIconView/hero/TooltipLabel",
+            "objectName": "TooltipLabel",
+            "cardId": "",
+            "inCardView": false,
+            "source": "Any time The Argent Adept and Akash'Bhuta deal damage to one another, that damage is increased by +1",
+            "expected": "银音秘师与阿卡什怖妲相互造成伤害时，该伤害+1。",
+            "nemesisTooltip": true
+          }
+        },
+        {
+          "id": "nemesis-villain0",
+          "status": "offline-covered",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Synthetic/NemesisIconView/villain/TooltipLabel",
+            "objectName": "TooltipLabel",
+            "cardId": "",
+            "inCardView": false,
+            "source": "Any time Akash'Bhuta and The Argent Adept deal damage to one another, that damage is increased by +1",
+            "expected": "阿卡什怖妲与银音秘师相互造成伤害时，该伤害+1。",
+            "nemesisTooltip": true
+          }
+        },
+        {
+          "id": "nemesis-villain1",
+          "status": "offline-covered",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Synthetic/NemesisIconView/villain/TooltipLabel",
+            "objectName": "TooltipLabel",
+            "cardId": "",
+            "inCardView": false,
+            "source": "ANY TIME AKASH'BHUTA AND THE ARGENT ADEPT DEAL DAMAGE TO ONE ANOTHER, THAT DAMAGE IS INCREASED BY +1",
+            "expected": "阿卡什怖妲与银音秘师相互造成伤害时，该伤害+1。",
+            "nemesisTooltip": true
+          }
+        },
+        {
+          "id": "nemesis-villain2",
+          "status": "offline-covered",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Synthetic/NemesisIconView/villain/TooltipLabel",
+            "objectName": "TooltipLabel",
+            "cardId": "",
+            "inCardView": false,
+            "source": "Any time Akash'Bhuta and The Argent Adept deal damage to one another, that damage is increased by +1.",
+            "expected": "阿卡什怖妲与银音秘师相互造成伤害时，该伤害+1。",
+            "nemesisTooltip": true
+          }
+        },
+        {
+          "id": "nemesis-villain3",
+          "status": "offline-covered",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Synthetic/NemesisIconView/villain/TooltipLabel",
+            "objectName": "TooltipLabel",
+            "cardId": "",
+            "inCardView": false,
+            "source": "Any time The Argent Adept and Akash'Bhuta deal damage to one another, that damage is increased by +1",
+            "expected": "银音秘师与阿卡什怖妲相互造成伤害时，该伤害+1。",
+            "nemesisTooltip": true
+          }
+        },
+        {
+          "id": "nemesis-invalid-0",
+          "status": "excluded",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Synthetic/NemesisIconView/TooltipLabel",
+            "objectName": "TooltipLabel",
+            "cardId": "",
+            "inCardView": false,
+            "source": "Any time Akash'Bhuta and The Argent Adept deal damage to one another, that damage is increased by +2",
+            "expected": null,
+            "nemesisTooltip": true
+          }
+        },
+        {
+          "id": "nemesis-invalid-1",
+          "status": "excluded",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Synthetic/NemesisIconView/TooltipLabel",
+            "objectName": "TooltipLabel",
+            "cardId": "",
+            "inCardView": false,
+            "source": "Any time Akash'Bhuta and The Argent Adept deal damage to any target, that damage is increased by +1",
+            "expected": null,
+            "nemesisTooltip": true
+          }
+        },
+        {
+          "id": "nemesis-invalid-2",
+          "status": "excluded",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Synthetic/NemesisIconView/TooltipLabel",
+            "objectName": "TooltipLabel",
+            "cardId": "",
+            "inCardView": false,
+            "source": "Any time Unknown Hero and The Argent Adept deal damage to one another, that damage is increased by +1",
+            "expected": null,
+            "nemesisTooltip": true
+          }
+        },
+        {
+          "id": "nemesis-unbound",
+          "status": "excluded",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Synthetic/TooltipLabel",
+            "objectName": "TooltipLabel",
+            "cardId": "",
+            "inCardView": false,
+            "source": "Any time Akash'Bhuta and The Argent Adept deal damage to one another, that damage is increased by +1",
+            "expected": null
+          }
+        },
+        {
+          "id": "nemesis-effect-not-equivalent",
+          "status": "excluded",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Synthetic/EffectView/TooltipLabel",
+            "objectName": "TooltipLabel",
+            "cardId": "",
+            "inCardView": false,
+            "source": "Any time Akash'Bhuta and The Argent Adept deal damage to one another, that damage is increased by +1",
+            "expected": null,
+            "effectTooltip": true
+          }
+        },
+        {
+          "id": "anky-flavor",
+          "status": "offline-covered",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView CorneredAnkylosaurus-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Flavor Text Label",
+            "cardId": "CorneredAnkylosaurus",
+            "inCardView": true,
+            "source": "“You think your armored hide will\r\nprotect you? The fires of Ra <b>cannot<b> be\r\nextinguished!”",
+            "expected": "“你以为这身甲皮就能护住你？\r\n拉神之火，\r\n<b>绝不会熄灭</b>！”"
+          }
+        },
+        {
+          "id": "anky-flavor-other-card",
+          "status": "excluded",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView OtherCard-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Flavor Text Label",
+            "cardId": "OtherCard",
+            "inCardView": true,
+            "source": "“You think your armored hide will\r\nprotect you? The fires of Ra <b>cannot<b> be\r\nextinguished!”",
+            "expected": null
+          }
+        },
+        {
+          "id": "anky-flavor-wrong-role",
+          "status": "excluded",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView CorneredAnkylosaurus-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "CorneredAnkylosaurus",
+            "inCardView": true,
+            "source": "“You think your armored hide will\r\nprotect you? The fires of Ra <b>cannot<b> be\r\nextinguished!”",
+            "expected": null
+          }
+        },
+        {
+          "id": "brambles-existing-mixed-phase",
+          "status": "offline-covered",
+          "view": "full",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.50原生插入字段组合；实测原文或明确合成变体，均待实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView EnsnaringBrambles-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "EnsnaringBrambles",
+            "inCardView": true,
+            "source": "Select the Hero target with the lowest HP <b>(The Argent Adept)</b>. −2 damage dealt by that target until the Villain <nobr><b>开始阶段</b></nobr>.",
+            "expected": "选择生命值最低 <b>(银音秘师)</b>的英雄目标。直到反派<nobr><b>开始阶段</b></nobr>，该目标造成的伤害−2。"
           }
         }
       ]

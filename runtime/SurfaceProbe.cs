@@ -177,7 +177,7 @@ internal sealed class SurfaceProbe {
  internal string? Complete(TMP_Text text,string source,string? previous){
   var view=text.GetComponentInParent<CardView>();
   string card=view?.Card?.Card?.CardDefinition.Identifier??"";
-  return completion.Apply(PathOf(text),text.gameObject.name,card,view!=null,text.GetComponentInParent<UnityEngine.UI.Button>()!=null,source,previous,IsEffectTooltip(text),IsButtonLabel(text));
+  return completion.Apply(PathOf(text),text.gameObject.name,card,view!=null,text.GetComponentInParent<UnityEngine.UI.Button>()!=null,source,previous,IsEffectTooltip(text),IsButtonLabel(text),IsNemesisTooltip(text));
  }
  static bool IsButtonLabel(TMP_Text text)=>DynamicDisplayRules.IsButtonLabelName(text.gameObject.name)
   && text.GetComponentInParent<UnityEngine.UI.Button>()!=null && text.GetComponentInParent<TMP_InputField>()==null;
@@ -187,6 +187,15 @@ internal sealed class SurfaceProbe {
   var helper=TooltipHelper.ShowingTooltipHelper;
   effect=helper==null?null:helper.GetComponentInParent<EffectView>();
   return effect!=null && effect.TooltipLabel==text;
+ }
+ // Verified in the pinned interop binding: NemesisIconView owns TooltipLabel.
+ // Both red villain and blue hero icons use this component; detached helpers retain the owner.
+ static bool IsNemesisTooltip(TMP_Text text){
+  var icon=text.GetComponentInParent<NemesisIconView>();
+  if(icon!=null && icon.TooltipLabel==text)return true;
+  var helper=TooltipHelper.ShowingTooltipHelper;
+  icon=helper==null?null:helper.GetComponentInParent<NemesisIconView>();
+  return icon!=null && icon.TooltipLabel==text;
  }
  static string PathOf(TMP_Text text){
   var parts=new List<string>();var node=text.transform;
@@ -207,9 +216,10 @@ internal sealed class SurfaceProbe {
     (text.GetComponentInParent<UnityEngine.UI.Button>()!=null &&
      (name=="Selection Button Label" || name=="Text" || name=="Text (TMP)" || name=="Label")));
    bool effectTooltip=IsEffectTooltip(text);
+   bool nemesisTooltip=IsNemesisTooltip(text);
    bool buttonLabel=IsButtonLabel(text);
    bool ruleLabel=inCard && name is "Body Label" or "Setup Label" or "Advanced Label" or "Advanced Heading Label";
-   if(!buttonLabel && !effectTooltip && !cardButton && !deckNameTitle && !ruleLabel && !SurfaceProbeRules.CanObserve(name,inCard,false))return null;
+   if(!buttonLabel && !effectTooltip && !nemesisTooltip && !cardButton && !deckNameTitle && !ruleLabel && !SurfaceProbeRules.CanObserve(name,inCard,false))return null;
    var parts=new List<string>();var node=text.transform;
    while(node!=null && parts.Count<32){parts.Add(node.name);node=node.parent;}
    // Never mark a truncated hierarchy.
@@ -229,7 +239,7 @@ internal sealed class SurfaceProbe {
     if(seen.Count<1200 && n<200 && seen.Add(key)){
      counts[name]=n+1;
      Plugin.Instance.Log.LogInfo("SURFACE_PROBE "+JsonSerializer.Serialize(new{
-      objectName=name,path,cardId=card,inCardView=inCard,cardButtonCandidate=cardButton,deckNameTitle,effectTooltip,buttonLabel,environmentDeckTitle,source=clipped,truncated=source.Length>3072,
+      objectName=name,path,cardId=card,inCardView=inCard,cardButtonCandidate=cardButton,deckNameTitle,effectTooltip,nemesisTooltip,buttonLabel,environmentDeckTitle,source=clipped,truncated=source.Length>3072,
       inputSource=text.m_inputSource.ToString(),markerCandidate=target!=null,
       confirmation=path==DynamicDisplayRules.FinishPath?DynamicDisplayRules.ParseConfirmation(clipped):null,
       status="observed-not-live-accepted"}));

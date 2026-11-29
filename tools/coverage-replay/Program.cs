@@ -26,7 +26,7 @@ string? BaseMatch(JsonElement x,string source)=>x.TryGetProperty("catalogId",out
 string? Match(JsonElement x,string source){
  var previous=probe.ApplyEnvironmentDeckTitle(Str(x,"objectName"),source,x.TryGetProperty("environmentDeckTitle",out var env) && env.GetBoolean())??BaseMatch(x,source);
  if(x.TryGetProperty("catalogId",out _))return previous;
- return completion.Apply(Str(x,"path"),Str(x,"objectName"),Str(x,"cardId"),x.GetProperty("inCardView").GetBoolean(),(x.TryGetProperty("cardButtonCandidate",out var b) && b.GetBoolean()) || (x.TryGetProperty("buttonLabel",out var bl) && bl.GetBoolean()),source,previous,x.TryGetProperty("effectTooltip",out var et) && et.GetBoolean(),x.TryGetProperty("buttonLabel",out var label) && label.GetBoolean())??previous;
+ return completion.Apply(Str(x,"path"),Str(x,"objectName"),Str(x,"cardId"),x.GetProperty("inCardView").GetBoolean(),(x.TryGetProperty("cardButtonCandidate",out var b) && b.GetBoolean()) || (x.TryGetProperty("buttonLabel",out var bl) && bl.GetBoolean()),source,previous,x.TryGetProperty("effectTooltip",out var et) && et.GetBoolean(),x.TryGetProperty("buttonLabel",out var label) && label.GetBoolean(),x.TryGetProperty("nemesisTooltip",out var nemesis) && nemesis.GetBoolean())??previous;
 }
 var contexts=contracts.RootElement.GetProperty("families").EnumerateArray()
  .SelectMany(f=>f.GetProperty("contexts").EnumerateArray())
