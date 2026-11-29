@@ -7,7 +7,7 @@ import shutil
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = '0.1.50-diag.1'
+VERSION = '0.1.51-diag.1'
 PLAYER_SHA256 = '9390b7d188be03974bff1ee3886099219bde5033a520769c48d5584ea830102d'
 PLUGIN = 'BepInEx/plugins/SotM2ChinesePrototype/'
 
@@ -20,7 +20,7 @@ def build(player_zip, dll, catalog, out, commit):
     binary = dll.read_bytes()
     if b'internal-diagnostics' not in binary or b'player-no-diagnostics' in binary:
         raise ValueError('An independently built diagnostic DLL is required')
-    for marker in ('SURFACE_PROBE ', 'SURFACE_PROBE_ENABLED', 'PROTOTYPE_LOADED 0.1.50'):
+    for marker in ('SURFACE_PROBE ', 'SURFACE_PROBE_ENABLED', 'PROTOTYPE_LOADED 0.1.51'):
         if marker.encode('utf-16le') not in binary:
             raise ValueError('Diagnostic marker missing: ' + marker)
     package = out / ('SotM2-Chinese-Diagnostic-' + VERSION)
@@ -51,11 +51,11 @@ def build(player_zip, dll, catalog, out, commit):
         (payload / 'sotm2.zh.prototype.cfg').write_bytes(z.read(prefix + 'payload/BepInEx/config/sotm2.zh.prototype.cfg'))
     for name in ('Manage-Names.ps1', 'Diagnostic-Logging.ps1'):
         shutil.copy2(ROOT / 'probe' / name, package / ('Manage.ps1' if name == 'Manage-Names.ps1' else name))
-    shutil.copy2(ROOT / 'docs/DIAGNOSTIC-0.1.50.md', package / '使用说明.md')
+    shutil.copy2(ROOT / 'docs/DIAGNOSTIC-0.1.51.md', package / '使用说明.md')
     names = sorted(p.name for p in payload.iterdir() if p.suffix != '.cfg')
     required = ('BepInEx/core/BepInEx.Unity.IL2CPP.dll', 'BepInEx/core/Il2CppInterop.Runtime.dll',
                 'BepInEx/interop/Sentinels2.dll', 'BepInEx/interop/Sentinels2Engine.dll', 'BepInEx/interop/Unity.TextMeshPro.dll')
-    manifest = dict(version=VERSION, pluginVersion='0.1.50', buildId=baseline['buildId'],
+    manifest = dict(version=VERSION, pluginVersion='0.1.51', buildId=baseline['buildId'],
         flavor='internal-diagnostics', diagnosticLogging=True, liveStatus='pending-user-test',
         sourceCommit=commit, baseline='v0.1.48', baselineZipSha256=PLAYER_SHA256,
         baselineSourceCommit=baseline['sourceCommit'], gameFiles=baseline['gameFiles'],

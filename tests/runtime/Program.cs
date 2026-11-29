@@ -601,7 +601,10 @@ foreach(var e in catalog.Cards){
  bool hasH=e.Source.Contains("{H"),hasSelector=selectorRegex050.IsMatch(e.Source);
  if(!hasH&&!hasSelector)continue;
  if(hasH)hRules050++;if(hasSelector)selectorRules050++;
- foreach(int h in new[]{3,4,5})foreach(var decoration in hasSelector?new[]{("", ""),(" <b>(Legacy/Fanatic)</b>"," <b>(传承侠/狂信)</b>"),(" <b>(Akash'Bhuta, Legacy/Fanatic)</b>"," <b>(阿卡什怖妲, 传承侠/狂信)</b>"),(" (Living Rockslide)"," (活体岩崩)"),(" <b>(5 tied)</b>"," <b>(并列：5)</b>")}:new[]{("","")}){
+ foreach(int h in new[]{3,4,5})foreach(var decoration in hasSelector?new[]{("", ""),(" <b>(Legacy/Fanatic)</b>"," <b>(传承侠/狂信)</b>"),(" <b>(Akash'Bhuta, Legacy/Fanatic)</b>"," <b>(阿卡什怖妲, 传承侠/狂信)</b>"),(" (Living Rockslide)"," (活体岩崩)"),(" <b>(5 tied)</b>"," <b>(并列：5)</b>"),
+ (" <b>(<nobr>none</nobr>)</b>"," <b>(<nobr>无</nobr>)</b>"),
+ (" <b>(Ra, Tachyon, 3 tied)</b>"," <b>(拉神, 快子, 并列：3)</b>"),
+ (" (<b>Legacy/<nobr>3 tied</nobr></b>)"," (<b>传承侠/<nobr>并列：3</nobr></b>)")}:new[]{("","")}){
   string en=Native050(e.Source,h,false),zh=Native050(e.Target,h,true);
   // Explicit anchor correspondence is audited against every catalog row.
   foreach(var pair in selectors050){
@@ -635,4 +638,29 @@ Check(ankylosaurus050.Length==12,"ankylosaurus exact source and corrected flavor
 var broken050=ankylosaurus050.First(e=>e.Source.Contains("<b>cannot<b>"));
 Check(Catalog.AuthoredFlavorSource(broken050).Contains("<b>cannot</b>"),"ankylosaurus reviewed tag repair");
 foreach(var bad in new[]{new DisplayEntry{ObjectName="Body Label",Card="CorneredAnkylosaurus",Source=broken050.Source},new DisplayEntry{ObjectName="Flavor Text Label",Card="OtherCard",Source=broken050.Source},new DisplayEntry{ObjectName="Flavor Text Label",Card="CorneredAnkylosaurus",Source=broken050.Source+"!"}})Check(Catalog.AuthoredFlavorSource(bad)==bad.Source,"no broad flavor markup waiver");
+// 0.1.51: observed empty and mixed list annotations, plus explicit structural negatives.
+const string slots051="This card deals the non-Villain target with the lowest HP {a} 2 melee damage.";
+foreach(var pair in new[]{
+ ("<b>(<nobr>none</nobr>)</b>","<b>(<nobr>无</nobr>)</b>"),
+ ("(none)","(无)"),
+ ("(<b>none</b>)","(<b>无</b>)"),
+ ("<b>(Citizen Blood, 3 tied)</b>","<b>(鲜血公民, 并列：3)</b>"),
+ ("<b>(Ra, Tachyon, 3 tied)</b>","<b>(拉神, 快子, 并列：3)</b>"),
+ ("<b>(<nobr>Ra, Tachyon, 3 tied</nobr>)</b>","<b>(<nobr>拉神, 快子, 并列：3</nobr>)</b>"),
+ ("<b>(Legacy/<nobr>3 tied</nobr>, Fanatic)</b>","<b>(传承侠/<nobr>并列：3</nobr>, 狂信)</b>")}){
+ var source=slots051.Replace("{a}",pair.Item1);
+ var actual=native049.Apply("Card","Body Label","InterposingStalagmites",true,false,source);
+ var expected="此牌对生命值最低 "+pair.Item2+"的非反派目标造成2点近战伤害。";
+ if(actual!=expected)Console.WriteLine("051EXPECTED="+expected+" ACTUAL="+actual);
+ Check(actual==expected,"empty/mixed annotation grammar "+pair.Item1);
+}
+foreach(var bad in new[]{
+ "<b>(<nobr>none)</b>","<b>(none</nobr>)</b>","<b>(<nobr><nobr>none</nobr></nobr>)</b>",
+ "<b>(<color=red>none</color>)</b>","<b>(Ra, unknown, 3 tied)</b>","<b>(Ra, 3 untied)</b>",
+ "<b>(Ra, 3 tied EXTRA)</b>","<b>(Ra, )</b>","<b>(, 3 tied)</b>","<b>(Ra//3 tied)</b>",
+ "<b>(<nobr>Ra, 3 tied)</b>","<b>(Ra</nobr>, 3 tied)</b>","<b>(Ra, 1234567 tied)</b>",
+ "<b>(Ra, <i>3 tied</i>)</b>","<b>(<nobr></nobr>)</b>","<b>(<nobr>unknown</nobr>)</b>"}){
+ var source=slots051.Replace("{a}",bad);
+ Check(native049.Apply("Card","Body Label","InterposingStalagmites",true,false,source)==null,"reject malformed or unknown annotation "+bad);
+}
 Console.WriteLine("FINAL_RUNTIME_CHECKS "+count);

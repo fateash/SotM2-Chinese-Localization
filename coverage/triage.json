@@ -3904,6 +3904,22 @@
       "reason": "Excavation完整中文正文中的X是本句明确定义的规则变量，数字3和变量均须保留。",
       "owner": "SotM2本地化维护",
       "nextAction": "保留规则变量，随卡牌代表场景检查画面与结算，本次记录不提升为实机验收。"
+    },
+    {
+      "id": "2e8e80211ea6cc9d9dea9e58",
+      "reviewedReason": "unresolved-full-string",
+      "disposition": "nonlinguistic",
+      "reason": "ThermalShockwave已完整中文的异能正文，X有明确中文定义并保留原生(0)注释；不存在英文语言残留。",
+      "owner": "SotM2本地化维护",
+      "nextAction": "保留X与原生数值；不改变显示字符串，不以离线分类代替实机结算验收。"
+    },
+    {
+      "id": "f5883f35254f637ddc52aced",
+      "reviewedReason": "unresolved-full-string",
+      "disposition": "nonlinguistic",
+      "reason": "FueledFreeze已完整中文正文，X为明确定义的持续牌数量；字面3及X需保留，不对规则变量翻译。",
+      "owner": "SotM2本地化维护",
+      "nextAction": "保留X与原生数值；不改变显示字符串，不以离线分类代替实机结算验收。"
     }
   ]
 }

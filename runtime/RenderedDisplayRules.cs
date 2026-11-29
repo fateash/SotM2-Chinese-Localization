@@ -22,7 +22,10 @@ public sealed class RenderedDisplayRules {
  const string Number=@"[+−-]?[0-9]{1,6}";
  const string StarNumber=@"(?:<b>\*"+Number+@"\*</b>|\*"+Number+@"\*)";
  const string NumericPreview=@"(?:\("+Number+@"\)|\(<b>"+Number+@"</b>\)|<b>\("+Number+@"\)</b>)";
- const string Annotation=@"(?:<b>\([^<>\r\n()]{1,512}\)</b>|\(<b>[^<>\r\n()]{1,512}</b>\)|\([^<>\r\n()]{1,512}\))";
+ // Native previews can wrap an empty candidate (or a list item) in nobr.
+ // Only the known tags are lexed here; balanced structure is checked below.
+ const string AnnotationText=@"(?:[^<>\r\n()]|</?nobr>){1,1024}";
+ const string Annotation=@"(?:<b>\("+AnnotationText+@"\)</b>|\(<b>"+AnnotationText+@"</b>\)|\("+AnnotationText+@"\))";
  static readonly Regex HExpression=new(HeroSpritePattern+@"(?:(?: (?:minus|plus) |[减加])[12])?",RegexOptions.CultureInvariant);
  static readonly (string En,string Zh)[] Comparisons={
   ("second highest HP","生命值第二高"),("second lowest HP","生命值第二低"),
@@ -66,14 +69,25 @@ public sealed class RenderedDisplayRules {
  }
  string? TranslateAnnotation(string value){
   if(value.Length==0)return "";
-  var m=Regex.Match(value,@"\A (?<open><b>)?\((?<inner><b>)?(?<text>[^<>\r\n()]{1,512})(?<innerClose></b>)?\)(?<close></b>)?\z",RegexOptions.CultureInvariant);
+  var m=Regex.Match(value,@"\A (?<open><b>)?\((?<inner><b>)?(?<text>"+AnnotationText+@")(?<innerClose></b>)?\)(?<close></b>)?\z",RegexOptions.CultureInvariant);
   if(!m.Success || m.Groups["open"].Success!=m.Groups["close"].Success || m.Groups["inner"].Success!=m.Groups["innerClose"].Success || m.Groups["open"].Success&&m.Groups["inner"].Success)return null;
-  string text=m.Groups["text"].Value;var tied=Regex.Match(text,@"\A(?<n>[0-9]{1,6}) tied\z");
-  string? translated=tied.Success?"并列："+tied.Groups["n"].Value:TranslateCandidates(text);
+  string text=m.Groups["text"].Value;
+  string? translated=TranslateCandidates(text);
   if(translated==null)return null;
   return value.Substring(0,m.Groups["text"].Index)+translated+value.Substring(m.Groups["text"].Index+text.Length);
  }
- string? TranslateCandidates(string text){
+ string? TranslateCandidates(string text,int depth=0){
+  if(text.Length==0 || text.Length>1024 || depth>16)return null;
+  // A single balanced wrapper may surround an atom or the entire list.
+  // Nested / mismatched wrappers and any other markup fail closed.
+  if(text.StartsWith("<nobr>",StringComparison.Ordinal) && text.EndsWith("</nobr>",StringComparison.Ordinal)
+     && text.IndexOf("<nobr>",6,StringComparison.Ordinal)<0 && text.IndexOf("</nobr>",StringComparison.Ordinal)==text.Length-7){
+   var inner=TranslateCandidates(text.Substring(6,text.Length-13),depth+1);
+   return inner==null?null:"<nobr>"+inner+"</nobr>";
+  }
+  if(text=="none")return "无";
+  var tied=Regex.Match(text,@"\A(?<n>[0-9]{1,6}) tied\z",RegexOptions.CultureInvariant);
+  if(tied.Success)return "并列："+tied.Groups["n"].Value;
   if(names.TryGetValue(text,out var name))return name;
   if(names.Values.Contains(text,StringComparer.Ordinal))return text;
   if(Regex.IsMatch(text,@"\A"+Number+@"\z"))return text;
@@ -81,7 +95,19 @@ public sealed class RenderedDisplayRules {
   // with slash alternatives; an unknown name leaves the complete authored line untouched.
   foreach(var separator in new[]{", ","/"," and "}){
    if(!text.Contains(separator,StringComparison.Ordinal))continue;
-   var parts=text.Split(new[]{separator},StringSplitOptions.None);var translated=parts.Select(TranslateCandidates).ToArray();
+   // Split only outside a nobr span, preserving the native comma/slash grouping.
+   var parts=new List<string>();int start=0;bool wrapped=false,invalid=false;
+   for(int i=0;i<text.Length;){
+    if(text.AsSpan(i).StartsWith("<nobr>")){if(wrapped){invalid=true;break;}wrapped=true;i+=6;continue;}
+    if(text.AsSpan(i).StartsWith("</nobr>")){if(!wrapped){invalid=true;break;}wrapped=false;i+=7;continue;}
+    if(text[i]=='<' || text[i]=='>'){invalid=true;break;}
+    if(!wrapped && text.AsSpan(i).StartsWith(separator)){parts.Add(text.Substring(start,i-start));i+=separator.Length;start=i;}
+    else i++;
+   }
+   if(invalid || wrapped)return null;
+   if(parts.Count==0)continue;
+   parts.Add(text.Substring(start));
+   var translated=parts.Select(p=>TranslateCandidates(p,depth+1)).ToArray();
    if(translated.All(x=>x!=null))return string.Join(separator,translated);
   }
   return null;
