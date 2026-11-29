@@ -14,7 +14,7 @@ using Handelabra.Sentinels2.Engine.Controller;
 using UObj=UnityEngine.Object;
 namespace SotM2Chinese;
 
-[BepInPlugin("sotm2.zh.prototype", "SotM2 Chinese Localization", "0.1.46")]
+[BepInPlugin("sotm2.zh.prototype", "SotM2 Chinese Localization", "0.1.48")]
 public sealed class Plugin:BasePlugin {
  internal static Plugin Instance=null!;
  internal static Catalog Texts=new();
@@ -36,8 +36,8 @@ public sealed class Plugin:BasePlugin {
 #endif
   if(File.Exists(surfacePath)){Surface=new SurfaceProbe(surfacePath);Diagnostics.Info("SURFACE_PROBE_ENABLED configured-pilot bounded-capture");}
   UiSources=new HashSet<string>(Texts.Ui.Select(e=>e.Source),StringComparer.Ordinal);
-  Diagnostics.Info("PROTOTYPE_LOADED 0.1.46 build=26880829 mode="+(Chinese?"Chinese":"Probe"));
-  Log.LogMessage("SotM2 Chinese Localization 0.1.46; game build 26880829");
+  Diagnostics.Info("PROTOTYPE_LOADED 0.1.48 build=26880829 mode="+(Chinese?"Chinese":"Probe"));
+  Log.LogMessage("SotM2 Chinese Localization 0.1.48; game build 26880829");
   // Resolve types/methods without patching the game model or rule engine.
   var method=typeof(TextHelper).GetMethods().Single(m=>m.Name=="ReplaceTemplatesAndInsertSpecifics"&&m.GetParameters().Length==8);
   Diagnostics.Info("DISPLAY_METHOD_RESOLVED "+method);
@@ -54,7 +54,7 @@ public sealed class Plugin:BasePlugin {
     harmony.Patch(loadImage,prefix:new HarmonyMethod(typeof(Plugin),nameof(DeckBackImageLoading)));
     var sprite=typeof(UnityEngine.UI.Image).GetProperty("sprite")!.GetSetMethod()!;
     harmony.Patch(sprite,prefix:new HarmonyMethod(typeof(Plugin),nameof(LogoSpriteInput)));
-    HeroArtwork.Report("hooks","HERO_ART_HOOK_INSTALLED version=0.1.46 build=26880829 assets=36 lazy-load");
+    HeroArtwork.Report("hooks","HERO_ART_HOOK_INSTALLED version=0.1.48 build=26880829 assets=36 lazy-load");
     Diagnostics.Info("VILLAIN_LOGO_HOOK_INSTALLED exact-name + bound-LogoImage; VILLAIN_DECKBACK_HOOK_INSTALLED LoadCardImage + bound-MainImage + small-deckback + atlas-dimensions; HERO_ART_HOOK_INSTALLED bound-MainImage + static-base-front/full-deckback/thumbnail + native-dimensions");
    }catch(Exception e){Log.LogWarning("VILLAIN_LOGO_HOOK_FALLBACK original artwork retained: "+e);}
    // This build writes card titles through the virtual text property setter.

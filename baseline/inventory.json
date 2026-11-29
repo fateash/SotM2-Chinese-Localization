@@ -26351,15 +26351,15 @@
       "sourceSha256": "15fe14bb2add041a15ca692a230bc45d543e2180f4225c722065f0ecbf04a1fc",
       "context": "卡组：TheWraith；对象：SmokeBombs / Spite；类型：flavor.quote。\n来源：TheWraithDeckList.json#/turnTakers/0/decks/0/cards/11/flavorQuotes/0/text。\n保留占位符、富文本标签、数字及原有换行；译文使用项目术语库。",
       "kind": "flavor.quote",
-      "route": "inventory",
-      "holdReason": "source-markup-needs-review",
+      "route": "card-exact",
       "origin": {
         "resource": "TheWraithDeckList.json",
         "pointer": "/turnTakers/0/decks/0/cards/11/flavorQuotes/0/text",
         "baselineKey": "TheWraithDeckList.json::turnTakers/@TheWraith/decks/@TheWraith/cards/@SmokeBombs/flavorQuotes/@Spite/text"
       },
       "card": "SmokeBombs",
-      "objectName": "Flavor Text Label"
+      "objectName": "Flavor Text Label",
+      "authoredMarkupRepair": "smokebombs-bold-v1"
     },
     {
       "key": "TheWraithDeckList.json::turnTakers/@TheWraith/decks/@TheWraith/cards/@SmokeBombs/flavorReference",

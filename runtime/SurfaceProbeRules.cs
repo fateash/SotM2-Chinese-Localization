@@ -28,7 +28,7 @@ public sealed class SurfaceProbeRules {
   return p;
  }
  public static bool CanObserve(string objectName,bool inCardView,bool inInputField)=>
-  !inCardView && !inInputField && ObservedObjects.Contains(objectName);
+  !inInputField && (inCardView ? objectName=="Flavor Text Label" : ObservedObjects.Contains(objectName));
  static bool ValidName(string s)=>!string.IsNullOrWhiteSpace(s) && s.Length<=100 && !s.Any(c=>char.IsDigit(c)||char.IsControl(c)||"<>{}".Contains(c));
  static readonly HashSet<string> EnvironmentNames=new(StringComparer.Ordinal){"Freedom Tower","Insula Primalis","Magmaria","Megalopolis","The Ruins of Atlantis","Wagner Mars Base"};
  public static bool IsEnvironmentTitleRole(string objectName,string parent,bool isDeckBack,bool isBoundTitle)=>

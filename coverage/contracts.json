@@ -1,20 +1,22 @@
 {
   "schemaVersion": 1,
   "reviewedFiles": {
-    "runtime/DynamicDisplayRules.cs": "40be92427a155263d018b69eba7333187db024c6267a45341b88a49c295a7876",
-    "runtime/SurfaceProbeRules.cs": "db102d9602726895b44ffdffe143016543c811d49781377b71bdbbf848c3c46e",
+    "runtime/DynamicDisplayRules.cs": "f7367112530ed0b9cd8584dc16c0431377881e5e613d4cd8bda85af22c194006",
+    "runtime/SurfaceProbeRules.cs": "b90856a8f40e3eda3a77ab0711edf9109fd04628f10a6e114a9c8f5db9dd8e66",
     "runtime/SurfaceProbe.cs": "b61b3f110f46cf08b9ad86d9c12ec434539e26ae4a64e189f6c121757977445f",
-    "runtime/Plugin.cs": "e1002c8b65fa7873fe39564571d31af9e061743002db94d7071a03c62d3ab311",
+    "runtime/Plugin.cs": "c0bc92d09b78cee672cd40d9ec51e1e1b929b62a0c393e48b14bfb6275c7b426",
     "runtime/DisplayRules.cs": "a2d9ce20b06781608cdd07b35eb364c7ea930f0d5934a7e8a124655d253ca6a4",
-    "probe/dynamic-pilot.json": "8a393faca6a8bb23bdbf258268fb83e4fe7108fab5aa0a65996e366f2e2360c2",
-    "runtime/RenderedDisplayRules.cs": "0fbdb89da7c7995c1fb1fa1e924853f2887220230eb443051d4b263042bef900",
+    "probe/dynamic-pilot.json": "ea0878a0904ff0d058b7ecf52548555ba192c9b0cf631d8358d1c3b3d2fb1e4e",
+    "runtime/RenderedDisplayRules.cs": "70abaf65701868aa2183c57905508193756f4af52f9416fdd84f45df6416bd6b",
     "runtime/EnvironmentTitleFont.cs": "6a83ff32aba9e014a85fa58f243e6872570fb907ec0132828e173da48fe78796",
     "runtime/VillainLogoRules.cs": "a60a35f1dc9ad9d6a77218c0a12b1e5433a3c6ace8377744a70fd4c0f6fb5dee",
     "runtime/VillainLogos.cs": "12083c91670eb495e7cf014ed2805d23e71e3d9b6b8895bf631062b0753cd030",
     "runtime/VillainDeckBacks.cs": "791239f7313896bd9abc219409f816aff68b8871f94b2c5c2cab642b2c059070",
     "runtime/VillainDeckBackRules.cs": "ef1e774de577a5fddb580e822ae7460424d8be0da3455ebcbe7a261ea5a9adfc",
     "runtime/HeroArtwork.cs": "b52ad008dd51a3ece9a947bcc973b25ed3939c86158213a015d4c5df97b290bc",
-    "runtime/HeroArtRules.cs": "0380ed49413e1001c0d6d65931f1ea7c4907336c6ec30f5dd7477a5dc3d9477f"
+    "runtime/HeroArtRules.cs": "0380ed49413e1001c0d6d65931f1ea7c4907336c6ec30f5dd7477a5dc3d9477f",
+    "runtime/Catalog.cs": "7d7ba85ee2368c3f5dd6ef81cd40f4dee312e0ce07dd70ee5214ede13d21d714",
+    "tools/inventory.py": "e90b4d607b07f256f8758a3fd44164a6e68e98c6795b36763c15e3e86508481c"
   },
   "families": [
     {
@@ -84402,6 +84404,3896 @@
             "fullCard": true,
             "width": 1200,
             "height": 2030
+          }
+        }
+      ]
+    },
+    {
+      "id": "live-fixes-0.1.47",
+      "templates": [
+        "hint.reaction.after.first",
+        "hint.discard.cards.upto",
+        "hint.increase.dealt"
+      ],
+      "contexts": [
+        {
+          "id": "lt003-0-1",
+          "status": "offline-covered",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "Click up to 1 card to discard it.",
+            "expected": "点击至多1张牌以将其弃置。"
+          }
+        },
+        {
+          "id": "lt003-hand-0-1",
+          "status": "offline-covered",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "Click up to 1 cards in hand to discard them.",
+            "expected": "点击至多1张手牌以将其弃置。"
+          }
+        },
+        {
+          "id": "lt004-0-1",
+          "status": "offline-covered",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "Click up to 1 targets to increase damage dealt by them.",
+            "expected": "点击至多1个目标，增加它们造成的伤害。"
+          }
+        },
+        {
+          "id": "lt003-0-3",
+          "status": "offline-covered",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "Click up to 3 cards to discard them.",
+            "expected": "点击至多3张牌以将其弃置。"
+          }
+        },
+        {
+          "id": "lt003-hand-0-3",
+          "status": "offline-covered",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "Click up to 3 cards in hand to discard them.",
+            "expected": "点击至多3张手牌以将其弃置。"
+          }
+        },
+        {
+          "id": "lt004-0-3",
+          "status": "offline-covered",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "Click up to 3 targets to increase damage dealt by them.",
+            "expected": "点击至多3个目标，增加它们造成的伤害。"
+          }
+        },
+        {
+          "id": "lt003-0-6",
+          "status": "offline-covered",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "Click up to 6 cards to discard them.",
+            "expected": "点击至多6张牌以将其弃置。"
+          }
+        },
+        {
+          "id": "lt003-hand-0-6",
+          "status": "offline-covered",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "Click up to 6 cards in hand to discard them.",
+            "expected": "点击至多6张手牌以将其弃置。"
+          }
+        },
+        {
+          "id": "lt004-0-6",
+          "status": "offline-covered",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "Click up to 6 targets to increase damage dealt by them.",
+            "expected": "点击至多6个目标，增加它们造成的伤害。"
+          }
+        },
+        {
+          "id": "lt003-0-12",
+          "status": "offline-covered",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "Click up to 12 cards to discard them.",
+            "expected": "点击至多12张牌以将其弃置。"
+          }
+        },
+        {
+          "id": "lt003-hand-0-12",
+          "status": "offline-covered",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "Click up to 12 cards in hand to discard them.",
+            "expected": "点击至多12张手牌以将其弃置。"
+          }
+        },
+        {
+          "id": "lt004-0-12",
+          "status": "offline-covered",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "Click up to 12 targets to increase damage dealt by them.",
+            "expected": "点击至多12个目标，增加它们造成的伤害。"
+          }
+        },
+        {
+          "id": "lt001-0-fire",
+          "status": "offline-covered",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "<b>Tachyon</b> dealt <b>Omnitron</b> 2 fire damage. Click a card to activate first.",
+            "expected": "<b>快子</b>已对<b>全能智创</b>造成2点火焰伤害。点击一张牌，先发动其效果。"
+          }
+        },
+        {
+          "id": "lt001-0-melee",
+          "status": "offline-covered",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "<b>Tachyon</b> dealt <b>Omnitron</b> 2 melee damage. Click a card to activate first.",
+            "expected": "<b>快子</b>已对<b>全能智创</b>造成2点近战伤害。点击一张牌，先发动其效果。"
+          }
+        },
+        {
+          "id": "lt001-0-cold",
+          "status": "offline-covered",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "<b>Tachyon</b> dealt <b>Omnitron</b> 2 cold damage. Click a card to activate first.",
+            "expected": "<b>快子</b>已对<b>全能智创</b>造成2点寒冷伤害。点击一张牌，先发动其效果。"
+          }
+        },
+        {
+          "id": "lt001-0-energy",
+          "status": "offline-covered",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "<b>Tachyon</b> dealt <b>Omnitron</b> 2 energy damage. Click a card to activate first.",
+            "expected": "<b>快子</b>已对<b>全能智创</b>造成2点能量伤害。点击一张牌，先发动其效果。"
+          }
+        },
+        {
+          "id": "lt001-0-infernal",
+          "status": "offline-covered",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "<b>Tachyon</b> dealt <b>Omnitron</b> 2 infernal damage. Click a card to activate first.",
+            "expected": "<b>快子</b>已对<b>全能智创</b>造成2点邪能伤害。点击一张牌，先发动其效果。"
+          }
+        },
+        {
+          "id": "lt001-0-lightning",
+          "status": "offline-covered",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "<b>Tachyon</b> dealt <b>Omnitron</b> 2 lightning damage. Click a card to activate first.",
+            "expected": "<b>快子</b>已对<b>全能智创</b>造成2点闪电伤害。点击一张牌，先发动其效果。"
+          }
+        },
+        {
+          "id": "lt001-0-projectile",
+          "status": "offline-covered",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "<b>Tachyon</b> dealt <b>Omnitron</b> 2 projectile damage. Click a card to activate first.",
+            "expected": "<b>快子</b>已对<b>全能智创</b>造成2点投射伤害。点击一张牌，先发动其效果。"
+          }
+        },
+        {
+          "id": "lt001-0-psychic",
+          "status": "offline-covered",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "<b>Tachyon</b> dealt <b>Omnitron</b> 2 psychic damage. Click a card to activate first.",
+            "expected": "<b>快子</b>已对<b>全能智创</b>造成2点精神伤害。点击一张牌，先发动其效果。"
+          }
+        },
+        {
+          "id": "lt001-0-radiant",
+          "status": "offline-covered",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "<b>Tachyon</b> dealt <b>Omnitron</b> 2 radiant damage. Click a card to activate first.",
+            "expected": "<b>快子</b>已对<b>全能智创</b>造成2点光耀伤害。点击一张牌，先发动其效果。"
+          }
+        },
+        {
+          "id": "lt001-0-sonic",
+          "status": "offline-covered",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "<b>Tachyon</b> dealt <b>Omnitron</b> 2 sonic damage. Click a card to activate first.",
+            "expected": "<b>快子</b>已对<b>全能智创</b>造成2点音波伤害。点击一张牌，先发动其效果。"
+          }
+        },
+        {
+          "id": "lt001-0-toxic",
+          "status": "offline-covered",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "<b>Tachyon</b> dealt <b>Omnitron</b> 2 toxic damage. Click a card to activate first.",
+            "expected": "<b>快子</b>已对<b>全能智创</b>造成2点毒素伤害。点击一张牌，先发动其效果。"
+          }
+        },
+        {
+          "id": "lt003-1-1",
+          "status": "offline-covered",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "<b>Adaptive Plating Subroutine:</b> Click up to 1 card to discard it.",
+            "expected": "<b>自适应装甲程序:</b> 点击至多1张牌以将其弃置。"
+          }
+        },
+        {
+          "id": "lt003-hand-1-1",
+          "status": "offline-covered",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "<b>Adaptive Plating Subroutine:</b> Click up to 1 cards in hand to discard them.",
+            "expected": "<b>自适应装甲程序:</b> 点击至多1张手牌以将其弃置。"
+          }
+        },
+        {
+          "id": "lt004-1-1",
+          "status": "offline-covered",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "<b>Adaptive Plating Subroutine:</b> Click up to 1 targets to increase damage dealt by them.",
+            "expected": "<b>自适应装甲程序:</b> 点击至多1个目标，增加它们造成的伤害。"
+          }
+        },
+        {
+          "id": "lt003-1-3",
+          "status": "offline-covered",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "<b>Adaptive Plating Subroutine:</b> Click up to 3 cards to discard them.",
+            "expected": "<b>自适应装甲程序:</b> 点击至多3张牌以将其弃置。"
+          }
+        },
+        {
+          "id": "lt003-hand-1-3",
+          "status": "offline-covered",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "<b>Adaptive Plating Subroutine:</b> Click up to 3 cards in hand to discard them.",
+            "expected": "<b>自适应装甲程序:</b> 点击至多3张手牌以将其弃置。"
+          }
+        },
+        {
+          "id": "lt004-1-3",
+          "status": "offline-covered",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "<b>Adaptive Plating Subroutine:</b> Click up to 3 targets to increase damage dealt by them.",
+            "expected": "<b>自适应装甲程序:</b> 点击至多3个目标，增加它们造成的伤害。"
+          }
+        },
+        {
+          "id": "lt003-1-6",
+          "status": "offline-covered",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "<b>Adaptive Plating Subroutine:</b> Click up to 6 cards to discard them.",
+            "expected": "<b>自适应装甲程序:</b> 点击至多6张牌以将其弃置。"
+          }
+        },
+        {
+          "id": "lt003-hand-1-6",
+          "status": "offline-covered",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "<b>Adaptive Plating Subroutine:</b> Click up to 6 cards in hand to discard them.",
+            "expected": "<b>自适应装甲程序:</b> 点击至多6张手牌以将其弃置。"
+          }
+        },
+        {
+          "id": "lt004-1-6",
+          "status": "offline-covered",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "<b>Adaptive Plating Subroutine:</b> Click up to 6 targets to increase damage dealt by them.",
+            "expected": "<b>自适应装甲程序:</b> 点击至多6个目标，增加它们造成的伤害。"
+          }
+        },
+        {
+          "id": "lt003-1-12",
+          "status": "offline-covered",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "<b>Adaptive Plating Subroutine:</b> Click up to 12 cards to discard them.",
+            "expected": "<b>自适应装甲程序:</b> 点击至多12张牌以将其弃置。"
+          }
+        },
+        {
+          "id": "lt003-hand-1-12",
+          "status": "offline-covered",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "<b>Adaptive Plating Subroutine:</b> Click up to 12 cards in hand to discard them.",
+            "expected": "<b>自适应装甲程序:</b> 点击至多12张手牌以将其弃置。"
+          }
+        },
+        {
+          "id": "lt004-1-12",
+          "status": "offline-covered",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "<b>Adaptive Plating Subroutine:</b> Click up to 12 targets to increase damage dealt by them.",
+            "expected": "<b>自适应装甲程序:</b> 点击至多12个目标，增加它们造成的伤害。"
+          }
+        },
+        {
+          "id": "lt001-1-fire",
+          "status": "offline-covered",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "<b>Adaptive Plating Subroutine:</b> <b>Tachyon</b> dealt <b>Omnitron</b> 2 fire damage. Click a card to activate first.",
+            "expected": "<b>自适应装甲程序:</b> <b>快子</b>已对<b>全能智创</b>造成2点火焰伤害。点击一张牌，先发动其效果。"
+          }
+        },
+        {
+          "id": "lt001-1-melee",
+          "status": "offline-covered",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "<b>Adaptive Plating Subroutine:</b> <b>Tachyon</b> dealt <b>Omnitron</b> 2 melee damage. Click a card to activate first.",
+            "expected": "<b>自适应装甲程序:</b> <b>快子</b>已对<b>全能智创</b>造成2点近战伤害。点击一张牌，先发动其效果。"
+          }
+        },
+        {
+          "id": "lt001-1-cold",
+          "status": "offline-covered",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "<b>Adaptive Plating Subroutine:</b> <b>Tachyon</b> dealt <b>Omnitron</b> 2 cold damage. Click a card to activate first.",
+            "expected": "<b>自适应装甲程序:</b> <b>快子</b>已对<b>全能智创</b>造成2点寒冷伤害。点击一张牌，先发动其效果。"
+          }
+        },
+        {
+          "id": "lt001-1-energy",
+          "status": "offline-covered",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "<b>Adaptive Plating Subroutine:</b> <b>Tachyon</b> dealt <b>Omnitron</b> 2 energy damage. Click a card to activate first.",
+            "expected": "<b>自适应装甲程序:</b> <b>快子</b>已对<b>全能智创</b>造成2点能量伤害。点击一张牌，先发动其效果。"
+          }
+        },
+        {
+          "id": "lt001-1-infernal",
+          "status": "offline-covered",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "<b>Adaptive Plating Subroutine:</b> <b>Tachyon</b> dealt <b>Omnitron</b> 2 infernal damage. Click a card to activate first.",
+            "expected": "<b>自适应装甲程序:</b> <b>快子</b>已对<b>全能智创</b>造成2点邪能伤害。点击一张牌，先发动其效果。"
+          }
+        },
+        {
+          "id": "lt001-1-lightning",
+          "status": "offline-covered",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "<b>Adaptive Plating Subroutine:</b> <b>Tachyon</b> dealt <b>Omnitron</b> 2 lightning damage. Click a card to activate first.",
+            "expected": "<b>自适应装甲程序:</b> <b>快子</b>已对<b>全能智创</b>造成2点闪电伤害。点击一张牌，先发动其效果。"
+          }
+        },
+        {
+          "id": "lt001-1-projectile",
+          "status": "offline-covered",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "<b>Adaptive Plating Subroutine:</b> <b>Tachyon</b> dealt <b>Omnitron</b> 2 projectile damage. Click a card to activate first.",
+            "expected": "<b>自适应装甲程序:</b> <b>快子</b>已对<b>全能智创</b>造成2点投射伤害。点击一张牌，先发动其效果。"
+          }
+        },
+        {
+          "id": "lt001-1-psychic",
+          "status": "offline-covered",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "<b>Adaptive Plating Subroutine:</b> <b>Tachyon</b> dealt <b>Omnitron</b> 2 psychic damage. Click a card to activate first.",
+            "expected": "<b>自适应装甲程序:</b> <b>快子</b>已对<b>全能智创</b>造成2点精神伤害。点击一张牌，先发动其效果。"
+          }
+        },
+        {
+          "id": "lt001-1-radiant",
+          "status": "offline-covered",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "<b>Adaptive Plating Subroutine:</b> <b>Tachyon</b> dealt <b>Omnitron</b> 2 radiant damage. Click a card to activate first.",
+            "expected": "<b>自适应装甲程序:</b> <b>快子</b>已对<b>全能智创</b>造成2点光耀伤害。点击一张牌，先发动其效果。"
+          }
+        },
+        {
+          "id": "lt001-1-sonic",
+          "status": "offline-covered",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "<b>Adaptive Plating Subroutine:</b> <b>Tachyon</b> dealt <b>Omnitron</b> 2 sonic damage. Click a card to activate first.",
+            "expected": "<b>自适应装甲程序:</b> <b>快子</b>已对<b>全能智创</b>造成2点音波伤害。点击一张牌，先发动其效果。"
+          }
+        },
+        {
+          "id": "lt001-1-toxic",
+          "status": "offline-covered",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "<b>Adaptive Plating Subroutine:</b> <b>Tachyon</b> dealt <b>Omnitron</b> 2 toxic damage. Click a card to activate first.",
+            "expected": "<b>自适应装甲程序:</b> <b>快子</b>已对<b>全能智创</b>造成2点毒素伤害。点击一张牌，先发动其效果。"
+          }
+        },
+        {
+          "id": "lt003-2-1",
+          "status": "offline-covered",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "<b>Abduct and Interrogate:</b> Click up to 1 card to discard it.",
+            "expected": "<b>掳人逼供:</b> 点击至多1张牌以将其弃置。"
+          }
+        },
+        {
+          "id": "lt003-hand-2-1",
+          "status": "offline-covered",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "<b>Abduct and Interrogate:</b> Click up to 1 cards in hand to discard them.",
+            "expected": "<b>掳人逼供:</b> 点击至多1张手牌以将其弃置。"
+          }
+        },
+        {
+          "id": "lt004-2-1",
+          "status": "offline-covered",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "<b>Abduct and Interrogate:</b> Click up to 1 targets to increase damage dealt by them.",
+            "expected": "<b>掳人逼供:</b> 点击至多1个目标，增加它们造成的伤害。"
+          }
+        },
+        {
+          "id": "lt003-2-3",
+          "status": "offline-covered",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "<b>Abduct and Interrogate:</b> Click up to 3 cards to discard them.",
+            "expected": "<b>掳人逼供:</b> 点击至多3张牌以将其弃置。"
+          }
+        },
+        {
+          "id": "lt003-hand-2-3",
+          "status": "offline-covered",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "<b>Abduct and Interrogate:</b> Click up to 3 cards in hand to discard them.",
+            "expected": "<b>掳人逼供:</b> 点击至多3张手牌以将其弃置。"
+          }
+        },
+        {
+          "id": "lt004-2-3",
+          "status": "offline-covered",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "<b>Abduct and Interrogate:</b> Click up to 3 targets to increase damage dealt by them.",
+            "expected": "<b>掳人逼供:</b> 点击至多3个目标，增加它们造成的伤害。"
+          }
+        },
+        {
+          "id": "lt003-2-6",
+          "status": "offline-covered",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "<b>Abduct and Interrogate:</b> Click up to 6 cards to discard them.",
+            "expected": "<b>掳人逼供:</b> 点击至多6张牌以将其弃置。"
+          }
+        },
+        {
+          "id": "lt003-hand-2-6",
+          "status": "offline-covered",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "<b>Abduct and Interrogate:</b> Click up to 6 cards in hand to discard them.",
+            "expected": "<b>掳人逼供:</b> 点击至多6张手牌以将其弃置。"
+          }
+        },
+        {
+          "id": "lt004-2-6",
+          "status": "offline-covered",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "<b>Abduct and Interrogate:</b> Click up to 6 targets to increase damage dealt by them.",
+            "expected": "<b>掳人逼供:</b> 点击至多6个目标，增加它们造成的伤害。"
+          }
+        },
+        {
+          "id": "lt003-2-12",
+          "status": "offline-covered",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "<b>Abduct and Interrogate:</b> Click up to 12 cards to discard them.",
+            "expected": "<b>掳人逼供:</b> 点击至多12张牌以将其弃置。"
+          }
+        },
+        {
+          "id": "lt003-hand-2-12",
+          "status": "offline-covered",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "<b>Abduct and Interrogate:</b> Click up to 12 cards in hand to discard them.",
+            "expected": "<b>掳人逼供:</b> 点击至多12张手牌以将其弃置。"
+          }
+        },
+        {
+          "id": "lt004-2-12",
+          "status": "offline-covered",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "<b>Abduct and Interrogate:</b> Click up to 12 targets to increase damage dealt by them.",
+            "expected": "<b>掳人逼供:</b> 点击至多12个目标，增加它们造成的伤害。"
+          }
+        },
+        {
+          "id": "lt001-2-fire",
+          "status": "offline-covered",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "<b>Abduct and Interrogate:</b> <b>Tachyon</b> dealt <b>Omnitron</b> 2 fire damage. Click a card to activate first.",
+            "expected": "<b>掳人逼供:</b> <b>快子</b>已对<b>全能智创</b>造成2点火焰伤害。点击一张牌，先发动其效果。"
+          }
+        },
+        {
+          "id": "lt001-2-melee",
+          "status": "offline-covered",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "<b>Abduct and Interrogate:</b> <b>Tachyon</b> dealt <b>Omnitron</b> 2 melee damage. Click a card to activate first.",
+            "expected": "<b>掳人逼供:</b> <b>快子</b>已对<b>全能智创</b>造成2点近战伤害。点击一张牌，先发动其效果。"
+          }
+        },
+        {
+          "id": "lt001-2-cold",
+          "status": "offline-covered",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "<b>Abduct and Interrogate:</b> <b>Tachyon</b> dealt <b>Omnitron</b> 2 cold damage. Click a card to activate first.",
+            "expected": "<b>掳人逼供:</b> <b>快子</b>已对<b>全能智创</b>造成2点寒冷伤害。点击一张牌，先发动其效果。"
+          }
+        },
+        {
+          "id": "lt001-2-energy",
+          "status": "offline-covered",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "<b>Abduct and Interrogate:</b> <b>Tachyon</b> dealt <b>Omnitron</b> 2 energy damage. Click a card to activate first.",
+            "expected": "<b>掳人逼供:</b> <b>快子</b>已对<b>全能智创</b>造成2点能量伤害。点击一张牌，先发动其效果。"
+          }
+        },
+        {
+          "id": "lt001-2-infernal",
+          "status": "offline-covered",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "<b>Abduct and Interrogate:</b> <b>Tachyon</b> dealt <b>Omnitron</b> 2 infernal damage. Click a card to activate first.",
+            "expected": "<b>掳人逼供:</b> <b>快子</b>已对<b>全能智创</b>造成2点邪能伤害。点击一张牌，先发动其效果。"
+          }
+        },
+        {
+          "id": "lt001-2-lightning",
+          "status": "offline-covered",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "<b>Abduct and Interrogate:</b> <b>Tachyon</b> dealt <b>Omnitron</b> 2 lightning damage. Click a card to activate first.",
+            "expected": "<b>掳人逼供:</b> <b>快子</b>已对<b>全能智创</b>造成2点闪电伤害。点击一张牌，先发动其效果。"
+          }
+        },
+        {
+          "id": "lt001-2-projectile",
+          "status": "offline-covered",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "<b>Abduct and Interrogate:</b> <b>Tachyon</b> dealt <b>Omnitron</b> 2 projectile damage. Click a card to activate first.",
+            "expected": "<b>掳人逼供:</b> <b>快子</b>已对<b>全能智创</b>造成2点投射伤害。点击一张牌，先发动其效果。"
+          }
+        },
+        {
+          "id": "lt001-2-psychic",
+          "status": "offline-covered",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "<b>Abduct and Interrogate:</b> <b>Tachyon</b> dealt <b>Omnitron</b> 2 psychic damage. Click a card to activate first.",
+            "expected": "<b>掳人逼供:</b> <b>快子</b>已对<b>全能智创</b>造成2点精神伤害。点击一张牌，先发动其效果。"
+          }
+        },
+        {
+          "id": "lt001-2-radiant",
+          "status": "offline-covered",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "<b>Abduct and Interrogate:</b> <b>Tachyon</b> dealt <b>Omnitron</b> 2 radiant damage. Click a card to activate first.",
+            "expected": "<b>掳人逼供:</b> <b>快子</b>已对<b>全能智创</b>造成2点光耀伤害。点击一张牌，先发动其效果。"
+          }
+        },
+        {
+          "id": "lt001-2-sonic",
+          "status": "offline-covered",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "<b>Abduct and Interrogate:</b> <b>Tachyon</b> dealt <b>Omnitron</b> 2 sonic damage. Click a card to activate first.",
+            "expected": "<b>掳人逼供:</b> <b>快子</b>已对<b>全能智创</b>造成2点音波伤害。点击一张牌，先发动其效果。"
+          }
+        },
+        {
+          "id": "lt001-2-toxic",
+          "status": "offline-covered",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "<b>Abduct and Interrogate:</b> <b>Tachyon</b> dealt <b>Omnitron</b> 2 toxic damage. Click a card to activate first.",
+            "expected": "<b>掳人逼供:</b> <b>快子</b>已对<b>全能智创</b>造成2点毒素伤害。点击一张牌，先发动其效果。"
+          }
+        },
+        {
+          "id": "lt003-3-1",
+          "status": "offline-covered",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "<b>Syncopated Onslaught:</b> Click up to 1 card to discard it.",
+            "expected": "<b>切分猛攻:</b> 点击至多1张牌以将其弃置。"
+          }
+        },
+        {
+          "id": "lt003-hand-3-1",
+          "status": "offline-covered",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "<b>Syncopated Onslaught:</b> Click up to 1 cards in hand to discard them.",
+            "expected": "<b>切分猛攻:</b> 点击至多1张手牌以将其弃置。"
+          }
+        },
+        {
+          "id": "lt004-3-1",
+          "status": "offline-covered",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "<b>Syncopated Onslaught:</b> Click up to 1 targets to increase damage dealt by them.",
+            "expected": "<b>切分猛攻:</b> 点击至多1个目标，增加它们造成的伤害。"
+          }
+        },
+        {
+          "id": "lt003-3-3",
+          "status": "offline-covered",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "<b>Syncopated Onslaught:</b> Click up to 3 cards to discard them.",
+            "expected": "<b>切分猛攻:</b> 点击至多3张牌以将其弃置。"
+          }
+        },
+        {
+          "id": "lt003-hand-3-3",
+          "status": "offline-covered",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "<b>Syncopated Onslaught:</b> Click up to 3 cards in hand to discard them.",
+            "expected": "<b>切分猛攻:</b> 点击至多3张手牌以将其弃置。"
+          }
+        },
+        {
+          "id": "lt004-3-3",
+          "status": "offline-covered",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "<b>Syncopated Onslaught:</b> Click up to 3 targets to increase damage dealt by them.",
+            "expected": "<b>切分猛攻:</b> 点击至多3个目标，增加它们造成的伤害。"
+          }
+        },
+        {
+          "id": "lt003-3-6",
+          "status": "offline-covered",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "<b>Syncopated Onslaught:</b> Click up to 6 cards to discard them.",
+            "expected": "<b>切分猛攻:</b> 点击至多6张牌以将其弃置。"
+          }
+        },
+        {
+          "id": "lt003-hand-3-6",
+          "status": "offline-covered",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "<b>Syncopated Onslaught:</b> Click up to 6 cards in hand to discard them.",
+            "expected": "<b>切分猛攻:</b> 点击至多6张手牌以将其弃置。"
+          }
+        },
+        {
+          "id": "lt004-3-6",
+          "status": "offline-covered",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "<b>Syncopated Onslaught:</b> Click up to 6 targets to increase damage dealt by them.",
+            "expected": "<b>切分猛攻:</b> 点击至多6个目标，增加它们造成的伤害。"
+          }
+        },
+        {
+          "id": "lt003-3-12",
+          "status": "offline-covered",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "<b>Syncopated Onslaught:</b> Click up to 12 cards to discard them.",
+            "expected": "<b>切分猛攻:</b> 点击至多12张牌以将其弃置。"
+          }
+        },
+        {
+          "id": "lt003-hand-3-12",
+          "status": "offline-covered",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "<b>Syncopated Onslaught:</b> Click up to 12 cards in hand to discard them.",
+            "expected": "<b>切分猛攻:</b> 点击至多12张手牌以将其弃置。"
+          }
+        },
+        {
+          "id": "lt004-3-12",
+          "status": "offline-covered",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "<b>Syncopated Onslaught:</b> Click up to 12 targets to increase damage dealt by them.",
+            "expected": "<b>切分猛攻:</b> 点击至多12个目标，增加它们造成的伤害。"
+          }
+        },
+        {
+          "id": "lt001-3-fire",
+          "status": "offline-covered",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "<b>Syncopated Onslaught:</b> <b>Tachyon</b> dealt <b>Omnitron</b> 2 fire damage. Click a card to activate first.",
+            "expected": "<b>切分猛攻:</b> <b>快子</b>已对<b>全能智创</b>造成2点火焰伤害。点击一张牌，先发动其效果。"
+          }
+        },
+        {
+          "id": "lt001-3-melee",
+          "status": "offline-covered",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "<b>Syncopated Onslaught:</b> <b>Tachyon</b> dealt <b>Omnitron</b> 2 melee damage. Click a card to activate first.",
+            "expected": "<b>切分猛攻:</b> <b>快子</b>已对<b>全能智创</b>造成2点近战伤害。点击一张牌，先发动其效果。"
+          }
+        },
+        {
+          "id": "lt001-3-cold",
+          "status": "offline-covered",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "<b>Syncopated Onslaught:</b> <b>Tachyon</b> dealt <b>Omnitron</b> 2 cold damage. Click a card to activate first.",
+            "expected": "<b>切分猛攻:</b> <b>快子</b>已对<b>全能智创</b>造成2点寒冷伤害。点击一张牌，先发动其效果。"
+          }
+        },
+        {
+          "id": "lt001-3-energy",
+          "status": "offline-covered",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "<b>Syncopated Onslaught:</b> <b>Tachyon</b> dealt <b>Omnitron</b> 2 energy damage. Click a card to activate first.",
+            "expected": "<b>切分猛攻:</b> <b>快子</b>已对<b>全能智创</b>造成2点能量伤害。点击一张牌，先发动其效果。"
+          }
+        },
+        {
+          "id": "lt001-3-infernal",
+          "status": "offline-covered",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "<b>Syncopated Onslaught:</b> <b>Tachyon</b> dealt <b>Omnitron</b> 2 infernal damage. Click a card to activate first.",
+            "expected": "<b>切分猛攻:</b> <b>快子</b>已对<b>全能智创</b>造成2点邪能伤害。点击一张牌，先发动其效果。"
+          }
+        },
+        {
+          "id": "lt001-3-lightning",
+          "status": "offline-covered",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "<b>Syncopated Onslaught:</b> <b>Tachyon</b> dealt <b>Omnitron</b> 2 lightning damage. Click a card to activate first.",
+            "expected": "<b>切分猛攻:</b> <b>快子</b>已对<b>全能智创</b>造成2点闪电伤害。点击一张牌，先发动其效果。"
+          }
+        },
+        {
+          "id": "lt001-3-projectile",
+          "status": "offline-covered",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "<b>Syncopated Onslaught:</b> <b>Tachyon</b> dealt <b>Omnitron</b> 2 projectile damage. Click a card to activate first.",
+            "expected": "<b>切分猛攻:</b> <b>快子</b>已对<b>全能智创</b>造成2点投射伤害。点击一张牌，先发动其效果。"
+          }
+        },
+        {
+          "id": "lt001-3-psychic",
+          "status": "offline-covered",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "<b>Syncopated Onslaught:</b> <b>Tachyon</b> dealt <b>Omnitron</b> 2 psychic damage. Click a card to activate first.",
+            "expected": "<b>切分猛攻:</b> <b>快子</b>已对<b>全能智创</b>造成2点精神伤害。点击一张牌，先发动其效果。"
+          }
+        },
+        {
+          "id": "lt001-3-radiant",
+          "status": "offline-covered",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "<b>Syncopated Onslaught:</b> <b>Tachyon</b> dealt <b>Omnitron</b> 2 radiant damage. Click a card to activate first.",
+            "expected": "<b>切分猛攻:</b> <b>快子</b>已对<b>全能智创</b>造成2点光耀伤害。点击一张牌，先发动其效果。"
+          }
+        },
+        {
+          "id": "lt001-3-sonic",
+          "status": "offline-covered",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "<b>Syncopated Onslaught:</b> <b>Tachyon</b> dealt <b>Omnitron</b> 2 sonic damage. Click a card to activate first.",
+            "expected": "<b>切分猛攻:</b> <b>快子</b>已对<b>全能智创</b>造成2点音波伤害。点击一张牌，先发动其效果。"
+          }
+        },
+        {
+          "id": "lt001-3-toxic",
+          "status": "offline-covered",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "<b>Syncopated Onslaught:</b> <b>Tachyon</b> dealt <b>Omnitron</b> 2 toxic damage. Click a card to activate first.",
+            "expected": "<b>切分猛攻:</b> <b>快子</b>已对<b>全能智创</b>造成2点毒素伤害。点击一张牌，先发动其效果。"
+          }
+        },
+        {
+          "id": "lt-negative-0",
+          "status": "excluded",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "Click up to 1 cards to discard them.",
+            "expected": null
+          }
+        },
+        {
+          "id": "lt-negative-1",
+          "status": "excluded",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "Click up to 6 card to discard it.",
+            "expected": null
+          }
+        },
+        {
+          "id": "lt-negative-2",
+          "status": "excluded",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "Click up to 6 cards to discard it.",
+            "expected": null
+          }
+        },
+        {
+          "id": "lt-negative-3",
+          "status": "excluded",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "Click at least 6 cards to discard them.",
+            "expected": null
+          }
+        },
+        {
+          "id": "lt-negative-4",
+          "status": "excluded",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "Click up to 3 targets to increase damage dealt to them.",
+            "expected": null
+          }
+        },
+        {
+          "id": "lt-negative-5",
+          "status": "excluded",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "Click up to 3 targets to reduce damage dealt by them.",
+            "expected": null
+          }
+        },
+        {
+          "id": "lt-negative-6",
+          "status": "excluded",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "Click up to -3 targets to increase damage dealt by them.",
+            "expected": null
+          }
+        },
+        {
+          "id": "lt-negative-7",
+          "status": "excluded",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "<b>Tachyon</b> never dealt <b>Omnitron</b> 2 sonic damage. Click a card to activate first.",
+            "expected": null
+          }
+        },
+        {
+          "id": "lt-negative-8",
+          "status": "excluded",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "<b>Tachyon</b> dealt <b>Omnitron</b> 2 unknown damage. Click a card to activate first.",
+            "expected": null
+          }
+        },
+        {
+          "id": "lt-wrong-role-0",
+          "status": "excluded",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HP Label",
+            "objectName": "HP Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "Click up to 6 cards to discard them.",
+            "expected": null
+          }
+        },
+        {
+          "id": "lt-idempotent-0",
+          "status": "excluded",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "点击至多6张牌以将其弃置。",
+            "expected": null
+          }
+        },
+        {
+          "id": "lt-wrong-role-1",
+          "status": "excluded",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HP Label",
+            "objectName": "HP Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "Click up to 3 targets to increase damage dealt by them.",
+            "expected": null
+          }
+        },
+        {
+          "id": "lt-idempotent-1",
+          "status": "excluded",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "点击至多3个目标，增加它们造成的伤害。",
+            "expected": null
+          }
+        },
+        {
+          "id": "lt-wrong-role-2",
+          "status": "excluded",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HP Label",
+            "objectName": "HP Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "<b>Tachyon</b> dealt <b>Omnitron</b> 2 sonic damage. Click a card to activate first.",
+            "expected": null
+          }
+        },
+        {
+          "id": "lt-idempotent-2",
+          "status": "excluded",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "<b>快子</b>已对<b>全能智创</b>造成2点音波伤害。点击一张牌，先发动其效果。",
+            "expected": null
+          }
+        },
+        {
+          "id": "lt002-0",
+          "status": "offline-covered",
+          "view": "card",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/CardView SmokeBombs-0 FullCardFront/Flavor Text Label",
+            "objectName": "Flavor Text Label",
+            "cardId": "SmokeBombs",
+            "inCardView": true,
+            "source": "You think some smoke can stop me? You can’t hide\r\nfrom me. I’ve got you <b>right<b> where I want you!",
+            "expected": "你以为这点烟就能拦住我？你躲不掉的。\r\n你<b>正好</b>落进了我的圈套！"
+          }
+        },
+        {
+          "id": "lt002-1",
+          "status": "offline-covered",
+          "view": "card",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/Main Panel/TheWraith/Inner Panel/Foreground Elements/Hand/Card Container/CardView SmokeBombs-1 FullCardFront/Flavor Text Label",
+            "objectName": "Flavor Text Label",
+            "cardId": "SmokeBombs",
+            "inCardView": true,
+            "source": "You think some smoke can stop me? You can’t hide\r\nfrom me. I’ve got you <b>right<b> where I want you!",
+            "expected": "你以为这点烟就能拦住我？你躲不掉的。\r\n你<b>正好</b>落进了我的圈套！"
+          }
+        },
+        {
+          "id": "lt002-wrong-card-2",
+          "status": "excluded",
+          "view": "card",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/Main Panel/TheWraith/Inner Panel/Foreground Elements/Hand/Card Container/CardView SmokeBombs-1 FullCardFront/Flavor Text Label",
+            "objectName": "Flavor Text Label",
+            "cardId": "OtherCard",
+            "inCardView": true,
+            "source": "You think some smoke can stop me? You can’t hide\r\nfrom me. I’ve got you <b>right<b> where I want you!",
+            "expected": null
+          }
+        },
+        {
+          "id": "lt002-wrong-label-2",
+          "status": "excluded",
+          "view": "card",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/Main Panel/TheWraith/Inner Panel/Foreground Elements/Hand/Card Container/CardView SmokeBombs-1 FullCardFront/Flavor Text Label",
+            "objectName": "HP Label",
+            "cardId": "SmokeBombs",
+            "inCardView": true,
+            "source": "You think some smoke can stop me? You can’t hide\r\nfrom me. I’ve got you <b>right<b> where I want you!",
+            "expected": null
+          }
+        },
+        {
+          "id": "lt002-2",
+          "status": "offline-covered",
+          "view": "card",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/CardView SmokeBombs-0 FullCardFront/Flavor Text Label",
+            "objectName": "Flavor Text Label",
+            "cardId": "SmokeBombs",
+            "inCardView": true,
+            "source": "You think some smoke can stop me? You can’t hide\r\nfrom me. I’ve got you <b>right</b> where I want you!",
+            "expected": "你以为这点烟就能拦住我？你躲不掉的。\r\n你<b>正好</b>落进了我的圈套！"
+          }
+        },
+        {
+          "id": "lt002-3",
+          "status": "offline-covered",
+          "view": "card",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/Main Panel/TheWraith/Inner Panel/Foreground Elements/Hand/Card Container/CardView SmokeBombs-1 FullCardFront/Flavor Text Label",
+            "objectName": "Flavor Text Label",
+            "cardId": "SmokeBombs",
+            "inCardView": true,
+            "source": "You think some smoke can stop me? You can’t hide\r\nfrom me. I’ve got you <b>right</b> where I want you!",
+            "expected": "你以为这点烟就能拦住我？你躲不掉的。\r\n你<b>正好</b>落进了我的圈套！"
+          }
+        },
+        {
+          "id": "lt002-wrong-card-4",
+          "status": "excluded",
+          "view": "card",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/Main Panel/TheWraith/Inner Panel/Foreground Elements/Hand/Card Container/CardView SmokeBombs-1 FullCardFront/Flavor Text Label",
+            "objectName": "Flavor Text Label",
+            "cardId": "OtherCard",
+            "inCardView": true,
+            "source": "You think some smoke can stop me? You can’t hide\r\nfrom me. I’ve got you <b>right</b> where I want you!",
+            "expected": null
+          }
+        },
+        {
+          "id": "lt002-wrong-label-4",
+          "status": "excluded",
+          "view": "card",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/Main Panel/TheWraith/Inner Panel/Foreground Elements/Hand/Card Container/CardView SmokeBombs-1 FullCardFront/Flavor Text Label",
+            "objectName": "HP Label",
+            "cardId": "SmokeBombs",
+            "inCardView": true,
+            "source": "You think some smoke can stop me? You can’t hide\r\nfrom me. I’ve got you <b>right</b> where I want you!",
+            "expected": null
+          }
+        },
+        {
+          "id": "lt002-4",
+          "status": "offline-covered",
+          "view": "card",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/CardView SmokeBombs-0 FullCardFront/Flavor Text Label",
+            "objectName": "Flavor Text Label",
+            "cardId": "SmokeBombs",
+            "inCardView": true,
+            "source": "“You think some smoke can stop me? You can’t hide\r\nfrom me. I’ve got you <b>right<b> where I want you!”",
+            "expected": "“你以为这点烟就能拦住我？你躲不掉的。\r\n你<b>正好</b>落进了我的圈套！”"
+          }
+        },
+        {
+          "id": "lt002-5",
+          "status": "offline-covered",
+          "view": "card",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/Main Panel/TheWraith/Inner Panel/Foreground Elements/Hand/Card Container/CardView SmokeBombs-1 FullCardFront/Flavor Text Label",
+            "objectName": "Flavor Text Label",
+            "cardId": "SmokeBombs",
+            "inCardView": true,
+            "source": "“You think some smoke can stop me? You can’t hide\r\nfrom me. I’ve got you <b>right<b> where I want you!”",
+            "expected": "“你以为这点烟就能拦住我？你躲不掉的。\r\n你<b>正好</b>落进了我的圈套！”"
+          }
+        },
+        {
+          "id": "lt002-wrong-card-6",
+          "status": "excluded",
+          "view": "card",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/Main Panel/TheWraith/Inner Panel/Foreground Elements/Hand/Card Container/CardView SmokeBombs-1 FullCardFront/Flavor Text Label",
+            "objectName": "Flavor Text Label",
+            "cardId": "OtherCard",
+            "inCardView": true,
+            "source": "“You think some smoke can stop me? You can’t hide\r\nfrom me. I’ve got you <b>right<b> where I want you!”",
+            "expected": null
+          }
+        },
+        {
+          "id": "lt002-wrong-label-6",
+          "status": "excluded",
+          "view": "card",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/Main Panel/TheWraith/Inner Panel/Foreground Elements/Hand/Card Container/CardView SmokeBombs-1 FullCardFront/Flavor Text Label",
+            "objectName": "HP Label",
+            "cardId": "SmokeBombs",
+            "inCardView": true,
+            "source": "“You think some smoke can stop me? You can’t hide\r\nfrom me. I’ve got you <b>right<b> where I want you!”",
+            "expected": null
+          }
+        },
+        {
+          "id": "lt002-6",
+          "status": "offline-covered",
+          "view": "card",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/CardView SmokeBombs-0 FullCardFront/Flavor Text Label",
+            "objectName": "Flavor Text Label",
+            "cardId": "SmokeBombs",
+            "inCardView": true,
+            "source": "“You think some smoke can stop me? You can’t hide\r\nfrom me. I’ve got you <b>right</b> where I want you!”",
+            "expected": "“你以为这点烟就能拦住我？你躲不掉的。\r\n你<b>正好</b>落进了我的圈套！”"
+          }
+        },
+        {
+          "id": "lt002-7",
+          "status": "offline-covered",
+          "view": "card",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/Main Panel/TheWraith/Inner Panel/Foreground Elements/Hand/Card Container/CardView SmokeBombs-1 FullCardFront/Flavor Text Label",
+            "objectName": "Flavor Text Label",
+            "cardId": "SmokeBombs",
+            "inCardView": true,
+            "source": "“You think some smoke can stop me? You can’t hide\r\nfrom me. I’ve got you <b>right</b> where I want you!”",
+            "expected": "“你以为这点烟就能拦住我？你躲不掉的。\r\n你<b>正好</b>落进了我的圈套！”"
+          }
+        },
+        {
+          "id": "lt002-wrong-card-8",
+          "status": "excluded",
+          "view": "card",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/Main Panel/TheWraith/Inner Panel/Foreground Elements/Hand/Card Container/CardView SmokeBombs-1 FullCardFront/Flavor Text Label",
+            "objectName": "Flavor Text Label",
+            "cardId": "OtherCard",
+            "inCardView": true,
+            "source": "“You think some smoke can stop me? You can’t hide\r\nfrom me. I’ve got you <b>right</b> where I want you!”",
+            "expected": null
+          }
+        },
+        {
+          "id": "lt002-wrong-label-8",
+          "status": "excluded",
+          "view": "card",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/Main Panel/TheWraith/Inner Panel/Foreground Elements/Hand/Card Container/CardView SmokeBombs-1 FullCardFront/Flavor Text Label",
+            "objectName": "HP Label",
+            "cardId": "SmokeBombs",
+            "inCardView": true,
+            "source": "“You think some smoke can stop me? You can’t hide\r\nfrom me. I’ve got you <b>right</b> where I want you!”",
+            "expected": null
+          }
+        },
+        {
+          "id": "lt002-8",
+          "status": "offline-covered",
+          "view": "card",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/CardView SmokeBombs-0 FullCardFront/Flavor Text Label",
+            "objectName": "Flavor Text Label",
+            "cardId": "SmokeBombs",
+            "inCardView": true,
+            "source": "\"You think some smoke can stop me? You can’t hide\r\nfrom me. I’ve got you <b>right<b> where I want you!\"",
+            "expected": "\"你以为这点烟就能拦住我？你躲不掉的。\r\n你<b>正好</b>落进了我的圈套！\""
+          }
+        },
+        {
+          "id": "lt002-9",
+          "status": "offline-covered",
+          "view": "card",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/Main Panel/TheWraith/Inner Panel/Foreground Elements/Hand/Card Container/CardView SmokeBombs-1 FullCardFront/Flavor Text Label",
+            "objectName": "Flavor Text Label",
+            "cardId": "SmokeBombs",
+            "inCardView": true,
+            "source": "\"You think some smoke can stop me? You can’t hide\r\nfrom me. I’ve got you <b>right<b> where I want you!\"",
+            "expected": "\"你以为这点烟就能拦住我？你躲不掉的。\r\n你<b>正好</b>落进了我的圈套！\""
+          }
+        },
+        {
+          "id": "lt002-wrong-card-10",
+          "status": "excluded",
+          "view": "card",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/Main Panel/TheWraith/Inner Panel/Foreground Elements/Hand/Card Container/CardView SmokeBombs-1 FullCardFront/Flavor Text Label",
+            "objectName": "Flavor Text Label",
+            "cardId": "OtherCard",
+            "inCardView": true,
+            "source": "\"You think some smoke can stop me? You can’t hide\r\nfrom me. I’ve got you <b>right<b> where I want you!\"",
+            "expected": null
+          }
+        },
+        {
+          "id": "lt002-wrong-label-10",
+          "status": "excluded",
+          "view": "card",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/Main Panel/TheWraith/Inner Panel/Foreground Elements/Hand/Card Container/CardView SmokeBombs-1 FullCardFront/Flavor Text Label",
+            "objectName": "HP Label",
+            "cardId": "SmokeBombs",
+            "inCardView": true,
+            "source": "\"You think some smoke can stop me? You can’t hide\r\nfrom me. I’ve got you <b>right<b> where I want you!\"",
+            "expected": null
+          }
+        },
+        {
+          "id": "lt002-10",
+          "status": "offline-covered",
+          "view": "card",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/CardView SmokeBombs-0 FullCardFront/Flavor Text Label",
+            "objectName": "Flavor Text Label",
+            "cardId": "SmokeBombs",
+            "inCardView": true,
+            "source": "\"You think some smoke can stop me? You can’t hide\r\nfrom me. I’ve got you <b>right</b> where I want you!\"",
+            "expected": "\"你以为这点烟就能拦住我？你躲不掉的。\r\n你<b>正好</b>落进了我的圈套！\""
+          }
+        },
+        {
+          "id": "lt002-11",
+          "status": "offline-covered",
+          "view": "card",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/Main Panel/TheWraith/Inner Panel/Foreground Elements/Hand/Card Container/CardView SmokeBombs-1 FullCardFront/Flavor Text Label",
+            "objectName": "Flavor Text Label",
+            "cardId": "SmokeBombs",
+            "inCardView": true,
+            "source": "\"You think some smoke can stop me? You can’t hide\r\nfrom me. I’ve got you <b>right</b> where I want you!\"",
+            "expected": "\"你以为这点烟就能拦住我？你躲不掉的。\r\n你<b>正好</b>落进了我的圈套！\""
+          }
+        },
+        {
+          "id": "lt002-wrong-card-12",
+          "status": "excluded",
+          "view": "card",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/Main Panel/TheWraith/Inner Panel/Foreground Elements/Hand/Card Container/CardView SmokeBombs-1 FullCardFront/Flavor Text Label",
+            "objectName": "Flavor Text Label",
+            "cardId": "OtherCard",
+            "inCardView": true,
+            "source": "\"You think some smoke can stop me? You can’t hide\r\nfrom me. I’ve got you <b>right</b> where I want you!\"",
+            "expected": null
+          }
+        },
+        {
+          "id": "lt002-wrong-label-12",
+          "status": "excluded",
+          "view": "card",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/Main Panel/TheWraith/Inner Panel/Foreground Elements/Hand/Card Container/CardView SmokeBombs-1 FullCardFront/Flavor Text Label",
+            "objectName": "HP Label",
+            "cardId": "SmokeBombs",
+            "inCardView": true,
+            "source": "\"You think some smoke can stop me? You can’t hide\r\nfrom me. I’ve got you <b>right</b> where I want you!\"",
+            "expected": null
+          }
+        },
+        {
+          "id": "lt002-12",
+          "status": "offline-covered",
+          "view": "card",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/CardView SmokeBombs-0 FullCardFront/Flavor Text Label",
+            "objectName": "Flavor Text Label",
+            "cardId": "SmokeBombs",
+            "inCardView": true,
+            "source": "You think some smoke can stop me? You can’t hide\nfrom me. I’ve got you <b>right<b> where I want you!",
+            "expected": "你以为这点烟就能拦住我？你躲不掉的。\n你<b>正好</b>落进了我的圈套！"
+          }
+        },
+        {
+          "id": "lt002-13",
+          "status": "offline-covered",
+          "view": "card",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/Main Panel/TheWraith/Inner Panel/Foreground Elements/Hand/Card Container/CardView SmokeBombs-1 FullCardFront/Flavor Text Label",
+            "objectName": "Flavor Text Label",
+            "cardId": "SmokeBombs",
+            "inCardView": true,
+            "source": "You think some smoke can stop me? You can’t hide\nfrom me. I’ve got you <b>right<b> where I want you!",
+            "expected": "你以为这点烟就能拦住我？你躲不掉的。\n你<b>正好</b>落进了我的圈套！"
+          }
+        },
+        {
+          "id": "lt002-wrong-card-14",
+          "status": "excluded",
+          "view": "card",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/Main Panel/TheWraith/Inner Panel/Foreground Elements/Hand/Card Container/CardView SmokeBombs-1 FullCardFront/Flavor Text Label",
+            "objectName": "Flavor Text Label",
+            "cardId": "OtherCard",
+            "inCardView": true,
+            "source": "You think some smoke can stop me? You can’t hide\nfrom me. I’ve got you <b>right<b> where I want you!",
+            "expected": null
+          }
+        },
+        {
+          "id": "lt002-wrong-label-14",
+          "status": "excluded",
+          "view": "card",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/Main Panel/TheWraith/Inner Panel/Foreground Elements/Hand/Card Container/CardView SmokeBombs-1 FullCardFront/Flavor Text Label",
+            "objectName": "HP Label",
+            "cardId": "SmokeBombs",
+            "inCardView": true,
+            "source": "You think some smoke can stop me? You can’t hide\nfrom me. I’ve got you <b>right<b> where I want you!",
+            "expected": null
+          }
+        },
+        {
+          "id": "lt002-14",
+          "status": "offline-covered",
+          "view": "card",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/CardView SmokeBombs-0 FullCardFront/Flavor Text Label",
+            "objectName": "Flavor Text Label",
+            "cardId": "SmokeBombs",
+            "inCardView": true,
+            "source": "You think some smoke can stop me? You can’t hide\nfrom me. I’ve got you <b>right</b> where I want you!",
+            "expected": "你以为这点烟就能拦住我？你躲不掉的。\n你<b>正好</b>落进了我的圈套！"
+          }
+        },
+        {
+          "id": "lt002-15",
+          "status": "offline-covered",
+          "view": "card",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/Main Panel/TheWraith/Inner Panel/Foreground Elements/Hand/Card Container/CardView SmokeBombs-1 FullCardFront/Flavor Text Label",
+            "objectName": "Flavor Text Label",
+            "cardId": "SmokeBombs",
+            "inCardView": true,
+            "source": "You think some smoke can stop me? You can’t hide\nfrom me. I’ve got you <b>right</b> where I want you!",
+            "expected": "你以为这点烟就能拦住我？你躲不掉的。\n你<b>正好</b>落进了我的圈套！"
+          }
+        },
+        {
+          "id": "lt002-wrong-card-16",
+          "status": "excluded",
+          "view": "card",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/Main Panel/TheWraith/Inner Panel/Foreground Elements/Hand/Card Container/CardView SmokeBombs-1 FullCardFront/Flavor Text Label",
+            "objectName": "Flavor Text Label",
+            "cardId": "OtherCard",
+            "inCardView": true,
+            "source": "You think some smoke can stop me? You can’t hide\nfrom me. I’ve got you <b>right</b> where I want you!",
+            "expected": null
+          }
+        },
+        {
+          "id": "lt002-wrong-label-16",
+          "status": "excluded",
+          "view": "card",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/Main Panel/TheWraith/Inner Panel/Foreground Elements/Hand/Card Container/CardView SmokeBombs-1 FullCardFront/Flavor Text Label",
+            "objectName": "HP Label",
+            "cardId": "SmokeBombs",
+            "inCardView": true,
+            "source": "You think some smoke can stop me? You can’t hide\nfrom me. I’ve got you <b>right</b> where I want you!",
+            "expected": null
+          }
+        },
+        {
+          "id": "lt002-16",
+          "status": "offline-covered",
+          "view": "card",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/CardView SmokeBombs-0 FullCardFront/Flavor Text Label",
+            "objectName": "Flavor Text Label",
+            "cardId": "SmokeBombs",
+            "inCardView": true,
+            "source": "“You think some smoke can stop me? You can’t hide\nfrom me. I’ve got you <b>right<b> where I want you!”",
+            "expected": "“你以为这点烟就能拦住我？你躲不掉的。\n你<b>正好</b>落进了我的圈套！”"
+          }
+        },
+        {
+          "id": "lt002-17",
+          "status": "offline-covered",
+          "view": "card",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/Main Panel/TheWraith/Inner Panel/Foreground Elements/Hand/Card Container/CardView SmokeBombs-1 FullCardFront/Flavor Text Label",
+            "objectName": "Flavor Text Label",
+            "cardId": "SmokeBombs",
+            "inCardView": true,
+            "source": "“You think some smoke can stop me? You can’t hide\nfrom me. I’ve got you <b>right<b> where I want you!”",
+            "expected": "“你以为这点烟就能拦住我？你躲不掉的。\n你<b>正好</b>落进了我的圈套！”"
+          }
+        },
+        {
+          "id": "lt002-wrong-card-18",
+          "status": "excluded",
+          "view": "card",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/Main Panel/TheWraith/Inner Panel/Foreground Elements/Hand/Card Container/CardView SmokeBombs-1 FullCardFront/Flavor Text Label",
+            "objectName": "Flavor Text Label",
+            "cardId": "OtherCard",
+            "inCardView": true,
+            "source": "“You think some smoke can stop me? You can’t hide\nfrom me. I’ve got you <b>right<b> where I want you!”",
+            "expected": null
+          }
+        },
+        {
+          "id": "lt002-wrong-label-18",
+          "status": "excluded",
+          "view": "card",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/Main Panel/TheWraith/Inner Panel/Foreground Elements/Hand/Card Container/CardView SmokeBombs-1 FullCardFront/Flavor Text Label",
+            "objectName": "HP Label",
+            "cardId": "SmokeBombs",
+            "inCardView": true,
+            "source": "“You think some smoke can stop me? You can’t hide\nfrom me. I’ve got you <b>right<b> where I want you!”",
+            "expected": null
+          }
+        },
+        {
+          "id": "lt002-18",
+          "status": "offline-covered",
+          "view": "card",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/CardView SmokeBombs-0 FullCardFront/Flavor Text Label",
+            "objectName": "Flavor Text Label",
+            "cardId": "SmokeBombs",
+            "inCardView": true,
+            "source": "“You think some smoke can stop me? You can’t hide\nfrom me. I’ve got you <b>right</b> where I want you!”",
+            "expected": "“你以为这点烟就能拦住我？你躲不掉的。\n你<b>正好</b>落进了我的圈套！”"
+          }
+        },
+        {
+          "id": "lt002-19",
+          "status": "offline-covered",
+          "view": "card",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/Main Panel/TheWraith/Inner Panel/Foreground Elements/Hand/Card Container/CardView SmokeBombs-1 FullCardFront/Flavor Text Label",
+            "objectName": "Flavor Text Label",
+            "cardId": "SmokeBombs",
+            "inCardView": true,
+            "source": "“You think some smoke can stop me? You can’t hide\nfrom me. I’ve got you <b>right</b> where I want you!”",
+            "expected": "“你以为这点烟就能拦住我？你躲不掉的。\n你<b>正好</b>落进了我的圈套！”"
+          }
+        },
+        {
+          "id": "lt002-wrong-card-20",
+          "status": "excluded",
+          "view": "card",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/Main Panel/TheWraith/Inner Panel/Foreground Elements/Hand/Card Container/CardView SmokeBombs-1 FullCardFront/Flavor Text Label",
+            "objectName": "Flavor Text Label",
+            "cardId": "OtherCard",
+            "inCardView": true,
+            "source": "“You think some smoke can stop me? You can’t hide\nfrom me. I’ve got you <b>right</b> where I want you!”",
+            "expected": null
+          }
+        },
+        {
+          "id": "lt002-wrong-label-20",
+          "status": "excluded",
+          "view": "card",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/Main Panel/TheWraith/Inner Panel/Foreground Elements/Hand/Card Container/CardView SmokeBombs-1 FullCardFront/Flavor Text Label",
+            "objectName": "HP Label",
+            "cardId": "SmokeBombs",
+            "inCardView": true,
+            "source": "“You think some smoke can stop me? You can’t hide\nfrom me. I’ve got you <b>right</b> where I want you!”",
+            "expected": null
+          }
+        },
+        {
+          "id": "lt002-20",
+          "status": "offline-covered",
+          "view": "card",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/CardView SmokeBombs-0 FullCardFront/Flavor Text Label",
+            "objectName": "Flavor Text Label",
+            "cardId": "SmokeBombs",
+            "inCardView": true,
+            "source": "\"You think some smoke can stop me? You can’t hide\nfrom me. I’ve got you <b>right<b> where I want you!\"",
+            "expected": "\"你以为这点烟就能拦住我？你躲不掉的。\n你<b>正好</b>落进了我的圈套！\""
+          }
+        },
+        {
+          "id": "lt002-21",
+          "status": "offline-covered",
+          "view": "card",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/Main Panel/TheWraith/Inner Panel/Foreground Elements/Hand/Card Container/CardView SmokeBombs-1 FullCardFront/Flavor Text Label",
+            "objectName": "Flavor Text Label",
+            "cardId": "SmokeBombs",
+            "inCardView": true,
+            "source": "\"You think some smoke can stop me? You can’t hide\nfrom me. I’ve got you <b>right<b> where I want you!\"",
+            "expected": "\"你以为这点烟就能拦住我？你躲不掉的。\n你<b>正好</b>落进了我的圈套！\""
+          }
+        },
+        {
+          "id": "lt002-wrong-card-22",
+          "status": "excluded",
+          "view": "card",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/Main Panel/TheWraith/Inner Panel/Foreground Elements/Hand/Card Container/CardView SmokeBombs-1 FullCardFront/Flavor Text Label",
+            "objectName": "Flavor Text Label",
+            "cardId": "OtherCard",
+            "inCardView": true,
+            "source": "\"You think some smoke can stop me? You can’t hide\nfrom me. I’ve got you <b>right<b> where I want you!\"",
+            "expected": null
+          }
+        },
+        {
+          "id": "lt002-wrong-label-22",
+          "status": "excluded",
+          "view": "card",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/Main Panel/TheWraith/Inner Panel/Foreground Elements/Hand/Card Container/CardView SmokeBombs-1 FullCardFront/Flavor Text Label",
+            "objectName": "HP Label",
+            "cardId": "SmokeBombs",
+            "inCardView": true,
+            "source": "\"You think some smoke can stop me? You can’t hide\nfrom me. I’ve got you <b>right<b> where I want you!\"",
+            "expected": null
+          }
+        },
+        {
+          "id": "lt002-22",
+          "status": "offline-covered",
+          "view": "card",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/CardView SmokeBombs-0 FullCardFront/Flavor Text Label",
+            "objectName": "Flavor Text Label",
+            "cardId": "SmokeBombs",
+            "inCardView": true,
+            "source": "\"You think some smoke can stop me? You can’t hide\nfrom me. I’ve got you <b>right</b> where I want you!\"",
+            "expected": "\"你以为这点烟就能拦住我？你躲不掉的。\n你<b>正好</b>落进了我的圈套！\""
+          }
+        },
+        {
+          "id": "lt002-23",
+          "status": "offline-covered",
+          "view": "card",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/Main Panel/TheWraith/Inner Panel/Foreground Elements/Hand/Card Container/CardView SmokeBombs-1 FullCardFront/Flavor Text Label",
+            "objectName": "Flavor Text Label",
+            "cardId": "SmokeBombs",
+            "inCardView": true,
+            "source": "\"You think some smoke can stop me? You can’t hide\nfrom me. I’ve got you <b>right</b> where I want you!\"",
+            "expected": "\"你以为这点烟就能拦住我？你躲不掉的。\n你<b>正好</b>落进了我的圈套！\""
+          }
+        },
+        {
+          "id": "lt002-wrong-card-24",
+          "status": "excluded",
+          "view": "card",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/Main Panel/TheWraith/Inner Panel/Foreground Elements/Hand/Card Container/CardView SmokeBombs-1 FullCardFront/Flavor Text Label",
+            "objectName": "Flavor Text Label",
+            "cardId": "OtherCard",
+            "inCardView": true,
+            "source": "\"You think some smoke can stop me? You can’t hide\nfrom me. I’ve got you <b>right</b> where I want you!\"",
+            "expected": null
+          }
+        },
+        {
+          "id": "lt002-wrong-label-24",
+          "status": "excluded",
+          "view": "card",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "0.1.47：完整句式或指定卡面字段的合成/实测原文离线重放；输出待实机复验。",
+          "case": {
+            "path": "Canvas/Main Panel/TheWraith/Inner Panel/Foreground Elements/Hand/Card Container/CardView SmokeBombs-1 FullCardFront/Flavor Text Label",
+            "objectName": "HP Label",
+            "cardId": "SmokeBombs",
+            "inCardView": true,
+            "source": "\"You think some smoke can stop me? You can’t hide\nfrom me. I’ve got you <b>right</b> where I want you!\"",
+            "expected": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "source-immunity-0.1.48",
+      "templates": [],
+      "contexts": [
+        {
+          "id": "Hero-FreedomSecurityStaff-SmallCardFront-False",
+          "status": "offline-covered",
+          "view": "SmallCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "LT-005：英雄来源原文有实机证据；其余来源/布局为用户要求的合成覆盖，不代表实机验收。",
+          "case": {
+            "path": "Synthetic/SmallCardFront/CardView FreedomSecurityStaff/Effect Panel/Effect View(Clone)/Tooltip/Tooltip Label",
+            "objectName": "Tooltip Label",
+            "cardId": "FreedomSecurityStaff",
+            "inCardView": true,
+            "effectTooltip": true,
+            "source": "Freedom Security Staff is immune to damage dealt by Hero targets",
+            "expected": "自由安保无法受到英雄目标造成的伤害"
+          }
+        },
+        {
+          "id": "negative-role-Hero-FreedomSecurityStaff-SmallCardFront-False",
+          "status": "excluded",
+          "view": "SmallCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "LT-005：英雄来源原文有实机证据；其余来源/布局为用户要求的合成覆盖，不代表实机验收。",
+          "case": {
+            "path": "Synthetic/SmallCardFront/CardView FreedomSecurityStaff/Effect Panel/Effect View(Clone)/Tooltip/Tooltip Label",
+            "objectName": "Tooltip Label",
+            "cardId": "FreedomSecurityStaff",
+            "inCardView": true,
+            "effectTooltip": false,
+            "source": "Freedom Security Staff is immune to damage dealt by Hero targets",
+            "expected": null
+          }
+        },
+        {
+          "id": "Hero-FreedomSecurityStaff-SmallCardFront-True",
+          "status": "offline-covered",
+          "view": "SmallCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "LT-005：英雄来源原文有实机证据；其余来源/布局为用户要求的合成覆盖，不代表实机验收。",
+          "case": {
+            "path": "Synthetic/SmallCardFront/CardView FreedomSecurityStaff/Effect Panel/Effect View(Clone)/Tooltip/Tooltip Label",
+            "objectName": "Tooltip Label",
+            "cardId": "FreedomSecurityStaff",
+            "inCardView": true,
+            "effectTooltip": true,
+            "source": "Freedom Security Staff is <b>immune</b> to damage dealt by Hero targets",
+            "expected": "自由安保<b>无法受到</b>英雄目标造成的伤害"
+          }
+        },
+        {
+          "id": "negative-role-Hero-FreedomSecurityStaff-SmallCardFront-True",
+          "status": "excluded",
+          "view": "SmallCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "LT-005：英雄来源原文有实机证据；其余来源/布局为用户要求的合成覆盖，不代表实机验收。",
+          "case": {
+            "path": "Synthetic/SmallCardFront/CardView FreedomSecurityStaff/Effect Panel/Effect View(Clone)/Tooltip/Tooltip Label",
+            "objectName": "Tooltip Label",
+            "cardId": "FreedomSecurityStaff",
+            "inCardView": true,
+            "effectTooltip": false,
+            "source": "Freedom Security Staff is <b>immune</b> to damage dealt by Hero targets",
+            "expected": null
+          }
+        },
+        {
+          "id": "Hero-FreedomSecurityStaff-FullCardFront-False",
+          "status": "offline-covered",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "LT-005：英雄来源原文有实机证据；其余来源/布局为用户要求的合成覆盖，不代表实机验收。",
+          "case": {
+            "path": "Synthetic/FullCardFront/CardView FreedomSecurityStaff/Effect Panel/Effect View(Clone)/Tooltip/Tooltip Label",
+            "objectName": "Tooltip Label",
+            "cardId": "FreedomSecurityStaff",
+            "inCardView": true,
+            "effectTooltip": true,
+            "source": "Freedom Security Staff is immune to damage dealt by Hero targets",
+            "expected": "自由安保无法受到英雄目标造成的伤害"
+          }
+        },
+        {
+          "id": "negative-role-Hero-FreedomSecurityStaff-FullCardFront-False",
+          "status": "excluded",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "LT-005：英雄来源原文有实机证据；其余来源/布局为用户要求的合成覆盖，不代表实机验收。",
+          "case": {
+            "path": "Synthetic/FullCardFront/CardView FreedomSecurityStaff/Effect Panel/Effect View(Clone)/Tooltip/Tooltip Label",
+            "objectName": "Tooltip Label",
+            "cardId": "FreedomSecurityStaff",
+            "inCardView": true,
+            "effectTooltip": false,
+            "source": "Freedom Security Staff is immune to damage dealt by Hero targets",
+            "expected": null
+          }
+        },
+        {
+          "id": "Hero-FreedomSecurityStaff-FullCardFront-True",
+          "status": "offline-covered",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "LT-005：英雄来源原文有实机证据；其余来源/布局为用户要求的合成覆盖，不代表实机验收。",
+          "case": {
+            "path": "Synthetic/FullCardFront/CardView FreedomSecurityStaff/Effect Panel/Effect View(Clone)/Tooltip/Tooltip Label",
+            "objectName": "Tooltip Label",
+            "cardId": "FreedomSecurityStaff",
+            "inCardView": true,
+            "effectTooltip": true,
+            "source": "Freedom Security Staff is <b>immune</b> to damage dealt by Hero targets",
+            "expected": "自由安保<b>无法受到</b>英雄目标造成的伤害"
+          }
+        },
+        {
+          "id": "negative-role-Hero-FreedomSecurityStaff-FullCardFront-True",
+          "status": "excluded",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "LT-005：英雄来源原文有实机证据；其余来源/布局为用户要求的合成覆盖，不代表实机验收。",
+          "case": {
+            "path": "Synthetic/FullCardFront/CardView FreedomSecurityStaff/Effect Panel/Effect View(Clone)/Tooltip/Tooltip Label",
+            "objectName": "Tooltip Label",
+            "cardId": "FreedomSecurityStaff",
+            "inCardView": true,
+            "effectTooltip": false,
+            "source": "Freedom Security Staff is <b>immune</b> to damage dealt by Hero targets",
+            "expected": null
+          }
+        },
+        {
+          "id": "Hero-LegacyCharacter-SmallCardFront-False",
+          "status": "offline-covered",
+          "view": "SmallCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "LT-005：英雄来源原文有实机证据；其余来源/布局为用户要求的合成覆盖，不代表实机验收。",
+          "case": {
+            "path": "Synthetic/SmallCardFront/CardView LegacyCharacter/Effect Panel/Effect View(Clone)/Tooltip/Tooltip Label",
+            "objectName": "Tooltip Label",
+            "cardId": "LegacyCharacter",
+            "inCardView": true,
+            "effectTooltip": true,
+            "source": "Legacy is immune to damage dealt by Hero targets",
+            "expected": "传承侠无法受到英雄目标造成的伤害"
+          }
+        },
+        {
+          "id": "negative-role-Hero-LegacyCharacter-SmallCardFront-False",
+          "status": "excluded",
+          "view": "SmallCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "LT-005：英雄来源原文有实机证据；其余来源/布局为用户要求的合成覆盖，不代表实机验收。",
+          "case": {
+            "path": "Synthetic/SmallCardFront/CardView LegacyCharacter/Effect Panel/Effect View(Clone)/Tooltip/Tooltip Label",
+            "objectName": "Tooltip Label",
+            "cardId": "LegacyCharacter",
+            "inCardView": true,
+            "effectTooltip": false,
+            "source": "Legacy is immune to damage dealt by Hero targets",
+            "expected": null
+          }
+        },
+        {
+          "id": "Hero-LegacyCharacter-SmallCardFront-True",
+          "status": "offline-covered",
+          "view": "SmallCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "LT-005：英雄来源原文有实机证据；其余来源/布局为用户要求的合成覆盖，不代表实机验收。",
+          "case": {
+            "path": "Synthetic/SmallCardFront/CardView LegacyCharacter/Effect Panel/Effect View(Clone)/Tooltip/Tooltip Label",
+            "objectName": "Tooltip Label",
+            "cardId": "LegacyCharacter",
+            "inCardView": true,
+            "effectTooltip": true,
+            "source": "Legacy is <b>immune</b> to damage dealt by Hero targets",
+            "expected": "传承侠<b>无法受到</b>英雄目标造成的伤害"
+          }
+        },
+        {
+          "id": "negative-role-Hero-LegacyCharacter-SmallCardFront-True",
+          "status": "excluded",
+          "view": "SmallCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "LT-005：英雄来源原文有实机证据；其余来源/布局为用户要求的合成覆盖，不代表实机验收。",
+          "case": {
+            "path": "Synthetic/SmallCardFront/CardView LegacyCharacter/Effect Panel/Effect View(Clone)/Tooltip/Tooltip Label",
+            "objectName": "Tooltip Label",
+            "cardId": "LegacyCharacter",
+            "inCardView": true,
+            "effectTooltip": false,
+            "source": "Legacy is <b>immune</b> to damage dealt by Hero targets",
+            "expected": null
+          }
+        },
+        {
+          "id": "Hero-LegacyCharacter-FullCardFront-False",
+          "status": "offline-covered",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "LT-005：英雄来源原文有实机证据；其余来源/布局为用户要求的合成覆盖，不代表实机验收。",
+          "case": {
+            "path": "Synthetic/FullCardFront/CardView LegacyCharacter/Effect Panel/Effect View(Clone)/Tooltip/Tooltip Label",
+            "objectName": "Tooltip Label",
+            "cardId": "LegacyCharacter",
+            "inCardView": true,
+            "effectTooltip": true,
+            "source": "Legacy is immune to damage dealt by Hero targets",
+            "expected": "传承侠无法受到英雄目标造成的伤害"
+          }
+        },
+        {
+          "id": "negative-role-Hero-LegacyCharacter-FullCardFront-False",
+          "status": "excluded",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "LT-005：英雄来源原文有实机证据；其余来源/布局为用户要求的合成覆盖，不代表实机验收。",
+          "case": {
+            "path": "Synthetic/FullCardFront/CardView LegacyCharacter/Effect Panel/Effect View(Clone)/Tooltip/Tooltip Label",
+            "objectName": "Tooltip Label",
+            "cardId": "LegacyCharacter",
+            "inCardView": true,
+            "effectTooltip": false,
+            "source": "Legacy is immune to damage dealt by Hero targets",
+            "expected": null
+          }
+        },
+        {
+          "id": "Hero-LegacyCharacter-FullCardFront-True",
+          "status": "offline-covered",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "LT-005：英雄来源原文有实机证据；其余来源/布局为用户要求的合成覆盖，不代表实机验收。",
+          "case": {
+            "path": "Synthetic/FullCardFront/CardView LegacyCharacter/Effect Panel/Effect View(Clone)/Tooltip/Tooltip Label",
+            "objectName": "Tooltip Label",
+            "cardId": "LegacyCharacter",
+            "inCardView": true,
+            "effectTooltip": true,
+            "source": "Legacy is <b>immune</b> to damage dealt by Hero targets",
+            "expected": "传承侠<b>无法受到</b>英雄目标造成的伤害"
+          }
+        },
+        {
+          "id": "negative-role-Hero-LegacyCharacter-FullCardFront-True",
+          "status": "excluded",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "LT-005：英雄来源原文有实机证据；其余来源/布局为用户要求的合成覆盖，不代表实机验收。",
+          "case": {
+            "path": "Synthetic/FullCardFront/CardView LegacyCharacter/Effect Panel/Effect View(Clone)/Tooltip/Tooltip Label",
+            "objectName": "Tooltip Label",
+            "cardId": "LegacyCharacter",
+            "inCardView": true,
+            "effectTooltip": false,
+            "source": "Legacy is <b>immune</b> to damage dealt by Hero targets",
+            "expected": null
+          }
+        },
+        {
+          "id": "Hero-OmnitronCharacter-SmallCardFront-False",
+          "status": "offline-covered",
+          "view": "SmallCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "LT-005：英雄来源原文有实机证据；其余来源/布局为用户要求的合成覆盖，不代表实机验收。",
+          "case": {
+            "path": "Synthetic/SmallCardFront/CardView OmnitronCharacter/Effect Panel/Effect View(Clone)/Tooltip/Tooltip Label",
+            "objectName": "Tooltip Label",
+            "cardId": "OmnitronCharacter",
+            "inCardView": true,
+            "effectTooltip": true,
+            "source": "Omnitron is immune to damage dealt by Hero targets",
+            "expected": "全能智创无法受到英雄目标造成的伤害"
+          }
+        },
+        {
+          "id": "negative-role-Hero-OmnitronCharacter-SmallCardFront-False",
+          "status": "excluded",
+          "view": "SmallCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "LT-005：英雄来源原文有实机证据；其余来源/布局为用户要求的合成覆盖，不代表实机验收。",
+          "case": {
+            "path": "Synthetic/SmallCardFront/CardView OmnitronCharacter/Effect Panel/Effect View(Clone)/Tooltip/Tooltip Label",
+            "objectName": "Tooltip Label",
+            "cardId": "OmnitronCharacter",
+            "inCardView": true,
+            "effectTooltip": false,
+            "source": "Omnitron is immune to damage dealt by Hero targets",
+            "expected": null
+          }
+        },
+        {
+          "id": "Hero-OmnitronCharacter-SmallCardFront-True",
+          "status": "offline-covered",
+          "view": "SmallCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "LT-005：英雄来源原文有实机证据；其余来源/布局为用户要求的合成覆盖，不代表实机验收。",
+          "case": {
+            "path": "Synthetic/SmallCardFront/CardView OmnitronCharacter/Effect Panel/Effect View(Clone)/Tooltip/Tooltip Label",
+            "objectName": "Tooltip Label",
+            "cardId": "OmnitronCharacter",
+            "inCardView": true,
+            "effectTooltip": true,
+            "source": "Omnitron is <b>immune</b> to damage dealt by Hero targets",
+            "expected": "全能智创<b>无法受到</b>英雄目标造成的伤害"
+          }
+        },
+        {
+          "id": "negative-role-Hero-OmnitronCharacter-SmallCardFront-True",
+          "status": "excluded",
+          "view": "SmallCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "LT-005：英雄来源原文有实机证据；其余来源/布局为用户要求的合成覆盖，不代表实机验收。",
+          "case": {
+            "path": "Synthetic/SmallCardFront/CardView OmnitronCharacter/Effect Panel/Effect View(Clone)/Tooltip/Tooltip Label",
+            "objectName": "Tooltip Label",
+            "cardId": "OmnitronCharacter",
+            "inCardView": true,
+            "effectTooltip": false,
+            "source": "Omnitron is <b>immune</b> to damage dealt by Hero targets",
+            "expected": null
+          }
+        },
+        {
+          "id": "Hero-OmnitronCharacter-FullCardFront-False",
+          "status": "offline-covered",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "LT-005：英雄来源原文有实机证据；其余来源/布局为用户要求的合成覆盖，不代表实机验收。",
+          "case": {
+            "path": "Synthetic/FullCardFront/CardView OmnitronCharacter/Effect Panel/Effect View(Clone)/Tooltip/Tooltip Label",
+            "objectName": "Tooltip Label",
+            "cardId": "OmnitronCharacter",
+            "inCardView": true,
+            "effectTooltip": true,
+            "source": "Omnitron is immune to damage dealt by Hero targets",
+            "expected": "全能智创无法受到英雄目标造成的伤害"
+          }
+        },
+        {
+          "id": "negative-role-Hero-OmnitronCharacter-FullCardFront-False",
+          "status": "excluded",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "LT-005：英雄来源原文有实机证据；其余来源/布局为用户要求的合成覆盖，不代表实机验收。",
+          "case": {
+            "path": "Synthetic/FullCardFront/CardView OmnitronCharacter/Effect Panel/Effect View(Clone)/Tooltip/Tooltip Label",
+            "objectName": "Tooltip Label",
+            "cardId": "OmnitronCharacter",
+            "inCardView": true,
+            "effectTooltip": false,
+            "source": "Omnitron is immune to damage dealt by Hero targets",
+            "expected": null
+          }
+        },
+        {
+          "id": "Hero-OmnitronCharacter-FullCardFront-True",
+          "status": "offline-covered",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "LT-005：英雄来源原文有实机证据；其余来源/布局为用户要求的合成覆盖，不代表实机验收。",
+          "case": {
+            "path": "Synthetic/FullCardFront/CardView OmnitronCharacter/Effect Panel/Effect View(Clone)/Tooltip/Tooltip Label",
+            "objectName": "Tooltip Label",
+            "cardId": "OmnitronCharacter",
+            "inCardView": true,
+            "effectTooltip": true,
+            "source": "Omnitron is <b>immune</b> to damage dealt by Hero targets",
+            "expected": "全能智创<b>无法受到</b>英雄目标造成的伤害"
+          }
+        },
+        {
+          "id": "negative-role-Hero-OmnitronCharacter-FullCardFront-True",
+          "status": "excluded",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "LT-005：英雄来源原文有实机证据；其余来源/布局为用户要求的合成覆盖，不代表实机验收。",
+          "case": {
+            "path": "Synthetic/FullCardFront/CardView OmnitronCharacter/Effect Panel/Effect View(Clone)/Tooltip/Tooltip Label",
+            "objectName": "Tooltip Label",
+            "cardId": "OmnitronCharacter",
+            "inCardView": true,
+            "effectTooltip": false,
+            "source": "Omnitron is <b>immune</b> to damage dealt by Hero targets",
+            "expected": null
+          }
+        },
+        {
+          "id": "Villain-FreedomSecurityStaff-SmallCardFront-False",
+          "status": "offline-covered",
+          "view": "SmallCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "LT-005：英雄来源原文有实机证据；其余来源/布局为用户要求的合成覆盖，不代表实机验收。",
+          "case": {
+            "path": "Synthetic/SmallCardFront/CardView FreedomSecurityStaff/Effect Panel/Effect View(Clone)/Tooltip/Tooltip Label",
+            "objectName": "Tooltip Label",
+            "cardId": "FreedomSecurityStaff",
+            "inCardView": true,
+            "effectTooltip": true,
+            "source": "Freedom Security Staff is immune to damage dealt by Villain targets",
+            "expected": "自由安保无法受到反派目标造成的伤害"
+          }
+        },
+        {
+          "id": "negative-role-Villain-FreedomSecurityStaff-SmallCardFront-False",
+          "status": "excluded",
+          "view": "SmallCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "LT-005：英雄来源原文有实机证据；其余来源/布局为用户要求的合成覆盖，不代表实机验收。",
+          "case": {
+            "path": "Synthetic/SmallCardFront/CardView FreedomSecurityStaff/Effect Panel/Effect View(Clone)/Tooltip/Tooltip Label",
+            "objectName": "Tooltip Label",
+            "cardId": "FreedomSecurityStaff",
+            "inCardView": true,
+            "effectTooltip": false,
+            "source": "Freedom Security Staff is immune to damage dealt by Villain targets",
+            "expected": null
+          }
+        },
+        {
+          "id": "Villain-FreedomSecurityStaff-SmallCardFront-True",
+          "status": "offline-covered",
+          "view": "SmallCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "LT-005：英雄来源原文有实机证据；其余来源/布局为用户要求的合成覆盖，不代表实机验收。",
+          "case": {
+            "path": "Synthetic/SmallCardFront/CardView FreedomSecurityStaff/Effect Panel/Effect View(Clone)/Tooltip/Tooltip Label",
+            "objectName": "Tooltip Label",
+            "cardId": "FreedomSecurityStaff",
+            "inCardView": true,
+            "effectTooltip": true,
+            "source": "Freedom Security Staff is <b>immune</b> to damage dealt by Villain targets",
+            "expected": "自由安保<b>无法受到</b>反派目标造成的伤害"
+          }
+        },
+        {
+          "id": "negative-role-Villain-FreedomSecurityStaff-SmallCardFront-True",
+          "status": "excluded",
+          "view": "SmallCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "LT-005：英雄来源原文有实机证据；其余来源/布局为用户要求的合成覆盖，不代表实机验收。",
+          "case": {
+            "path": "Synthetic/SmallCardFront/CardView FreedomSecurityStaff/Effect Panel/Effect View(Clone)/Tooltip/Tooltip Label",
+            "objectName": "Tooltip Label",
+            "cardId": "FreedomSecurityStaff",
+            "inCardView": true,
+            "effectTooltip": false,
+            "source": "Freedom Security Staff is <b>immune</b> to damage dealt by Villain targets",
+            "expected": null
+          }
+        },
+        {
+          "id": "Villain-FreedomSecurityStaff-FullCardFront-False",
+          "status": "offline-covered",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "LT-005：英雄来源原文有实机证据；其余来源/布局为用户要求的合成覆盖，不代表实机验收。",
+          "case": {
+            "path": "Synthetic/FullCardFront/CardView FreedomSecurityStaff/Effect Panel/Effect View(Clone)/Tooltip/Tooltip Label",
+            "objectName": "Tooltip Label",
+            "cardId": "FreedomSecurityStaff",
+            "inCardView": true,
+            "effectTooltip": true,
+            "source": "Freedom Security Staff is immune to damage dealt by Villain targets",
+            "expected": "自由安保无法受到反派目标造成的伤害"
+          }
+        },
+        {
+          "id": "negative-role-Villain-FreedomSecurityStaff-FullCardFront-False",
+          "status": "excluded",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "LT-005：英雄来源原文有实机证据；其余来源/布局为用户要求的合成覆盖，不代表实机验收。",
+          "case": {
+            "path": "Synthetic/FullCardFront/CardView FreedomSecurityStaff/Effect Panel/Effect View(Clone)/Tooltip/Tooltip Label",
+            "objectName": "Tooltip Label",
+            "cardId": "FreedomSecurityStaff",
+            "inCardView": true,
+            "effectTooltip": false,
+            "source": "Freedom Security Staff is immune to damage dealt by Villain targets",
+            "expected": null
+          }
+        },
+        {
+          "id": "Villain-FreedomSecurityStaff-FullCardFront-True",
+          "status": "offline-covered",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "LT-005：英雄来源原文有实机证据；其余来源/布局为用户要求的合成覆盖，不代表实机验收。",
+          "case": {
+            "path": "Synthetic/FullCardFront/CardView FreedomSecurityStaff/Effect Panel/Effect View(Clone)/Tooltip/Tooltip Label",
+            "objectName": "Tooltip Label",
+            "cardId": "FreedomSecurityStaff",
+            "inCardView": true,
+            "effectTooltip": true,
+            "source": "Freedom Security Staff is <b>immune</b> to damage dealt by Villain targets",
+            "expected": "自由安保<b>无法受到</b>反派目标造成的伤害"
+          }
+        },
+        {
+          "id": "negative-role-Villain-FreedomSecurityStaff-FullCardFront-True",
+          "status": "excluded",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "LT-005：英雄来源原文有实机证据；其余来源/布局为用户要求的合成覆盖，不代表实机验收。",
+          "case": {
+            "path": "Synthetic/FullCardFront/CardView FreedomSecurityStaff/Effect Panel/Effect View(Clone)/Tooltip/Tooltip Label",
+            "objectName": "Tooltip Label",
+            "cardId": "FreedomSecurityStaff",
+            "inCardView": true,
+            "effectTooltip": false,
+            "source": "Freedom Security Staff is <b>immune</b> to damage dealt by Villain targets",
+            "expected": null
+          }
+        },
+        {
+          "id": "Villain-LegacyCharacter-SmallCardFront-False",
+          "status": "offline-covered",
+          "view": "SmallCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "LT-005：英雄来源原文有实机证据；其余来源/布局为用户要求的合成覆盖，不代表实机验收。",
+          "case": {
+            "path": "Synthetic/SmallCardFront/CardView LegacyCharacter/Effect Panel/Effect View(Clone)/Tooltip/Tooltip Label",
+            "objectName": "Tooltip Label",
+            "cardId": "LegacyCharacter",
+            "inCardView": true,
+            "effectTooltip": true,
+            "source": "Legacy is immune to damage dealt by Villain targets",
+            "expected": "传承侠无法受到反派目标造成的伤害"
+          }
+        },
+        {
+          "id": "negative-role-Villain-LegacyCharacter-SmallCardFront-False",
+          "status": "excluded",
+          "view": "SmallCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "LT-005：英雄来源原文有实机证据；其余来源/布局为用户要求的合成覆盖，不代表实机验收。",
+          "case": {
+            "path": "Synthetic/SmallCardFront/CardView LegacyCharacter/Effect Panel/Effect View(Clone)/Tooltip/Tooltip Label",
+            "objectName": "Tooltip Label",
+            "cardId": "LegacyCharacter",
+            "inCardView": true,
+            "effectTooltip": false,
+            "source": "Legacy is immune to damage dealt by Villain targets",
+            "expected": null
+          }
+        },
+        {
+          "id": "Villain-LegacyCharacter-SmallCardFront-True",
+          "status": "offline-covered",
+          "view": "SmallCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "LT-005：英雄来源原文有实机证据；其余来源/布局为用户要求的合成覆盖，不代表实机验收。",
+          "case": {
+            "path": "Synthetic/SmallCardFront/CardView LegacyCharacter/Effect Panel/Effect View(Clone)/Tooltip/Tooltip Label",
+            "objectName": "Tooltip Label",
+            "cardId": "LegacyCharacter",
+            "inCardView": true,
+            "effectTooltip": true,
+            "source": "Legacy is <b>immune</b> to damage dealt by Villain targets",
+            "expected": "传承侠<b>无法受到</b>反派目标造成的伤害"
+          }
+        },
+        {
+          "id": "negative-role-Villain-LegacyCharacter-SmallCardFront-True",
+          "status": "excluded",
+          "view": "SmallCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "LT-005：英雄来源原文有实机证据；其余来源/布局为用户要求的合成覆盖，不代表实机验收。",
+          "case": {
+            "path": "Synthetic/SmallCardFront/CardView LegacyCharacter/Effect Panel/Effect View(Clone)/Tooltip/Tooltip Label",
+            "objectName": "Tooltip Label",
+            "cardId": "LegacyCharacter",
+            "inCardView": true,
+            "effectTooltip": false,
+            "source": "Legacy is <b>immune</b> to damage dealt by Villain targets",
+            "expected": null
+          }
+        },
+        {
+          "id": "Villain-LegacyCharacter-FullCardFront-False",
+          "status": "offline-covered",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "LT-005：英雄来源原文有实机证据；其余来源/布局为用户要求的合成覆盖，不代表实机验收。",
+          "case": {
+            "path": "Synthetic/FullCardFront/CardView LegacyCharacter/Effect Panel/Effect View(Clone)/Tooltip/Tooltip Label",
+            "objectName": "Tooltip Label",
+            "cardId": "LegacyCharacter",
+            "inCardView": true,
+            "effectTooltip": true,
+            "source": "Legacy is immune to damage dealt by Villain targets",
+            "expected": "传承侠无法受到反派目标造成的伤害"
+          }
+        },
+        {
+          "id": "negative-role-Villain-LegacyCharacter-FullCardFront-False",
+          "status": "excluded",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "LT-005：英雄来源原文有实机证据；其余来源/布局为用户要求的合成覆盖，不代表实机验收。",
+          "case": {
+            "path": "Synthetic/FullCardFront/CardView LegacyCharacter/Effect Panel/Effect View(Clone)/Tooltip/Tooltip Label",
+            "objectName": "Tooltip Label",
+            "cardId": "LegacyCharacter",
+            "inCardView": true,
+            "effectTooltip": false,
+            "source": "Legacy is immune to damage dealt by Villain targets",
+            "expected": null
+          }
+        },
+        {
+          "id": "Villain-LegacyCharacter-FullCardFront-True",
+          "status": "offline-covered",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "LT-005：英雄来源原文有实机证据；其余来源/布局为用户要求的合成覆盖，不代表实机验收。",
+          "case": {
+            "path": "Synthetic/FullCardFront/CardView LegacyCharacter/Effect Panel/Effect View(Clone)/Tooltip/Tooltip Label",
+            "objectName": "Tooltip Label",
+            "cardId": "LegacyCharacter",
+            "inCardView": true,
+            "effectTooltip": true,
+            "source": "Legacy is <b>immune</b> to damage dealt by Villain targets",
+            "expected": "传承侠<b>无法受到</b>反派目标造成的伤害"
+          }
+        },
+        {
+          "id": "negative-role-Villain-LegacyCharacter-FullCardFront-True",
+          "status": "excluded",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "LT-005：英雄来源原文有实机证据；其余来源/布局为用户要求的合成覆盖，不代表实机验收。",
+          "case": {
+            "path": "Synthetic/FullCardFront/CardView LegacyCharacter/Effect Panel/Effect View(Clone)/Tooltip/Tooltip Label",
+            "objectName": "Tooltip Label",
+            "cardId": "LegacyCharacter",
+            "inCardView": true,
+            "effectTooltip": false,
+            "source": "Legacy is <b>immune</b> to damage dealt by Villain targets",
+            "expected": null
+          }
+        },
+        {
+          "id": "Villain-OmnitronCharacter-SmallCardFront-False",
+          "status": "offline-covered",
+          "view": "SmallCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "LT-005：英雄来源原文有实机证据；其余来源/布局为用户要求的合成覆盖，不代表实机验收。",
+          "case": {
+            "path": "Synthetic/SmallCardFront/CardView OmnitronCharacter/Effect Panel/Effect View(Clone)/Tooltip/Tooltip Label",
+            "objectName": "Tooltip Label",
+            "cardId": "OmnitronCharacter",
+            "inCardView": true,
+            "effectTooltip": true,
+            "source": "Omnitron is immune to damage dealt by Villain targets",
+            "expected": "全能智创无法受到反派目标造成的伤害"
+          }
+        },
+        {
+          "id": "negative-role-Villain-OmnitronCharacter-SmallCardFront-False",
+          "status": "excluded",
+          "view": "SmallCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "LT-005：英雄来源原文有实机证据；其余来源/布局为用户要求的合成覆盖，不代表实机验收。",
+          "case": {
+            "path": "Synthetic/SmallCardFront/CardView OmnitronCharacter/Effect Panel/Effect View(Clone)/Tooltip/Tooltip Label",
+            "objectName": "Tooltip Label",
+            "cardId": "OmnitronCharacter",
+            "inCardView": true,
+            "effectTooltip": false,
+            "source": "Omnitron is immune to damage dealt by Villain targets",
+            "expected": null
+          }
+        },
+        {
+          "id": "Villain-OmnitronCharacter-SmallCardFront-True",
+          "status": "offline-covered",
+          "view": "SmallCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "LT-005：英雄来源原文有实机证据；其余来源/布局为用户要求的合成覆盖，不代表实机验收。",
+          "case": {
+            "path": "Synthetic/SmallCardFront/CardView OmnitronCharacter/Effect Panel/Effect View(Clone)/Tooltip/Tooltip Label",
+            "objectName": "Tooltip Label",
+            "cardId": "OmnitronCharacter",
+            "inCardView": true,
+            "effectTooltip": true,
+            "source": "Omnitron is <b>immune</b> to damage dealt by Villain targets",
+            "expected": "全能智创<b>无法受到</b>反派目标造成的伤害"
+          }
+        },
+        {
+          "id": "negative-role-Villain-OmnitronCharacter-SmallCardFront-True",
+          "status": "excluded",
+          "view": "SmallCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "LT-005：英雄来源原文有实机证据；其余来源/布局为用户要求的合成覆盖，不代表实机验收。",
+          "case": {
+            "path": "Synthetic/SmallCardFront/CardView OmnitronCharacter/Effect Panel/Effect View(Clone)/Tooltip/Tooltip Label",
+            "objectName": "Tooltip Label",
+            "cardId": "OmnitronCharacter",
+            "inCardView": true,
+            "effectTooltip": false,
+            "source": "Omnitron is <b>immune</b> to damage dealt by Villain targets",
+            "expected": null
+          }
+        },
+        {
+          "id": "Villain-OmnitronCharacter-FullCardFront-False",
+          "status": "offline-covered",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "LT-005：英雄来源原文有实机证据；其余来源/布局为用户要求的合成覆盖，不代表实机验收。",
+          "case": {
+            "path": "Synthetic/FullCardFront/CardView OmnitronCharacter/Effect Panel/Effect View(Clone)/Tooltip/Tooltip Label",
+            "objectName": "Tooltip Label",
+            "cardId": "OmnitronCharacter",
+            "inCardView": true,
+            "effectTooltip": true,
+            "source": "Omnitron is immune to damage dealt by Villain targets",
+            "expected": "全能智创无法受到反派目标造成的伤害"
+          }
+        },
+        {
+          "id": "negative-role-Villain-OmnitronCharacter-FullCardFront-False",
+          "status": "excluded",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "LT-005：英雄来源原文有实机证据；其余来源/布局为用户要求的合成覆盖，不代表实机验收。",
+          "case": {
+            "path": "Synthetic/FullCardFront/CardView OmnitronCharacter/Effect Panel/Effect View(Clone)/Tooltip/Tooltip Label",
+            "objectName": "Tooltip Label",
+            "cardId": "OmnitronCharacter",
+            "inCardView": true,
+            "effectTooltip": false,
+            "source": "Omnitron is immune to damage dealt by Villain targets",
+            "expected": null
+          }
+        },
+        {
+          "id": "Villain-OmnitronCharacter-FullCardFront-True",
+          "status": "offline-covered",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "LT-005：英雄来源原文有实机证据；其余来源/布局为用户要求的合成覆盖，不代表实机验收。",
+          "case": {
+            "path": "Synthetic/FullCardFront/CardView OmnitronCharacter/Effect Panel/Effect View(Clone)/Tooltip/Tooltip Label",
+            "objectName": "Tooltip Label",
+            "cardId": "OmnitronCharacter",
+            "inCardView": true,
+            "effectTooltip": true,
+            "source": "Omnitron is <b>immune</b> to damage dealt by Villain targets",
+            "expected": "全能智创<b>无法受到</b>反派目标造成的伤害"
+          }
+        },
+        {
+          "id": "negative-role-Villain-OmnitronCharacter-FullCardFront-True",
+          "status": "excluded",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "LT-005：英雄来源原文有实机证据；其余来源/布局为用户要求的合成覆盖，不代表实机验收。",
+          "case": {
+            "path": "Synthetic/FullCardFront/CardView OmnitronCharacter/Effect Panel/Effect View(Clone)/Tooltip/Tooltip Label",
+            "objectName": "Tooltip Label",
+            "cardId": "OmnitronCharacter",
+            "inCardView": true,
+            "effectTooltip": false,
+            "source": "Omnitron is <b>immune</b> to damage dealt by Villain targets",
+            "expected": null
+          }
+        },
+        {
+          "id": "Environment-FreedomSecurityStaff-SmallCardFront-False",
+          "status": "offline-covered",
+          "view": "SmallCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "LT-005：英雄来源原文有实机证据；其余来源/布局为用户要求的合成覆盖，不代表实机验收。",
+          "case": {
+            "path": "Synthetic/SmallCardFront/CardView FreedomSecurityStaff/Effect Panel/Effect View(Clone)/Tooltip/Tooltip Label",
+            "objectName": "Tooltip Label",
+            "cardId": "FreedomSecurityStaff",
+            "inCardView": true,
+            "effectTooltip": true,
+            "source": "Freedom Security Staff is immune to damage dealt by Environment targets",
+            "expected": "自由安保无法受到环境目标造成的伤害"
+          }
+        },
+        {
+          "id": "negative-role-Environment-FreedomSecurityStaff-SmallCardFront-False",
+          "status": "excluded",
+          "view": "SmallCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "LT-005：英雄来源原文有实机证据；其余来源/布局为用户要求的合成覆盖，不代表实机验收。",
+          "case": {
+            "path": "Synthetic/SmallCardFront/CardView FreedomSecurityStaff/Effect Panel/Effect View(Clone)/Tooltip/Tooltip Label",
+            "objectName": "Tooltip Label",
+            "cardId": "FreedomSecurityStaff",
+            "inCardView": true,
+            "effectTooltip": false,
+            "source": "Freedom Security Staff is immune to damage dealt by Environment targets",
+            "expected": null
+          }
+        },
+        {
+          "id": "Environment-FreedomSecurityStaff-SmallCardFront-True",
+          "status": "offline-covered",
+          "view": "SmallCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "LT-005：英雄来源原文有实机证据；其余来源/布局为用户要求的合成覆盖，不代表实机验收。",
+          "case": {
+            "path": "Synthetic/SmallCardFront/CardView FreedomSecurityStaff/Effect Panel/Effect View(Clone)/Tooltip/Tooltip Label",
+            "objectName": "Tooltip Label",
+            "cardId": "FreedomSecurityStaff",
+            "inCardView": true,
+            "effectTooltip": true,
+            "source": "Freedom Security Staff is <b>immune</b> to damage dealt by Environment targets",
+            "expected": "自由安保<b>无法受到</b>环境目标造成的伤害"
+          }
+        },
+        {
+          "id": "negative-role-Environment-FreedomSecurityStaff-SmallCardFront-True",
+          "status": "excluded",
+          "view": "SmallCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "LT-005：英雄来源原文有实机证据；其余来源/布局为用户要求的合成覆盖，不代表实机验收。",
+          "case": {
+            "path": "Synthetic/SmallCardFront/CardView FreedomSecurityStaff/Effect Panel/Effect View(Clone)/Tooltip/Tooltip Label",
+            "objectName": "Tooltip Label",
+            "cardId": "FreedomSecurityStaff",
+            "inCardView": true,
+            "effectTooltip": false,
+            "source": "Freedom Security Staff is <b>immune</b> to damage dealt by Environment targets",
+            "expected": null
+          }
+        },
+        {
+          "id": "Environment-FreedomSecurityStaff-FullCardFront-False",
+          "status": "offline-covered",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "LT-005：英雄来源原文有实机证据；其余来源/布局为用户要求的合成覆盖，不代表实机验收。",
+          "case": {
+            "path": "Synthetic/FullCardFront/CardView FreedomSecurityStaff/Effect Panel/Effect View(Clone)/Tooltip/Tooltip Label",
+            "objectName": "Tooltip Label",
+            "cardId": "FreedomSecurityStaff",
+            "inCardView": true,
+            "effectTooltip": true,
+            "source": "Freedom Security Staff is immune to damage dealt by Environment targets",
+            "expected": "自由安保无法受到环境目标造成的伤害"
+          }
+        },
+        {
+          "id": "negative-role-Environment-FreedomSecurityStaff-FullCardFront-False",
+          "status": "excluded",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "LT-005：英雄来源原文有实机证据；其余来源/布局为用户要求的合成覆盖，不代表实机验收。",
+          "case": {
+            "path": "Synthetic/FullCardFront/CardView FreedomSecurityStaff/Effect Panel/Effect View(Clone)/Tooltip/Tooltip Label",
+            "objectName": "Tooltip Label",
+            "cardId": "FreedomSecurityStaff",
+            "inCardView": true,
+            "effectTooltip": false,
+            "source": "Freedom Security Staff is immune to damage dealt by Environment targets",
+            "expected": null
+          }
+        },
+        {
+          "id": "Environment-FreedomSecurityStaff-FullCardFront-True",
+          "status": "offline-covered",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "LT-005：英雄来源原文有实机证据；其余来源/布局为用户要求的合成覆盖，不代表实机验收。",
+          "case": {
+            "path": "Synthetic/FullCardFront/CardView FreedomSecurityStaff/Effect Panel/Effect View(Clone)/Tooltip/Tooltip Label",
+            "objectName": "Tooltip Label",
+            "cardId": "FreedomSecurityStaff",
+            "inCardView": true,
+            "effectTooltip": true,
+            "source": "Freedom Security Staff is <b>immune</b> to damage dealt by Environment targets",
+            "expected": "自由安保<b>无法受到</b>环境目标造成的伤害"
+          }
+        },
+        {
+          "id": "negative-role-Environment-FreedomSecurityStaff-FullCardFront-True",
+          "status": "excluded",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "LT-005：英雄来源原文有实机证据；其余来源/布局为用户要求的合成覆盖，不代表实机验收。",
+          "case": {
+            "path": "Synthetic/FullCardFront/CardView FreedomSecurityStaff/Effect Panel/Effect View(Clone)/Tooltip/Tooltip Label",
+            "objectName": "Tooltip Label",
+            "cardId": "FreedomSecurityStaff",
+            "inCardView": true,
+            "effectTooltip": false,
+            "source": "Freedom Security Staff is <b>immune</b> to damage dealt by Environment targets",
+            "expected": null
+          }
+        },
+        {
+          "id": "Environment-LegacyCharacter-SmallCardFront-False",
+          "status": "offline-covered",
+          "view": "SmallCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "LT-005：英雄来源原文有实机证据；其余来源/布局为用户要求的合成覆盖，不代表实机验收。",
+          "case": {
+            "path": "Synthetic/SmallCardFront/CardView LegacyCharacter/Effect Panel/Effect View(Clone)/Tooltip/Tooltip Label",
+            "objectName": "Tooltip Label",
+            "cardId": "LegacyCharacter",
+            "inCardView": true,
+            "effectTooltip": true,
+            "source": "Legacy is immune to damage dealt by Environment targets",
+            "expected": "传承侠无法受到环境目标造成的伤害"
+          }
+        },
+        {
+          "id": "negative-role-Environment-LegacyCharacter-SmallCardFront-False",
+          "status": "excluded",
+          "view": "SmallCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "LT-005：英雄来源原文有实机证据；其余来源/布局为用户要求的合成覆盖，不代表实机验收。",
+          "case": {
+            "path": "Synthetic/SmallCardFront/CardView LegacyCharacter/Effect Panel/Effect View(Clone)/Tooltip/Tooltip Label",
+            "objectName": "Tooltip Label",
+            "cardId": "LegacyCharacter",
+            "inCardView": true,
+            "effectTooltip": false,
+            "source": "Legacy is immune to damage dealt by Environment targets",
+            "expected": null
+          }
+        },
+        {
+          "id": "Environment-LegacyCharacter-SmallCardFront-True",
+          "status": "offline-covered",
+          "view": "SmallCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "LT-005：英雄来源原文有实机证据；其余来源/布局为用户要求的合成覆盖，不代表实机验收。",
+          "case": {
+            "path": "Synthetic/SmallCardFront/CardView LegacyCharacter/Effect Panel/Effect View(Clone)/Tooltip/Tooltip Label",
+            "objectName": "Tooltip Label",
+            "cardId": "LegacyCharacter",
+            "inCardView": true,
+            "effectTooltip": true,
+            "source": "Legacy is <b>immune</b> to damage dealt by Environment targets",
+            "expected": "传承侠<b>无法受到</b>环境目标造成的伤害"
+          }
+        },
+        {
+          "id": "negative-role-Environment-LegacyCharacter-SmallCardFront-True",
+          "status": "excluded",
+          "view": "SmallCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "LT-005：英雄来源原文有实机证据；其余来源/布局为用户要求的合成覆盖，不代表实机验收。",
+          "case": {
+            "path": "Synthetic/SmallCardFront/CardView LegacyCharacter/Effect Panel/Effect View(Clone)/Tooltip/Tooltip Label",
+            "objectName": "Tooltip Label",
+            "cardId": "LegacyCharacter",
+            "inCardView": true,
+            "effectTooltip": false,
+            "source": "Legacy is <b>immune</b> to damage dealt by Environment targets",
+            "expected": null
+          }
+        },
+        {
+          "id": "Environment-LegacyCharacter-FullCardFront-False",
+          "status": "offline-covered",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "LT-005：英雄来源原文有实机证据；其余来源/布局为用户要求的合成覆盖，不代表实机验收。",
+          "case": {
+            "path": "Synthetic/FullCardFront/CardView LegacyCharacter/Effect Panel/Effect View(Clone)/Tooltip/Tooltip Label",
+            "objectName": "Tooltip Label",
+            "cardId": "LegacyCharacter",
+            "inCardView": true,
+            "effectTooltip": true,
+            "source": "Legacy is immune to damage dealt by Environment targets",
+            "expected": "传承侠无法受到环境目标造成的伤害"
+          }
+        },
+        {
+          "id": "negative-role-Environment-LegacyCharacter-FullCardFront-False",
+          "status": "excluded",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "LT-005：英雄来源原文有实机证据；其余来源/布局为用户要求的合成覆盖，不代表实机验收。",
+          "case": {
+            "path": "Synthetic/FullCardFront/CardView LegacyCharacter/Effect Panel/Effect View(Clone)/Tooltip/Tooltip Label",
+            "objectName": "Tooltip Label",
+            "cardId": "LegacyCharacter",
+            "inCardView": true,
+            "effectTooltip": false,
+            "source": "Legacy is immune to damage dealt by Environment targets",
+            "expected": null
+          }
+        },
+        {
+          "id": "Environment-LegacyCharacter-FullCardFront-True",
+          "status": "offline-covered",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "LT-005：英雄来源原文有实机证据；其余来源/布局为用户要求的合成覆盖，不代表实机验收。",
+          "case": {
+            "path": "Synthetic/FullCardFront/CardView LegacyCharacter/Effect Panel/Effect View(Clone)/Tooltip/Tooltip Label",
+            "objectName": "Tooltip Label",
+            "cardId": "LegacyCharacter",
+            "inCardView": true,
+            "effectTooltip": true,
+            "source": "Legacy is <b>immune</b> to damage dealt by Environment targets",
+            "expected": "传承侠<b>无法受到</b>环境目标造成的伤害"
+          }
+        },
+        {
+          "id": "negative-role-Environment-LegacyCharacter-FullCardFront-True",
+          "status": "excluded",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "LT-005：英雄来源原文有实机证据；其余来源/布局为用户要求的合成覆盖，不代表实机验收。",
+          "case": {
+            "path": "Synthetic/FullCardFront/CardView LegacyCharacter/Effect Panel/Effect View(Clone)/Tooltip/Tooltip Label",
+            "objectName": "Tooltip Label",
+            "cardId": "LegacyCharacter",
+            "inCardView": true,
+            "effectTooltip": false,
+            "source": "Legacy is <b>immune</b> to damage dealt by Environment targets",
+            "expected": null
+          }
+        },
+        {
+          "id": "Environment-OmnitronCharacter-SmallCardFront-False",
+          "status": "offline-covered",
+          "view": "SmallCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "LT-005：英雄来源原文有实机证据；其余来源/布局为用户要求的合成覆盖，不代表实机验收。",
+          "case": {
+            "path": "Synthetic/SmallCardFront/CardView OmnitronCharacter/Effect Panel/Effect View(Clone)/Tooltip/Tooltip Label",
+            "objectName": "Tooltip Label",
+            "cardId": "OmnitronCharacter",
+            "inCardView": true,
+            "effectTooltip": true,
+            "source": "Omnitron is immune to damage dealt by Environment targets",
+            "expected": "全能智创无法受到环境目标造成的伤害"
+          }
+        },
+        {
+          "id": "negative-role-Environment-OmnitronCharacter-SmallCardFront-False",
+          "status": "excluded",
+          "view": "SmallCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "LT-005：英雄来源原文有实机证据；其余来源/布局为用户要求的合成覆盖，不代表实机验收。",
+          "case": {
+            "path": "Synthetic/SmallCardFront/CardView OmnitronCharacter/Effect Panel/Effect View(Clone)/Tooltip/Tooltip Label",
+            "objectName": "Tooltip Label",
+            "cardId": "OmnitronCharacter",
+            "inCardView": true,
+            "effectTooltip": false,
+            "source": "Omnitron is immune to damage dealt by Environment targets",
+            "expected": null
+          }
+        },
+        {
+          "id": "Environment-OmnitronCharacter-SmallCardFront-True",
+          "status": "offline-covered",
+          "view": "SmallCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "LT-005：英雄来源原文有实机证据；其余来源/布局为用户要求的合成覆盖，不代表实机验收。",
+          "case": {
+            "path": "Synthetic/SmallCardFront/CardView OmnitronCharacter/Effect Panel/Effect View(Clone)/Tooltip/Tooltip Label",
+            "objectName": "Tooltip Label",
+            "cardId": "OmnitronCharacter",
+            "inCardView": true,
+            "effectTooltip": true,
+            "source": "Omnitron is <b>immune</b> to damage dealt by Environment targets",
+            "expected": "全能智创<b>无法受到</b>环境目标造成的伤害"
+          }
+        },
+        {
+          "id": "negative-role-Environment-OmnitronCharacter-SmallCardFront-True",
+          "status": "excluded",
+          "view": "SmallCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "LT-005：英雄来源原文有实机证据；其余来源/布局为用户要求的合成覆盖，不代表实机验收。",
+          "case": {
+            "path": "Synthetic/SmallCardFront/CardView OmnitronCharacter/Effect Panel/Effect View(Clone)/Tooltip/Tooltip Label",
+            "objectName": "Tooltip Label",
+            "cardId": "OmnitronCharacter",
+            "inCardView": true,
+            "effectTooltip": false,
+            "source": "Omnitron is <b>immune</b> to damage dealt by Environment targets",
+            "expected": null
+          }
+        },
+        {
+          "id": "Environment-OmnitronCharacter-FullCardFront-False",
+          "status": "offline-covered",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "LT-005：英雄来源原文有实机证据；其余来源/布局为用户要求的合成覆盖，不代表实机验收。",
+          "case": {
+            "path": "Synthetic/FullCardFront/CardView OmnitronCharacter/Effect Panel/Effect View(Clone)/Tooltip/Tooltip Label",
+            "objectName": "Tooltip Label",
+            "cardId": "OmnitronCharacter",
+            "inCardView": true,
+            "effectTooltip": true,
+            "source": "Omnitron is immune to damage dealt by Environment targets",
+            "expected": "全能智创无法受到环境目标造成的伤害"
+          }
+        },
+        {
+          "id": "negative-role-Environment-OmnitronCharacter-FullCardFront-False",
+          "status": "excluded",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "LT-005：英雄来源原文有实机证据；其余来源/布局为用户要求的合成覆盖，不代表实机验收。",
+          "case": {
+            "path": "Synthetic/FullCardFront/CardView OmnitronCharacter/Effect Panel/Effect View(Clone)/Tooltip/Tooltip Label",
+            "objectName": "Tooltip Label",
+            "cardId": "OmnitronCharacter",
+            "inCardView": true,
+            "effectTooltip": false,
+            "source": "Omnitron is immune to damage dealt by Environment targets",
+            "expected": null
+          }
+        },
+        {
+          "id": "Environment-OmnitronCharacter-FullCardFront-True",
+          "status": "offline-covered",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "LT-005：英雄来源原文有实机证据；其余来源/布局为用户要求的合成覆盖，不代表实机验收。",
+          "case": {
+            "path": "Synthetic/FullCardFront/CardView OmnitronCharacter/Effect Panel/Effect View(Clone)/Tooltip/Tooltip Label",
+            "objectName": "Tooltip Label",
+            "cardId": "OmnitronCharacter",
+            "inCardView": true,
+            "effectTooltip": true,
+            "source": "Omnitron is <b>immune</b> to damage dealt by Environment targets",
+            "expected": "全能智创<b>无法受到</b>环境目标造成的伤害"
+          }
+        },
+        {
+          "id": "negative-role-Environment-OmnitronCharacter-FullCardFront-True",
+          "status": "excluded",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "LT-005：英雄来源原文有实机证据；其余来源/布局为用户要求的合成覆盖，不代表实机验收。",
+          "case": {
+            "path": "Synthetic/FullCardFront/CardView OmnitronCharacter/Effect Panel/Effect View(Clone)/Tooltip/Tooltip Label",
+            "objectName": "Tooltip Label",
+            "cardId": "OmnitronCharacter",
+            "inCardView": true,
+            "effectTooltip": false,
+            "source": "Omnitron is <b>immune</b> to damage dealt by Environment targets",
+            "expected": null
+          }
+        },
+        {
+          "id": "lt005-observed",
+          "status": "offline-covered",
+          "view": "full-card",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "LT-005：英雄来源原文有实机证据；其余来源/布局为用户要求的合成覆盖，不代表实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView FreedomSecurityStaff-1 FullCardFront/Effect Panel/Effect View(Clone)/Tooltip/Tooltip Label",
+            "objectName": "Tooltip Label",
+            "cardId": "FreedomSecurityStaff",
+            "inCardView": true,
+            "effectTooltip": true,
+            "source": "Freedom Security Staff is <b>immune</b> to damage dealt by Hero targets",
+            "expected": "自由安保<b>无法受到</b>英雄目标造成的伤害"
+          }
+        },
+        {
+          "id": "reject-0",
+          "status": "excluded",
+          "view": "full-card",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "LT-005：英雄来源原文有实机证据；其余来源/布局为用户要求的合成覆盖，不代表实机验收。",
+          "case": {
+            "path": "Synthetic/Effect/Tooltip",
+            "objectName": "Tooltip Label",
+            "cardId": "FreedomSecurityStaff",
+            "inCardView": true,
+            "effectTooltip": true,
+            "source": "Freedom Security Staff is <b>immune to damage dealt by Hero targets",
+            "expected": null
+          }
+        },
+        {
+          "id": "reject-1",
+          "status": "excluded",
+          "view": "full-card",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "LT-005：英雄来源原文有实机证据；其余来源/布局为用户要求的合成覆盖，不代表实机验收。",
+          "case": {
+            "path": "Synthetic/Effect/Tooltip",
+            "objectName": "Tooltip Label",
+            "cardId": "FreedomSecurityStaff",
+            "inCardView": true,
+            "effectTooltip": true,
+            "source": "Freedom Security Staff is immune</b> to damage dealt by Hero targets",
+            "expected": null
+          }
+        },
+        {
+          "id": "reject-2",
+          "status": "excluded",
+          "view": "full-card",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "LT-005：英雄来源原文有实机证据；其余来源/布局为用户要求的合成覆盖，不代表实机验收。",
+          "case": {
+            "path": "Synthetic/Effect/Tooltip",
+            "objectName": "Tooltip Label",
+            "cardId": "FreedomSecurityStaff",
+            "inCardView": true,
+            "effectTooltip": true,
+            "source": "Freedom Security Staff is immune to damage dealt to Hero targets",
+            "expected": null
+          }
+        },
+        {
+          "id": "reject-3",
+          "status": "excluded",
+          "view": "full-card",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "LT-005：英雄来源原文有实机证据；其余来源/布局为用户要求的合成覆盖，不代表实机验收。",
+          "case": {
+            "path": "Synthetic/Effect/Tooltip",
+            "objectName": "Tooltip Label",
+            "cardId": "FreedomSecurityStaff",
+            "inCardView": true,
+            "effectTooltip": true,
+            "source": "Freedom Security Staff is immune to damage dealt by Non-Hero targets",
+            "expected": null
+          }
+        },
+        {
+          "id": "reject-4",
+          "status": "excluded",
+          "view": "full-card",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "LT-005：英雄来源原文有实机证据；其余来源/布局为用户要求的合成覆盖，不代表实机验收。",
+          "case": {
+            "path": "Synthetic/Effect/Tooltip",
+            "objectName": "Tooltip Label",
+            "cardId": "FreedomSecurityStaff",
+            "inCardView": true,
+            "effectTooltip": true,
+            "source": "Freedom Security Staff is immune to damage dealt by Hero targets this turn",
+            "expected": null
+          }
+        },
+        {
+          "id": "reject-5",
+          "status": "excluded",
+          "view": "full-card",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "LT-005：英雄来源原文有实机证据；其余来源/布局为用户要求的合成覆盖，不代表实机验收。",
+          "case": {
+            "path": "Synthetic/Effect/Tooltip",
+            "objectName": "Tooltip Label",
+            "cardId": "FreedomSecurityStaff",
+            "inCardView": true,
+            "effectTooltip": true,
+            "source": "Freedom Security Staff is immune to damage dealt by Hero and Villain targets",
+            "expected": null
+          }
+        },
+        {
+          "id": "reject-6",
+          "status": "excluded",
+          "view": "full-card",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "LT-005：英雄来源原文有实机证据；其余来源/布局为用户要求的合成覆盖，不代表实机验收。",
+          "case": {
+            "path": "Synthetic/Effect/Tooltip",
+            "objectName": "Tooltip Label",
+            "cardId": "FreedomSecurityStaff",
+            "inCardView": true,
+            "effectTooltip": true,
+            "source": "Freedom Security Staff is not immune to damage dealt by Hero targets",
+            "expected": null
+          }
+        },
+        {
+          "id": "reject-7",
+          "status": "excluded",
+          "view": "full-card",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "LT-005：英雄来源原文有实机证据；其余来源/布局为用户要求的合成覆盖，不代表实机验收。",
+          "case": {
+            "path": "Synthetic/Effect/Tooltip",
+            "objectName": "Tooltip Label",
+            "cardId": "FreedomSecurityStaff",
+            "inCardView": true,
+            "effectTooltip": true,
+            "source": "Freedom Security Staff is immune to 2 damage dealt by Hero targets",
+            "expected": null
+          }
+        },
+        {
+          "id": "reject-8",
+          "status": "excluded",
+          "view": "full-card",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "LT-005：英雄来源原文有实机证据；其余来源/布局为用户要求的合成覆盖，不代表实机验收。",
+          "case": {
+            "path": "Synthetic/Effect/Tooltip",
+            "objectName": "Tooltip Label",
+            "cardId": "FreedomSecurityStaff",
+            "inCardView": true,
+            "effectTooltip": true,
+            "source": "Freedom Security Staff is immune to damage dealt by Hero target",
+            "expected": null
           }
         }
       ]

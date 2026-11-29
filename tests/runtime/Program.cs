@@ -529,3 +529,15 @@ foreach(var env in new[]{"Freedom Tower","Insula Primalis","Magmaria","Megalopol
 foreach(var source in new[]{"Legacy","传承","123","原初岛上方的牌",""})
  Check(!pilot.IsLocalizedEnvironmentTitle(source),"title font does not leak to body/hero/counter: "+source);
 Console.WriteLine("Total checks including deck names: "+count);
+
+// 0.1.47: the source-markup allowance is exact and cannot waive unrelated validation.
+var smokeEntries=catalog.Display.Where(e=>e.Card=="SmokeBombs" && e.ObjectName=="Flavor Text Label").ToArray();
+Check(smokeEntries.Length==12,"smoke quote emitted with exact authored and corrected variants");
+var brokenSmoke=smokeEntries.First(e=>e.Source.Contains("<b>right<b>"));
+Check(Catalog.AuthoredFlavorSource(brokenSmoke).Contains("<b>right</b>"),"exact smoke source closing tag validated");
+foreach(var bad in new[]{new DisplayEntry{ObjectName="Body Label",Card="SmokeBombs",Source=brokenSmoke.Source},new DisplayEntry{ObjectName="Flavor Text Label",Card="OtherCard",Source=brokenSmoke.Source},new DisplayEntry{ObjectName="Flavor Text Label",Card="SmokeBombs",Source=brokenSmoke.Source+"!"}})
+ Check(Catalog.AuthoredFlavorSource(bad)==bad.Source,"unrelated markup cannot use smoke exception");
+Check(SurfaceProbeRules.CanObserve("Flavor Text Label",true,false),"card flavor diagnostic captured");
+Check(!SurfaceProbeRules.CanObserve("Flavor Text Label",true,true),"flavor input field excluded");
+Check(!SurfaceProbeRules.CanObserve("Flavor Text Label",false,false),"unbound flavor label excluded");
+Console.WriteLine("FINAL_RUNTIME_CHECKS "+count);

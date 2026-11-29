@@ -5,6 +5,15 @@ from catalog import Invalid, load, write, sha, encode, validate_text, POLICIES, 
 
 ROUTES={'inventory','ui','body','card-exact','card-style','keyword','phase','power-heading'}
 OBJECTS={'Title Label','Card Name Label','Flavor Text Label','Flavor Reference Label','Keywords Label','Phase Label','Body Label','Setup Label','Advanced Label','Advanced Heading Label'}
+SMOKE_KEY='TheWraithDeckList.json::turnTakers/@TheWraith/decks/@TheWraith/cards/@SmokeBombs/flavorQuotes/@Spite/text'
+SMOKE_SOURCE='You think some smoke can stop me? You can’t hide{BR}from me. I’ve got you <b>right<b> where I want you!'
+def validation_source(e):
+    s=e['original']
+    if e.get('authoredMarkupRepair'):
+        if (e.get('authoredMarkupRepair'),e['key'],e['route'],e.get('card'),e.get('objectName'),s)!=('smokebombs-bold-v1',SMOKE_KEY,'card-exact','SmokeBombs','Flavor Text Label',SMOKE_SOURCE):
+            raise Invalid('Unrecognized authored markup repair')
+        return s.replace('<b>right<b>','<b>right</b>')
+    return s
 def safe_path(name):
     if not isinstance(name,str) or not re.fullmatch(r'[A-Za-z0-9_-]+(?:/[A-Za-z0-9_-]+)*\.json',name):
         raise Invalid('Unsafe inventory file path')
@@ -61,7 +70,7 @@ def build(data,rows,mode='translated'):
         # must not prevent storage/sync, and must never reach the runtime catalog.
         if route=='inventory':
             skipped.append(dict(key=e['key'],reason=e.get('holdReason','runtime-not-enabled')));continue
-        validate_text(s,t,'card.body' if route=='body' else 'display')
+        validate_text(validation_source(e),t,'card.body' if route=='body' else 'display')
         if any(mark in t for mark in ('名·','题·','能·','类·','阶·','引·','刊·','难·')):raise Invalid('Probe marker in production translation')
         included+=1
         if route=='ui':out['Ui'].append(dict(ObjectName=e['objectName'],Source=s,Target=t))
@@ -73,9 +82,10 @@ def build(data,rows,mode='translated'):
             obj=e['objectName']
             if obj=='Flavor Text Label':
                 # Preserve original authored line breaks; only expand the game's BR token.
-                for br in ('\r\n','\n'):
-                    a,b=s.replace('{BR}',br),t.replace('{BR}',br)
-                    for left,right in [('',''),('“','”'),('"','"')]:display(e,obj,left+a+right,left+b+right)
+                for source in dict.fromkeys((s,validation_source(e))):
+                    for br in ('\r\n','\n'):
+                        a,b=source.replace('{BR}',br),t.replace('{BR}',br)
+                        for left,right in [('',''),('“','”'),('"','"')]:display(e,obj,left+a+right,left+b+right)
             elif obj=='Flavor Reference Label':display(e,obj,'--'+s,'--'+t)
             else:
                 for objname in ('Title Label','Card Name Label'):

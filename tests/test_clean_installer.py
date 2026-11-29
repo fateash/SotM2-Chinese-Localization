@@ -215,3 +215,101 @@ Microsoft.PowerShell.Management\\Copy-Item @PSBoundParameters
         r = subprocess.run([PWSH, '-NoProfile', '-Command', script], capture_output=True, text=True)
         self.assertNotEqual(r.returncode, 0)
         self.assert_original(); self.assertFalse(self.state.exists())
+
+    def enable_diagnostic_kit(self):
+        shutil.copy(ROOT / 'probe/Diagnostic-Logging.ps1', self.kit / 'Diagnostic-Logging.ps1')
+        self.log_config = self.game / 'BepInEx/config/BepInEx.cfg'
+        self.log_original = b'[IL2CPP]\r\nUpdateInteropAssemblies = false\r\n[Logging.Console]\r\nEnabled = false\r\n[Logging.Disk]\r\nEnabled = true\r\nAppendLog = true\r\nLogLevels = Fatal, Error, Warning, Message\r\n'
+        self.log_config.write_bytes(self.log_original)
+        self.original['BepInEx/config/BepInEx.cfg'] = self.log_original
+        p = self.kit / 'manifest.json'
+        manifest = json.loads(p.read_text()); manifest['diagnosticLogging'] = True
+        p.write_text(json.dumps(manifest))
+
+    def test_diagnostic_logging_roundtrip_and_nested_install(self):
+        self.enable_diagnostic_kit()
+        self.run_script('CleanInstall'); self.run_script('Verify')
+        self.assertIn('LogLevels = Fatal, Error, Warning, Message, Info', self.log_config.read_text())
+        first = self.log_config.read_bytes()
+        self.run_script('CleanInstall'); self.run_script('Restore'); self.run_script('Verify')
+        self.assertEqual(self.log_config.read_bytes(), first)
+        self.run_script('Restore'); self.assert_original()
+
+    def test_diagnostic_restore_preserves_added_defaults_and_other_changes(self):
+        self.enable_diagnostic_kit(); self.run_script('CleanInstall')
+        text = self.log_config.read_text().replace('UpdateInteropAssemblies = false', 'UpdateInteropAssemblies = true')
+        text += '\n[AddedDefault]\nValue = keep\n'
+        self.log_config.write_text(text)
+        self.run_script('Verify'); self.run_script('Restore')
+        text = self.log_config.read_text()
+        self.assertIn('UpdateInteropAssemblies = true', text)
+        self.assertIn('Value = keep', text)
+        self.assertIn('AppendLog = true', text)
+        self.assertNotIn(', Info', text)
+        self.assert_unrelated()
+
+    def test_diagnostic_changed_managed_logging_blocks_restore_before_mutation(self):
+        self.enable_diagnostic_kit(); self.run_script('CleanInstall')
+        self.log_config.write_text(self.log_config.read_text().replace('AppendLog = false', 'AppendLog = true'))
+        before = {p: p.read_bytes() for p in self.plugin.iterdir()}
+        self.run_script('Verify', False); self.run_script('Restore', False)
+        self.assertEqual(before, {p: p.read_bytes() for p in self.plugin.iterdir()})
+        self.assertTrue(self.state.exists())
+
+    def test_diagnostic_failed_copy_preserves_original_logging(self):
+        self.enable_diagnostic_kit()
+        self.test_partial_copy_failure_restores_previous_files()
+
+    def test_diagnostic_failure_after_logging_write_restores_original_settings(self):
+        self.enable_diagnostic_kit()
+        # Force failure after logging is changed, when the clean state is written.
+        self.state.mkdir()
+        marker = self.state / 'keep.txt'; marker.write_text('existing directory')
+        quote = lambda s: "'" + str(s).replace("'", "''") + "'"
+        script = '''function Copy-Item {
+param([string]$LiteralPath,[string]$Destination,[switch]$Force,[switch]$Recurse)
+Microsoft.PowerShell.Management\\Copy-Item @PSBoundParameters
+if($LiteralPath.EndsWith('payload/sotm2.zh.prototype.cfg')){
+New-Item -ItemType Directory -Path ''' + quote(self.state) + ''' -Force | Out-Null
+}
+}
+& ''' + quote(self.kit / 'Manage.ps1') + ' -Action CleanInstall -GamePath ' + quote(self.game)
+        r = subprocess.run([PWSH, '-NoProfile', '-Command', script], capture_output=True, text=True)
+        self.assertNotEqual(r.returncode, 0)
+        self.assert_original()
+        self.assertEqual(marker.read_text(), 'existing directory')
+
+    def test_diagnostic_collection_reports_startup_and_records(self):
+        self.enable_diagnostic_kit(); self.run_script('CleanInstall')
+        (self.game / 'BepInEx/LogOutput.log').write_text('SURFACE_PROBE_ENABLED configured-pilot\nSURFACE_PROBE {"source":"fixture"}\n')
+        self.run_script('Collect')
+        p = next(self.kit.glob('SotM2-Dynamic-Evidence-*/diagnostic-session.json'))
+        result = json.loads(p.read_text())
+        self.assertTrue(result['loggingEnabled']); self.assertTrue(result['diagnosticStartupObserved'])
+        self.assertEqual(result['surfaceRecords'], 1)
+
+    def test_diagnostic_ambiguous_config_is_rejected_without_project_mutation(self):
+        self.enable_diagnostic_kit()
+        self.log_config.write_text('[Logging.Disk]\nEnabled = true\nEnabled = false\n')
+        self.run_script('CleanInstall', False)
+        self.assertEqual((self.plugin / 'SotM2ChinesePrototype.dll').read_bytes(), b'old plugin')
+        self.assertFalse(self.state.exists())
+
+    def test_diagnostic_archived_transaction_recovers_before_or_after_log_write(self):
+        self.enable_diagnostic_kit()
+        for logging_written in (False, True):
+            self.run_script('CleanInstall')
+            state = json.loads(self.state.read_text())
+            archive = self.game / 'SotM2ChineseArchives' / state['archive']
+            p = archive / 'transaction.json'; journal = json.loads(p.read_text())
+            prepared = archive / 'logging-diagnostic.cfg'
+            self.assertEqual(sha(prepared), journal['diagnosticLogging']['installedSha256'])
+            journal['status'] = 'archived'; p.write_text(json.dumps(journal))
+            self.state.unlink()
+            if not logging_written:
+                self.log_config.write_bytes(self.log_original)
+            r = subprocess.run([PWSH, '-NoProfile', '-File', str(self.kit / 'Manage.ps1'),
+                                '-Action', 'Restore', '-GamePath', str(self.game), '-ArchivePath', str(archive)],
+                               capture_output=True, text=True)
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            self.assert_original()
