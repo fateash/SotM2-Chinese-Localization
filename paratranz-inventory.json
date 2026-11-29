@@ -4,7 +4,10 @@
     "collections/Collection.json": 3595678,
     "dynamic/actions-and-status.json": 3595890,
     "dynamic/feedback-and-system-messages.json": 3595891,
+    "dynamic/observed-ui-additions.json": 3596553,
     "dynamic/phase-and-power-templates.json": 3595892,
+    "dynamic/rendered-display-templates.json": 3601523,
+    "dynamic/runtime-templates.json": 3596554,
     "dynamic/selection-prompts.json": 3595893,
     "dynamic/sentence-fragments.json": 3595894,
     "environments/FreedomTower.json": 3595895,
@@ -31,6 +34,7 @@
     "heroes/TheArgentAdept.json": 3595675,
     "heroes/TheWraith.json": 3595676,
     "heroes/Unity.json": 3595677,
+    "shared/damage-types.json": 3599040,
     "shared/deck-types.json": 3595932,
     "shared/keywords.json": 3595933,
     "shared/phases.json": 3595934,
@@ -48,8 +52,6 @@
     "villians/CitizenDawn.json": 3595663,
     "villians/GrandWarlordVoss.json": 3595664,
     "villians/Omnitron.json": 3595665,
-    "villians/TheMatriarch.json": 3595666,
-    "dynamic/observed-ui-additions.json": null,
-    "dynamic/runtime-templates.json": null
+    "villians/TheMatriarch.json": 3595666
   }
 }

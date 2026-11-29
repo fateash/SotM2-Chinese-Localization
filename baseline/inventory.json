@@ -46574,6 +46574,1142 @@
           "SotM2-Dynamic-Evidence-20261128-184409-6d371a.zip"
         ]
       }
+    },
+    {
+      "key": "runtime.rendered.preview.none",
+      "file": "dynamic/rendered-display-templates.json",
+      "original": "none",
+      "sourceSha256": "140bedbf9c3f6d56a9846d2ba7088798683f4da0c248231336e6a05679e4fdfe",
+      "context": "v0.1.51 runtime/RenderedDisplayRules.cs 已实现的显示层模板归档；参数是原生结果的显示值，不计算规则、不修改游戏状态。仅卡面动态候选注释；不作为全局子串替换。",
+      "kind": "dynamic.editorial-template",
+      "route": "inventory",
+      "holdReason": "runtime-template-bound-not-global-dictionary",
+      "origin": {
+        "projectId": 21585,
+        "fileId": 3601523,
+        "exportPath": "utf8/dynamic/rendered-display-templates.json",
+        "archiveSha256": "b84154b0aeee3fd6cc6004321d44e1a87a697a8f9f13e9417a20cf31a3c715fa"
+      }
+    },
+    {
+      "key": "runtime.rendered.preview.tied",
+      "file": "dynamic/rendered-display-templates.json",
+      "original": "{0} tied",
+      "sourceSha256": "300f22c38ca4b35cd72bed604be2864ddd4dae22f219302f60962371aa5c87ab",
+      "context": "v0.1.51 runtime/RenderedDisplayRules.cs 已实现的显示层模板归档；参数是原生结果的显示值，不计算规则、不修改游戏状态。{0}为原样保留的并列数量。",
+      "kind": "dynamic.editorial-template",
+      "route": "inventory",
+      "holdReason": "runtime-template-bound-not-global-dictionary",
+      "origin": {
+        "projectId": 21585,
+        "fileId": 3601523,
+        "exportPath": "utf8/dynamic/rendered-display-templates.json",
+        "archiveSha256": "b84154b0aeee3fd6cc6004321d44e1a87a697a8f9f13e9417a20cf31a3c715fa"
+      }
+    },
+    {
+      "key": "runtime.rendered.nemesis",
+      "file": "dynamic/rendered-display-templates.json",
+      "original": "Any time {0} and {1} deal damage to one another, that damage is increased by +1.",
+      "sourceSha256": "54ebc8af083efb84ae57b34bf9875a90472290f4bcefca3f51a309c540481bd6",
+      "context": "v0.1.51 runtime/RenderedDisplayRules.cs 已实现的显示层模板归档；参数是原生结果的显示值，不计算规则、不修改游戏状态。{0}/{1}为已审定角色名；英雄、反派宿敌图标共用。保留+1。",
+      "kind": "dynamic.editorial-template",
+      "route": "inventory",
+      "holdReason": "runtime-template-bound-not-global-dictionary",
+      "origin": {
+        "projectId": 21585,
+        "fileId": 3601523,
+        "exportPath": "utf8/dynamic/rendered-display-templates.json",
+        "archiveSha256": "b84154b0aeee3fd6cc6004321d44e1a87a697a8f9f13e9417a20cf31a3c715fa"
+      }
+    },
+    {
+      "key": "runtime.rendered.effect.damage.by",
+      "file": "dynamic/rendered-display-templates.json",
+      "original": "{0} damage dealt by {1}",
+      "sourceSha256": "dd621b91308232d6fb0719df216244e9e50bee4c31bb68985576b7ea83574718",
+      "context": "v0.1.51 runtime/RenderedDisplayRules.cs 已实现的显示层模板归档；参数是原生结果的显示值，不计算规则、不修改游戏状态。{0}为含正负号的原始数值；{1}为目标/来源名称。",
+      "kind": "dynamic.editorial-template",
+      "route": "inventory",
+      "holdReason": "runtime-template-bound-not-global-dictionary",
+      "origin": {
+        "projectId": 21585,
+        "fileId": 3601523,
+        "exportPath": "utf8/dynamic/rendered-display-templates.json",
+        "archiveSha256": "b84154b0aeee3fd6cc6004321d44e1a87a697a8f9f13e9417a20cf31a3c715fa"
+      }
+    },
+    {
+      "key": "runtime.rendered.effect.damage.typed.by",
+      "file": "dynamic/rendered-display-templates.json",
+      "original": "{0} {1} damage dealt by {2}",
+      "sourceSha256": "00e7a7dac035c646b1dfd47fcc4e885d9f4d0709b969fdb603275d86a19351a0",
+      "context": "v0.1.51 runtime/RenderedDisplayRules.cs 已实现的显示层模板归档；参数是原生结果的显示值，不计算规则、不修改游戏状态。{0}为含正负号的数值；{1}为伤害类型（沿用 shared/damage-types.json）；{2}为名称。",
+      "kind": "dynamic.editorial-template",
+      "route": "inventory",
+      "holdReason": "runtime-template-bound-not-global-dictionary",
+      "origin": {
+        "projectId": 21585,
+        "fileId": 3601523,
+        "exportPath": "utf8/dynamic/rendered-display-templates.json",
+        "archiveSha256": "b84154b0aeee3fd6cc6004321d44e1a87a697a8f9f13e9417a20cf31a3c715fa"
+      }
+    },
+    {
+      "key": "runtime.rendered.effect.damage.to",
+      "file": "dynamic/rendered-display-templates.json",
+      "original": "{0} damage dealt to {1}",
+      "sourceSha256": "29311beaf40f0aa9d211dd8f6099701b6e9256106c07dc6368ef3461f2a3b9ba",
+      "context": "v0.1.51 runtime/RenderedDisplayRules.cs 已实现的显示层模板归档；参数是原生结果的显示值，不计算规则、不修改游戏状态。{0}为含正负号的原始数值；{1}为目标/来源名称。",
+      "kind": "dynamic.editorial-template",
+      "route": "inventory",
+      "holdReason": "runtime-template-bound-not-global-dictionary",
+      "origin": {
+        "projectId": 21585,
+        "fileId": 3601523,
+        "exportPath": "utf8/dynamic/rendered-display-templates.json",
+        "archiveSha256": "b84154b0aeee3fd6cc6004321d44e1a87a697a8f9f13e9417a20cf31a3c715fa"
+      }
+    },
+    {
+      "key": "runtime.rendered.effect.damage.typed.to",
+      "file": "dynamic/rendered-display-templates.json",
+      "original": "{0} {1} damage dealt to {2}",
+      "sourceSha256": "b3f5b0968030e538767702dc7d2f8f9e9c93eb6b30637c8107d5c9f689df7b38",
+      "context": "v0.1.51 runtime/RenderedDisplayRules.cs 已实现的显示层模板归档；参数是原生结果的显示值，不计算规则、不修改游戏状态。{0}为含正负号的数值；{1}为伤害类型（沿用 shared/damage-types.json）；{2}为名称。",
+      "kind": "dynamic.editorial-template",
+      "route": "inventory",
+      "holdReason": "runtime-template-bound-not-global-dictionary",
+      "origin": {
+        "projectId": 21585,
+        "fileId": 3601523,
+        "exportPath": "utf8/dynamic/rendered-display-templates.json",
+        "archiveSha256": "b84154b0aeee3fd6cc6004321d44e1a87a697a8f9f13e9417a20cf31a3c715fa"
+      }
+    },
+    {
+      "key": "runtime.rendered.effect.cannot.deal",
+      "file": "dynamic/rendered-display-templates.json",
+      "original": "{0} <b>cannot deal</b> any damage",
+      "sourceSha256": "0d169a53cc1c4b31b6b193a3b5a889e3420c53d39a92f851f9316dfbfdd76441",
+      "context": "v0.1.51 runtime/RenderedDisplayRules.cs 已实现的显示层模板归档；参数是原生结果的显示值，不计算规则、不修改游戏状态。{0}为目标名称；运行时兼容无加粗版本。",
+      "kind": "dynamic.editorial-template",
+      "route": "inventory",
+      "holdReason": "runtime-template-bound-not-global-dictionary",
+      "origin": {
+        "projectId": 21585,
+        "fileId": 3601523,
+        "exportPath": "utf8/dynamic/rendered-display-templates.json",
+        "archiveSha256": "b84154b0aeee3fd6cc6004321d44e1a87a697a8f9f13e9417a20cf31a3c715fa"
+      }
+    },
+    {
+      "key": "runtime.rendered.effect.irreducible",
+      "file": "dynamic/rendered-display-templates.json",
+      "original": "Damage dealt by {0} is <b>irreducible</b>",
+      "sourceSha256": "734d6c6844d1eed8cdc8623c26fff6e76e4385c1a921379d2d04883ad18f60f6",
+      "context": "v0.1.51 runtime/RenderedDisplayRules.cs 已实现的显示层模板归档；参数是原生结果的显示值，不计算规则、不修改游戏状态。{0}为伤害来源；运行时兼容无加粗版本。",
+      "kind": "dynamic.editorial-template",
+      "route": "inventory",
+      "holdReason": "runtime-template-bound-not-global-dictionary",
+      "origin": {
+        "projectId": 21585,
+        "fileId": 3601523,
+        "exportPath": "utf8/dynamic/rendered-display-templates.json",
+        "archiveSha256": "b84154b0aeee3fd6cc6004321d44e1a87a697a8f9f13e9417a20cf31a3c715fa"
+      }
+    },
+    {
+      "key": "runtime.rendered.effect.blank",
+      "file": "dynamic/rendered-display-templates.json",
+      "original": "{0} has no game text",
+      "sourceSha256": "d0c7979a61bf92f39925233e1fd67810dc403c471324b03f05e6ce1ef46f329d",
+      "context": "v0.1.51 runtime/RenderedDisplayRules.cs 已实现的显示层模板归档；参数是原生结果的显示值，不计算规则、不修改游戏状态。仅翻译图标说明，不表示修复原生读档/撤销状态问题。",
+      "kind": "dynamic.editorial-template",
+      "route": "inventory",
+      "holdReason": "runtime-template-bound-not-global-dictionary",
+      "origin": {
+        "projectId": 21585,
+        "fileId": 3601523,
+        "exportPath": "utf8/dynamic/rendered-display-templates.json",
+        "archiveSha256": "b84154b0aeee3fd6cc6004321d44e1a87a697a8f9f13e9417a20cf31a3c715fa"
+      }
+    },
+    {
+      "key": "runtime.rendered.hint.abandon",
+      "file": "dynamic/rendered-display-templates.json",
+      "original": "Are you sure you want to abandon your game in progress?",
+      "sourceSha256": "4b8627643ae3103d5d6f6202a3c124cf2113cf5a240b3dd10ea17566638f33ef",
+      "context": "v0.1.51 runtime/RenderedDisplayRules.cs 已实现的显示层模板归档；参数是原生结果的显示值，不计算规则、不修改游戏状态。提示来源标题在外部保留；不另建有/无标题重复项。",
+      "kind": "dynamic.editorial-template",
+      "route": "inventory",
+      "holdReason": "runtime-template-bound-not-global-dictionary",
+      "origin": {
+        "projectId": 21585,
+        "fileId": 3601523,
+        "exportPath": "utf8/dynamic/rendered-display-templates.json",
+        "archiveSha256": "b84154b0aeee3fd6cc6004321d44e1a87a697a8f9f13e9417a20cf31a3c715fa"
+      }
+    },
+    {
+      "key": "runtime.rendered.hint.advanced",
+      "file": "dynamic/rendered-display-templates.json",
+      "original": "<i>Advanced...</i>",
+      "sourceSha256": "6b40649251c0c6ab25442b658a11c88f3934a413614398624d873325b0d1d355",
+      "context": "v0.1.51 runtime/RenderedDisplayRules.cs 已实现的显示层模板归档；参数是原生结果的显示值，不计算规则、不修改游戏状态。提示来源标题在外部保留；不另建有/无标题重复项。",
+      "kind": "dynamic.editorial-template",
+      "route": "inventory",
+      "holdReason": "runtime-template-bound-not-global-dictionary",
+      "origin": {
+        "projectId": 21585,
+        "fileId": 3601523,
+        "exportPath": "utf8/dynamic/rendered-display-templates.json",
+        "archiveSha256": "b84154b0aeee3fd6cc6004321d44e1a87a697a8f9f13e9417a20cf31a3c715fa"
+      }
+    },
+    {
+      "key": "runtime.rendered.hint.first",
+      "file": "dynamic/rendered-display-templates.json",
+      "original": "Click a card in play to act first.",
+      "sourceSha256": "bd979e617962175ea9158f271a88be1d9fe6c774873ce8d16f446d05a890b488",
+      "context": "v0.1.51 runtime/RenderedDisplayRules.cs 已实现的显示层模板归档；参数是原生结果的显示值，不计算规则、不修改游戏状态。提示来源标题在外部保留；不另建有/无标题重复项。",
+      "kind": "dynamic.editorial-template",
+      "route": "inventory",
+      "holdReason": "runtime-template-bound-not-global-dictionary",
+      "origin": {
+        "projectId": 21585,
+        "fileId": 3601523,
+        "exportPath": "utf8/dynamic/rendered-display-templates.json",
+        "archiveSha256": "b84154b0aeee3fd6cc6004321d44e1a87a697a8f9f13e9417a20cf31a3c715fa"
+      }
+    },
+    {
+      "key": "runtime.rendered.hint.rank.hero.lowest.safe",
+      "file": "dynamic/rendered-display-templates.json",
+      "original": "Click a Hero to determine which has the lowest HP (will not be dealt damage).",
+      "sourceSha256": "9507ba10e6c235189286f383acc95222c01c81f8ccf6182b33e3b761d61255de",
+      "context": "v0.1.51 runtime/RenderedDisplayRules.cs 已实现的显示层模板归档；参数是原生结果的显示值，不计算规则、不修改游戏状态。提示来源标题在外部保留。",
+      "kind": "dynamic.editorial-template",
+      "route": "inventory",
+      "holdReason": "runtime-template-bound-not-global-dictionary",
+      "origin": {
+        "projectId": 21585,
+        "fileId": 3601523,
+        "exportPath": "utf8/dynamic/rendered-display-templates.json",
+        "archiveSha256": "b84154b0aeee3fd6cc6004321d44e1a87a697a8f9f13e9417a20cf31a3c715fa"
+      }
+    },
+    {
+      "key": "runtime.rendered.hint.rank.hero.highest",
+      "file": "dynamic/rendered-display-templates.json",
+      "original": "Click a Hero to determine which has the highest HP.",
+      "sourceSha256": "5aeeee8647cd1e00afcdf9b102a48a15b9d8c5ef6c539273132c03f65724da22",
+      "context": "v0.1.51 runtime/RenderedDisplayRules.cs 已实现的显示层模板归档；参数是原生结果的显示值，不计算规则、不修改游戏状态。提示来源标题在外部保留。",
+      "kind": "dynamic.editorial-template",
+      "route": "inventory",
+      "holdReason": "runtime-template-bound-not-global-dictionary",
+      "origin": {
+        "projectId": 21585,
+        "fileId": 3601523,
+        "exportPath": "utf8/dynamic/rendered-display-templates.json",
+        "archiveSha256": "b84154b0aeee3fd6cc6004321d44e1a87a697a8f9f13e9417a20cf31a3c715fa"
+      }
+    },
+    {
+      "key": "runtime.rendered.hint.rank.hero.highest.safe",
+      "file": "dynamic/rendered-display-templates.json",
+      "original": "Click a Hero to determine which has the highest HP (will not be dealt damage).",
+      "sourceSha256": "2f1c8a716b0f9fdfe481a27b978ef0994b177fcb20eebbabb99aab4dc7fac4cb",
+      "context": "v0.1.51 runtime/RenderedDisplayRules.cs 已实现的显示层模板归档；参数是原生结果的显示值，不计算规则、不修改游戏状态。提示来源标题在外部保留。",
+      "kind": "dynamic.editorial-template",
+      "route": "inventory",
+      "holdReason": "runtime-template-bound-not-global-dictionary",
+      "origin": {
+        "projectId": 21585,
+        "fileId": 3601523,
+        "exportPath": "utf8/dynamic/rendered-display-templates.json",
+        "archiveSha256": "b84154b0aeee3fd6cc6004321d44e1a87a697a8f9f13e9417a20cf31a3c715fa"
+      }
+    },
+    {
+      "key": "runtime.rendered.hint.rank.target.lowest.safe",
+      "file": "dynamic/rendered-display-templates.json",
+      "original": "Click a target to determine which has the lowest HP (will not be dealt damage).",
+      "sourceSha256": "8f291f79c47d409859f57712b90068e2c409f8949294d4b6e743ba04fef7ffa6",
+      "context": "v0.1.51 runtime/RenderedDisplayRules.cs 已实现的显示层模板归档；参数是原生结果的显示值，不计算规则、不修改游戏状态。提示来源标题在外部保留。",
+      "kind": "dynamic.editorial-template",
+      "route": "inventory",
+      "holdReason": "runtime-template-bound-not-global-dictionary",
+      "origin": {
+        "projectId": 21585,
+        "fileId": 3601523,
+        "exportPath": "utf8/dynamic/rendered-display-templates.json",
+        "archiveSha256": "b84154b0aeee3fd6cc6004321d44e1a87a697a8f9f13e9417a20cf31a3c715fa"
+      }
+    },
+    {
+      "key": "runtime.rendered.hint.rank.target.highest",
+      "file": "dynamic/rendered-display-templates.json",
+      "original": "Click a target to determine which has the highest HP.",
+      "sourceSha256": "14f314704145f8074da12a87a4d801d2a7d48c44f3c43fc75a33dd3f04b7df5d",
+      "context": "v0.1.51 runtime/RenderedDisplayRules.cs 已实现的显示层模板归档；参数是原生结果的显示值，不计算规则、不修改游戏状态。提示来源标题在外部保留。",
+      "kind": "dynamic.editorial-template",
+      "route": "inventory",
+      "holdReason": "runtime-template-bound-not-global-dictionary",
+      "origin": {
+        "projectId": 21585,
+        "fileId": 3601523,
+        "exportPath": "utf8/dynamic/rendered-display-templates.json",
+        "archiveSha256": "b84154b0aeee3fd6cc6004321d44e1a87a697a8f9f13e9417a20cf31a3c715fa"
+      }
+    },
+    {
+      "key": "runtime.rendered.hint.rank.target.highest.safe",
+      "file": "dynamic/rendered-display-templates.json",
+      "original": "Click a target to determine which has the highest HP (will not be dealt damage).",
+      "sourceSha256": "9a784919555b74ca9387788137283d7e71a949aafb88e18dff385e65252c0ed8",
+      "context": "v0.1.51 runtime/RenderedDisplayRules.cs 已实现的显示层模板归档；参数是原生结果的显示值，不计算规则、不修改游戏状态。提示来源标题在外部保留。",
+      "kind": "dynamic.editorial-template",
+      "route": "inventory",
+      "holdReason": "runtime-template-bound-not-global-dictionary",
+      "origin": {
+        "projectId": 21585,
+        "fileId": 3601523,
+        "exportPath": "utf8/dynamic/rendered-display-templates.json",
+        "archiveSha256": "b84154b0aeee3fd6cc6004321d44e1a87a697a8f9f13e9417a20cf31a3c715fa"
+      }
+    },
+    {
+      "key": "editorial.ui.hint.regain.target",
+      "file": "dynamic/runtime-templates.json",
+      "original": "Click a target to regain HP.",
+      "sourceSha256": "0e714fe8109f22c0bf17352b90e1a35b900c40c3907834dcfe39704219987aee",
+      "context": "0.1.40接入HUD恢复生命值目标提示；来源名称前缀由显示层独立处理；画面验收尚无明确确认。",
+      "kind": "dynamic.editorial-template",
+      "route": "inventory",
+      "holdReason": "runtime-template-bound-not-global-dictionary",
+      "origin": {
+        "projectId": 21585,
+        "fileId": 3596554,
+        "exportPath": "utf8/dynamic/runtime-templates.json",
+        "archiveSha256": "b84154b0aeee3fd6cc6004321d44e1a87a697a8f9f13e9417a20cf31a3c715fa"
+      }
+    },
+    {
+      "key": "runtime.template.hint.attack.remaining.upto",
+      "file": "dynamic/runtime-templates.json",
+      "original": "{0}Click up to {1} more targets to deal them <nobr>{2} {3}</nobr> damage.",
+      "sourceSha256": "167ecf4c581915db59149917a891f59a17c1639a72c46ac258cc63784020e9f6",
+      "context": "归一化运行模板；绑定hint.attack.remaining.upto。{0}为可空的来源前缀（可能含粗体标签）；{1}为剩余可选择目标上限；后续参数为各伤害量/伤害类型，target/targets由调用端选择。投掷飞刀单伤害已获0.1.41实机确认，双/三伤害仅合成回归。不是游戏原生键。",
+      "kind": "dynamic.editorial-template",
+      "route": "inventory",
+      "holdReason": "runtime-template-bound-not-global-dictionary",
+      "origin": {
+        "projectId": 21585,
+        "fileId": 3596554,
+        "exportPath": "utf8/dynamic/runtime-templates.json",
+        "archiveSha256": "b84154b0aeee3fd6cc6004321d44e1a87a697a8f9f13e9417a20cf31a3c715fa"
+      }
+    },
+    {
+      "key": "runtime.template.hint.attack.remaining.upto.dual",
+      "file": "dynamic/runtime-templates.json",
+      "original": "{0}Click up to {1} more targets to deal them <nobr>{2} {3}</nobr> and <nobr>{4} {5}</nobr> damage.",
+      "sourceSha256": "d577b54beb98b7630d1b46d832f49f7388a0f9637854ef549ac59a2dcb1ee5a2",
+      "context": "归一化运行模板；绑定hint.attack.remaining.upto.dual。{0}为可空的来源前缀（可能含粗体标签）；{1}为剩余可选择目标上限；后续参数为各伤害量/伤害类型，target/targets由调用端选择。投掷飞刀单伤害已获0.1.41实机确认，双/三伤害仅合成回归。不是游戏原生键。",
+      "kind": "dynamic.editorial-template",
+      "route": "inventory",
+      "holdReason": "runtime-template-bound-not-global-dictionary",
+      "origin": {
+        "projectId": 21585,
+        "fileId": 3596554,
+        "exportPath": "utf8/dynamic/runtime-templates.json",
+        "archiveSha256": "b84154b0aeee3fd6cc6004321d44e1a87a697a8f9f13e9417a20cf31a3c715fa"
+      }
+    },
+    {
+      "key": "runtime.template.hint.attack.remaining.upto.triple",
+      "file": "dynamic/runtime-templates.json",
+      "original": "{0}Click up to {1} more targets to deal them <nobr>{2} {3}</nobr>, <nobr>{4} {5}</nobr>, and <nobr>{6} {7}</nobr> damage.",
+      "sourceSha256": "b56ab4c3603b93842d32171f77d41f07ae680d01cc5473cbed9281dfdc5eab3f",
+      "context": "归一化运行模板；绑定hint.attack.remaining.upto.triple。{0}为可空的来源前缀（可能含粗体标签）；{1}为剩余可选择目标上限；后续参数为各伤害量/伤害类型，target/targets由调用端选择。投掷飞刀单伤害已获0.1.41实机确认，双/三伤害仅合成回归。不是游戏原生键。",
+      "kind": "dynamic.editorial-template",
+      "route": "inventory",
+      "holdReason": "runtime-template-bound-not-global-dictionary",
+      "origin": {
+        "projectId": 21585,
+        "fileId": 3596554,
+        "exportPath": "utf8/dynamic/runtime-templates.json",
+        "archiveSha256": "b84154b0aeee3fd6cc6004321d44e1a87a697a8f9f13e9417a20cf31a3c715fa"
+      }
+    },
+    {
+      "key": "runtime.template.result.wagner.exploded",
+      "file": "dynamic/runtime-templates.json",
+      "original": "The Wagner Mars Base exploded!",
+      "sourceSha256": "47f9c1d4d83950140c89589796a38ed5e8fb007e3989f539717db58aa0e1f7e8",
+      "context": "归一化运行显示条目；绑定result.wagner.exploded。保留全部字面数字；{0}若出现表示牌名而非数量。瓦格纳特殊结算已获实机确认；不得据此推定其他特殊失败结算通过。",
+      "kind": "dynamic.editorial-template",
+      "route": "inventory",
+      "holdReason": "runtime-template-bound-not-global-dictionary",
+      "origin": {
+        "projectId": 21585,
+        "fileId": 3596554,
+        "exportPath": "utf8/dynamic/runtime-templates.json",
+        "archiveSha256": "b84154b0aeee3fd6cc6004321d44e1a87a697a8f9f13e9417a20cf31a3c715fa"
+      }
+    },
+    {
+      "key": "runtime.template.message.zero.under",
+      "file": "dynamic/runtime-templates.json",
+      "original": "There are 0 cards under {0}.",
+      "sourceSha256": "fa3113dae3ced7d350089e8de8db75c8a83bd6813d80967413f2715d18793270",
+      "context": "归一化运行显示条目；绑定message.zero.under。保留全部字面数字；{0}若出现表示牌名而非数量。瓦格纳特殊结算已获实机确认；不得据此推定其他特殊失败结算通过。",
+      "kind": "dynamic.editorial-template",
+      "route": "inventory",
+      "holdReason": "runtime-template-bound-not-global-dictionary",
+      "origin": {
+        "projectId": 21585,
+        "fileId": 3596554,
+        "exportPath": "utf8/dynamic/runtime-templates.json",
+        "archiveSha256": "b84154b0aeee3fd6cc6004321d44e1a87a697a8f9f13e9417a20cf31a3c715fa"
+      }
+    },
+    {
+      "key": "runtime.template.message.villain.targets10",
+      "file": "dynamic/runtime-templates.json",
+      "original": "There are 10 or more Villain targets in play.",
+      "sourceSha256": "bd501e74531c77e109029f3103a203fc567ed055b152d5c211c52cef98d08b6f",
+      "context": "归一化运行显示条目；绑定message.villain.targets10。保留全部字面数字；{0}若出现表示牌名而非数量。瓦格纳特殊结算已获实机确认；不得据此推定其他特殊失败结算通过。",
+      "kind": "dynamic.editorial-template",
+      "route": "inventory",
+      "holdReason": "runtime-template-bound-not-global-dictionary",
+      "origin": {
+        "projectId": 21585,
+        "fileId": 3596554,
+        "exportPath": "utf8/dynamic/runtime-templates.json",
+        "archiveSha256": "b84154b0aeee3fd6cc6004321d44e1a87a697a8f9f13e9417a20cf31a3c715fa"
+      }
+    },
+    {
+      "key": "runtime.template.message.villain.trash15",
+      "file": "dynamic/runtime-templates.json",
+      "original": "There are 15 or more cards in the Villain trash.",
+      "sourceSha256": "d40751c1320167af33cd335e6f6ac846a2e88bc9fc8787a3d9b04e57e24197f1",
+      "context": "归一化运行显示条目；绑定message.villain.trash15。保留全部字面数字；{0}若出现表示牌名而非数量。瓦格纳特殊结算已获实机确认；不得据此推定其他特殊失败结算通过。",
+      "kind": "dynamic.editorial-template",
+      "route": "inventory",
+      "holdReason": "runtime-template-bound-not-global-dictionary",
+      "origin": {
+        "projectId": 21585,
+        "fileId": 3596554,
+        "exportPath": "utf8/dynamic/runtime-templates.json",
+        "archiveSha256": "b84154b0aeee3fd6cc6004321d44e1a87a697a8f9f13e9417a20cf31a3c715fa"
+      }
+    },
+    {
+      "key": "runtime.template.hint.hero.take.power",
+      "file": "dynamic/runtime-templates.json",
+      "original": "Click a hero to take their Power phase now.",
+      "sourceSha256": "2db56b5795a0f9d701508ce28fa148d4532735b6719276a22d4e3dc1eaa37c99",
+      "context": "v0.1.51 已实现的完整提示模板；来源 runtime/DynamicDisplayRules.cs，译文原样取自 probe/dynamic-pilot.json Templates.hint.hero.take.power。保留全部占位符及标签。",
+      "kind": "dynamic.editorial-template",
+      "route": "inventory",
+      "holdReason": "runtime-template-bound-not-global-dictionary",
+      "origin": {
+        "projectId": 21585,
+        "fileId": 3596554,
+        "exportPath": "utf8/dynamic/runtime-templates.json",
+        "archiveSha256": "b84154b0aeee3fd6cc6004321d44e1a87a697a8f9f13e9417a20cf31a3c715fa"
+      }
+    },
+    {
+      "key": "runtime.template.message.game-over",
+      "file": "dynamic/runtime-templates.json",
+      "original": "Game Over",
+      "sourceSha256": "71f10eb014cbdf8bd8d800a3e244226b92197ed0137371cddf77f5e18224b1d1",
+      "context": "v0.1.51 已实现的完整提示模板；来源 runtime/DynamicDisplayRules.cs，译文原样取自 probe/dynamic-pilot.json Templates.message.game-over。保留全部占位符及标签。",
+      "kind": "dynamic.editorial-template",
+      "route": "inventory",
+      "holdReason": "runtime-template-bound-not-global-dictionary",
+      "origin": {
+        "projectId": 21585,
+        "fileId": 3596554,
+        "exportPath": "utf8/dynamic/runtime-templates.json",
+        "archiveSha256": "b84154b0aeee3fd6cc6004321d44e1a87a697a8f9f13e9417a20cf31a3c715fa"
+      }
+    },
+    {
+      "key": "runtime.template.hint.regain.hero",
+      "file": "dynamic/runtime-templates.json",
+      "original": "Click a Hero to regain HP.",
+      "sourceSha256": "1c303e6bfbd0e5125a9f85e463cf92be037cf202c15888b33166c3dd61dc2e39",
+      "context": "v0.1.51 已实现的完整提示模板；来源 runtime/DynamicDisplayRules.cs，译文原样取自 probe/dynamic-pilot.json Templates.hint.regain.hero。保留全部占位符及标签。",
+      "kind": "dynamic.editorial-template",
+      "route": "inventory",
+      "holdReason": "runtime-template-bound-not-global-dictionary",
+      "origin": {
+        "projectId": 21585,
+        "fileId": 3596554,
+        "exportPath": "utf8/dynamic/runtime-templates.json",
+        "archiveSha256": "b84154b0aeee3fd6cc6004321d44e1a87a697a8f9f13e9417a20cf31a3c715fa"
+      }
+    },
+    {
+      "key": "runtime.template.hint.attack.required.list",
+      "file": "dynamic/runtime-templates.json",
+      "original": "{0}Click {1} and {2} more targets to deal them <nobr>{3} {4}</nobr> damage.",
+      "sourceSha256": "c2bce972180a2ed289c1762919be962bdf3693d4cdb44aa0d73c881f2d8ea6b9",
+      "context": "v0.1.51 已实现的完整提示模板；来源 runtime/DynamicDisplayRules.cs，译文原样取自 probe/dynamic-pilot.json Templates.hint.attack.required.list。保留全部占位符及标签。 {0}为可为空的已格式化来源标题（含加粗与冒号），不是数字。 {1}为完整目标名单，内部加粗与分隔符由运行时提供。",
+      "kind": "dynamic.editorial-template",
+      "route": "inventory",
+      "holdReason": "runtime-template-bound-not-global-dictionary",
+      "origin": {
+        "projectId": 21585,
+        "fileId": 3596554,
+        "exportPath": "utf8/dynamic/runtime-templates.json",
+        "archiveSha256": "b84154b0aeee3fd6cc6004321d44e1a87a697a8f9f13e9417a20cf31a3c715fa"
+      }
+    },
+    {
+      "key": "runtime.template.hint.attack.exact.unspecified",
+      "file": "dynamic/runtime-templates.json",
+      "original": "{0}Click {1} targets to deal them {2} damage.",
+      "sourceSha256": "cdc0e91150f01f60040a24682f1dcc8dc2e1bc8cd6ef0591c534d6bb4ab3e01a",
+      "context": "v0.1.51 已实现的完整提示模板；来源 runtime/DynamicDisplayRules.cs，译文原样取自 probe/dynamic-pilot.json Templates.hint.attack.exact.unspecified。保留全部占位符及标签。 {0}为可为空的已格式化来源标题（含加粗与冒号），不是数字。 原文为复数归一化表示；运行时按原文验证单复数，不展开为每个数字单独建词条。",
+      "kind": "dynamic.editorial-template",
+      "route": "inventory",
+      "holdReason": "runtime-template-bound-not-global-dictionary",
+      "origin": {
+        "projectId": 21585,
+        "fileId": 3596554,
+        "exportPath": "utf8/dynamic/runtime-templates.json",
+        "archiveSha256": "b84154b0aeee3fd6cc6004321d44e1a87a697a8f9f13e9417a20cf31a3c715fa"
+      }
+    },
+    {
+      "key": "runtime.template.hint.attack.dual",
+      "file": "dynamic/runtime-templates.json",
+      "original": "{0}Click a target to deal it <nobr>{1} {2}</nobr> and <nobr>{3} {4}</nobr> damage.",
+      "sourceSha256": "6e6d64c16da241c892667b3fe0cf42d6d8f9a94b056b9e3b05161b98bc60ddb1",
+      "context": "v0.1.51 已实现的完整提示模板；来源 runtime/DynamicDisplayRules.cs，译文原样取自 probe/dynamic-pilot.json Templates.hint.attack.dual。保留全部占位符及标签。 {0}为可为空的已格式化来源标题（含加粗与冒号），不是数字。",
+      "kind": "dynamic.editorial-template",
+      "route": "inventory",
+      "holdReason": "runtime-template-bound-not-global-dictionary",
+      "origin": {
+        "projectId": 21585,
+        "fileId": 3596554,
+        "exportPath": "utf8/dynamic/runtime-templates.json",
+        "archiveSha256": "b84154b0aeee3fd6cc6004321d44e1a87a697a8f9f13e9417a20cf31a3c715fa"
+      }
+    },
+    {
+      "key": "runtime.template.hint.damage.amount",
+      "file": "dynamic/runtime-templates.json",
+      "original": "Click a button to choose how much damage to deal.",
+      "sourceSha256": "403158d7cac10f98abc5bcc9598224324d4a21b79ceffbdb36f7f9458a69c988",
+      "context": "v0.1.51 已实现的完整提示模板；来源 runtime/DynamicDisplayRules.cs，译文原样取自 probe/dynamic-pilot.json Templates.hint.damage.amount。保留全部占位符及标签。",
+      "kind": "dynamic.editorial-template",
+      "route": "inventory",
+      "holdReason": "runtime-template-bound-not-global-dictionary",
+      "origin": {
+        "projectId": 21585,
+        "fileId": 3596554,
+        "exportPath": "utf8/dynamic/runtime-templates.json",
+        "archiveSha256": "b84154b0aeee3fd6cc6004321d44e1a87a697a8f9f13e9417a20cf31a3c715fa"
+      }
+    },
+    {
+      "key": "runtime.template.hint.attack.remaining",
+      "file": "dynamic/runtime-templates.json",
+      "original": "{0}Click {1} more targets to deal them <nobr>{2} {3}</nobr> damage.",
+      "sourceSha256": "01ddb1a18724ea66d1646494a5f6013050956fbc706c26ac4411569fd89b02f4",
+      "context": "v0.1.51 已实现的完整提示模板；来源 runtime/DynamicDisplayRules.cs，译文原样取自 probe/dynamic-pilot.json Templates.hint.attack.remaining。保留全部占位符及标签。 {0}为可为空的已格式化来源标题（含加粗与冒号），不是数字。 原文为复数归一化表示；运行时按原文验证单复数，不展开为每个数字单独建词条。",
+      "kind": "dynamic.editorial-template",
+      "route": "inventory",
+      "holdReason": "runtime-template-bound-not-global-dictionary",
+      "origin": {
+        "projectId": 21585,
+        "fileId": 3596554,
+        "exportPath": "utf8/dynamic/runtime-templates.json",
+        "archiveSha256": "b84154b0aeee3fd6cc6004321d44e1a87a697a8f9f13e9417a20cf31a3c715fa"
+      }
+    },
+    {
+      "key": "runtime.template.hint.attack.required.unspecified",
+      "file": "dynamic/runtime-templates.json",
+      "original": "{0}Click {1} and {2} more targets to deal them {3} damage.",
+      "sourceSha256": "7045b333bcb02415b2b60c5c11002311d538863c54bc548b38c16259584903f7",
+      "context": "v0.1.51 已实现的完整提示模板；来源 runtime/DynamicDisplayRules.cs，译文原样取自 probe/dynamic-pilot.json Templates.hint.attack.required.unspecified。保留全部占位符及标签。 {0}为可为空的已格式化来源标题（含加粗与冒号），不是数字。 {1}为完整目标名单，内部加粗与分隔符由运行时提供。",
+      "kind": "dynamic.editorial-template",
+      "route": "inventory",
+      "holdReason": "runtime-template-bound-not-global-dictionary",
+      "origin": {
+        "projectId": 21585,
+        "fileId": 3596554,
+        "exportPath": "utf8/dynamic/runtime-templates.json",
+        "archiveSha256": "b84154b0aeee3fd6cc6004321d44e1a87a697a8f9f13e9417a20cf31a3c715fa"
+      }
+    },
+    {
+      "key": "runtime.template.hint.hp.rank.multiple",
+      "file": "dynamic/runtime-templates.json",
+      "original": "{0}Click {1} targets to determine which has the {2} HP.",
+      "sourceSha256": "6952d04c906c1b480da60aeaa3b4835773aac2d0f8c23be748a7527f066a01bd",
+      "context": "v0.1.51 已实现的完整提示模板；来源 runtime/DynamicDisplayRules.cs，译文原样取自 probe/dynamic-pilot.json Templates.hint.hp.rank.multiple。保留全部占位符及标签。 {0}为可为空的已格式化来源标题（含加粗与冒号），不是数字。 {1}为目标数；{2}原文为lowest/highest，译文参数为低/高。",
+      "kind": "dynamic.editorial-template",
+      "route": "inventory",
+      "holdReason": "runtime-template-bound-not-global-dictionary",
+      "origin": {
+        "projectId": 21585,
+        "fileId": 3596554,
+        "exportPath": "utf8/dynamic/runtime-templates.json",
+        "archiveSha256": "b84154b0aeee3fd6cc6004321d44e1a87a697a8f9f13e9417a20cf31a3c715fa"
+      }
+    },
+    {
+      "key": "runtime.template.hint.target.topdeck",
+      "file": "dynamic/runtime-templates.json",
+      "original": "Click a target to put it on top of its deck.",
+      "sourceSha256": "62a2ef2a75744ff30f6de23e80787a4e37d9bd70625075677243cf199aa8dc1f",
+      "context": "v0.1.51 已实现的完整提示模板；来源 runtime/DynamicDisplayRules.cs，译文原样取自 probe/dynamic-pilot.json Templates.hint.target.topdeck。保留全部占位符及标签。",
+      "kind": "dynamic.editorial-template",
+      "route": "inventory",
+      "holdReason": "runtime-template-bound-not-global-dictionary",
+      "origin": {
+        "projectId": 21585,
+        "fileId": 3596554,
+        "exportPath": "utf8/dynamic/runtime-templates.json",
+        "archiveSha256": "b84154b0aeee3fd6cc6004321d44e1a87a697a8f9f13e9417a20cf31a3c715fa"
+      }
+    },
+    {
+      "key": "runtime.template.hint.destroy.play.under.upto",
+      "file": "dynamic/runtime-templates.json",
+      "original": "{0}Click up to {1} cards in play or under {2} to destroy them.",
+      "sourceSha256": "e36eb53c832611f1498cc61b89a679a74f9c9d90c0516656564f92d709da6a69",
+      "context": "v0.1.51 已实现的完整提示模板；来源 runtime/DynamicDisplayRules.cs，译文原样取自 probe/dynamic-pilot.json Templates.hint.destroy.play.under.upto。保留全部占位符及标签。 {0}为可为空的已格式化来源标题（含加粗与冒号），不是数字。 原文为复数归一化表示；运行时按原文验证单复数，不展开为每个数字单独建词条。",
+      "kind": "dynamic.editorial-template",
+      "route": "inventory",
+      "holdReason": "runtime-template-bound-not-global-dictionary",
+      "origin": {
+        "projectId": 21585,
+        "fileId": 3596554,
+        "exportPath": "utf8/dynamic/runtime-templates.json",
+        "archiveSha256": "b84154b0aeee3fd6cc6004321d44e1a87a697a8f9f13e9417a20cf31a3c715fa"
+      }
+    },
+    {
+      "key": "runtime.template.hint.destroy.play.under.upto.first",
+      "file": "dynamic/runtime-templates.json",
+      "original": "{0}Click up to {1} cards in play or under {2} to destroy them before other cards.",
+      "sourceSha256": "d25f1df9b0ad31c4e56f1c3d463b718924fc65c8a67f2051eb65fe1b180c37ff",
+      "context": "v0.1.51 已实现的完整提示模板；来源 runtime/DynamicDisplayRules.cs，译文原样取自 probe/dynamic-pilot.json Templates.hint.destroy.play.under.upto.first。保留全部占位符及标签。 {0}为可为空的已格式化来源标题（含加粗与冒号），不是数字。 原文为复数归一化表示；运行时按原文验证单复数，不展开为每个数字单独建词条。",
+      "kind": "dynamic.editorial-template",
+      "route": "inventory",
+      "holdReason": "runtime-template-bound-not-global-dictionary",
+      "origin": {
+        "projectId": 21585,
+        "fileId": 3596554,
+        "exportPath": "utf8/dynamic/runtime-templates.json",
+        "archiveSha256": "b84154b0aeee3fd6cc6004321d44e1a87a697a8f9f13e9417a20cf31a3c715fa"
+      }
+    },
+    {
+      "key": "runtime.template.hint.destroy.play.under.exact.first",
+      "file": "dynamic/runtime-templates.json",
+      "original": "{0}Click {1} cards in play or under {2} to destroy them before other cards.",
+      "sourceSha256": "9423a3bcb9df3be707ce623e0c51a5e51f3a4ffd78d7cf793b0b35cc48174ac7",
+      "context": "v0.1.51 已实现的完整提示模板；来源 runtime/DynamicDisplayRules.cs，译文原样取自 probe/dynamic-pilot.json Templates.hint.destroy.play.under.exact.first。保留全部占位符及标签。 {0}为可为空的已格式化来源标题（含加粗与冒号），不是数字。 原文为复数归一化表示；运行时按原文验证单复数，不展开为每个数字单独建词条。",
+      "kind": "dynamic.editorial-template",
+      "route": "inventory",
+      "holdReason": "runtime-template-bound-not-global-dictionary",
+      "origin": {
+        "projectId": 21585,
+        "fileId": 3596554,
+        "exportPath": "utf8/dynamic/runtime-templates.json",
+        "archiveSha256": "b84154b0aeee3fd6cc6004321d44e1a87a697a8f9f13e9417a20cf31a3c715fa"
+      }
+    },
+    {
+      "key": "runtime.template.hint.trash.salvage.upto",
+      "file": "dynamic/runtime-templates.json",
+      "original": "{0}Click up to {1} cards in the trash to salvage them.",
+      "sourceSha256": "8e1a1645a204ead55d55a8277a2882e00ec21f378b92da09411d7310ed0cc89e",
+      "context": "v0.1.51 已实现的完整提示模板；来源 runtime/DynamicDisplayRules.cs，译文原样取自 probe/dynamic-pilot.json Templates.hint.trash.salvage.upto。保留全部占位符及标签。 {0}为可为空的已格式化来源标题（含加粗与冒号），不是数字。 原文为复数归一化表示；运行时按原文验证单复数，不展开为每个数字单独建词条。",
+      "kind": "dynamic.editorial-template",
+      "route": "inventory",
+      "holdReason": "runtime-template-bound-not-global-dictionary",
+      "origin": {
+        "projectId": 21585,
+        "fileId": 3596554,
+        "exportPath": "utf8/dynamic/runtime-templates.json",
+        "archiveSha256": "b84154b0aeee3fd6cc6004321d44e1a87a697a8f9f13e9417a20cf31a3c715fa"
+      }
+    },
+    {
+      "key": "runtime.template.hint.attack.required.dual",
+      "file": "dynamic/runtime-templates.json",
+      "original": "{0}Click {1} and {2} more targets to deal them <nobr>{3} {4}</nobr> and <nobr>{5} {6}</nobr> damage.",
+      "sourceSha256": "0bbe2c088ba061932ecef981c3d9a27181f831a1a19a3fec515e73bf35b7148d",
+      "context": "v0.1.51 已实现的完整提示模板；来源 runtime/DynamicDisplayRules.cs，译文原样取自 probe/dynamic-pilot.json Templates.hint.attack.required.dual。保留全部占位符及标签。 {0}为可为空的已格式化来源标题（含加粗与冒号），不是数字。 {1}为完整目标名单，内部加粗与分隔符由运行时提供。",
+      "kind": "dynamic.editorial-template",
+      "route": "inventory",
+      "holdReason": "runtime-template-bound-not-global-dictionary",
+      "origin": {
+        "projectId": 21585,
+        "fileId": 3596554,
+        "exportPath": "utf8/dynamic/runtime-templates.json",
+        "archiveSha256": "b84154b0aeee3fd6cc6004321d44e1a87a697a8f9f13e9417a20cf31a3c715fa"
+      }
+    },
+    {
+      "key": "runtime.template.hint.attack.required.triple",
+      "file": "dynamic/runtime-templates.json",
+      "original": "{0}Click {1} and {2} more targets to deal them <nobr>{3} {4}</nobr>, <nobr>{5} {6}</nobr>, and <nobr>{7} {8}</nobr> damage.",
+      "sourceSha256": "e0778914421ee3b5f9364d63c049ea254b376b5ed28b0341f3bfc147486c763f",
+      "context": "v0.1.51 已实现的完整提示模板；来源 runtime/DynamicDisplayRules.cs，译文原样取自 probe/dynamic-pilot.json Templates.hint.attack.required.triple。保留全部占位符及标签。 {0}为可为空的已格式化来源标题（含加粗与冒号），不是数字。 {1}为完整目标名单，内部加粗与分隔符由运行时提供。",
+      "kind": "dynamic.editorial-template",
+      "route": "inventory",
+      "holdReason": "runtime-template-bound-not-global-dictionary",
+      "origin": {
+        "projectId": 21585,
+        "fileId": 3596554,
+        "exportPath": "utf8/dynamic/runtime-templates.json",
+        "archiveSha256": "b84154b0aeee3fd6cc6004321d44e1a87a697a8f9f13e9417a20cf31a3c715fa"
+      }
+    },
+    {
+      "key": "runtime.template.hint.blank.target",
+      "file": "dynamic/runtime-templates.json",
+      "original": "Click a target to make it have no game text.",
+      "sourceSha256": "3d273154b95ba2199142654365a8b8ed2651706dcaa184dafe04a9ab3a0c7f82",
+      "context": "v0.1.51 已实现的完整提示模板；来源 runtime/DynamicDisplayRules.cs，译文原样取自 probe/dynamic-pilot.json Templates.hint.blank.target。保留全部占位符及标签。",
+      "kind": "dynamic.editorial-template",
+      "route": "inventory",
+      "holdReason": "runtime-template-bound-not-global-dictionary",
+      "origin": {
+        "projectId": 21585,
+        "fileId": 3596554,
+        "exportPath": "utf8/dynamic/runtime-templates.json",
+        "archiveSha256": "b84154b0aeee3fd6cc6004321d44e1a87a697a8f9f13e9417a20cf31a3c715fa"
+      }
+    },
+    {
+      "key": "runtime.template.hint.attack.exact.dual",
+      "file": "dynamic/runtime-templates.json",
+      "original": "{0}Click {1} targets to deal them <nobr>{2} {3}</nobr> and <nobr>{4} {5}</nobr> damage.",
+      "sourceSha256": "7136ea0e72d593d77a1a4f8710035006580fb610ac34ce8838bd3a3d175125ee",
+      "context": "v0.1.51 已实现的完整提示模板；来源 runtime/DynamicDisplayRules.cs，译文原样取自 probe/dynamic-pilot.json Templates.hint.attack.exact.dual。保留全部占位符及标签。 {0}为可为空的已格式化来源标题（含加粗与冒号），不是数字。 原文为复数归一化表示；运行时按原文验证单复数，不展开为每个数字单独建词条。",
+      "kind": "dynamic.editorial-template",
+      "route": "inventory",
+      "holdReason": "runtime-template-bound-not-global-dictionary",
+      "origin": {
+        "projectId": 21585,
+        "fileId": 3596554,
+        "exportPath": "utf8/dynamic/runtime-templates.json",
+        "archiveSha256": "b84154b0aeee3fd6cc6004321d44e1a87a697a8f9f13e9417a20cf31a3c715fa"
+      }
+    },
+    {
+      "key": "runtime.template.hint.attack.exact.triple",
+      "file": "dynamic/runtime-templates.json",
+      "original": "{0}Click {1} targets to deal them <nobr>{2} {3}</nobr>, <nobr>{4} {5}</nobr>, and <nobr>{6} {7}</nobr> damage.",
+      "sourceSha256": "bf1d4138bc05b8ca22a5fd991340ead37873bc2a6607cfeb75e3ec353cb3e18e",
+      "context": "v0.1.51 已实现的完整提示模板；来源 runtime/DynamicDisplayRules.cs，译文原样取自 probe/dynamic-pilot.json Templates.hint.attack.exact.triple。保留全部占位符及标签。 {0}为可为空的已格式化来源标题（含加粗与冒号），不是数字。 原文为复数归一化表示；运行时按原文验证单复数，不展开为每个数字单独建词条。",
+      "kind": "dynamic.editorial-template",
+      "route": "inventory",
+      "holdReason": "runtime-template-bound-not-global-dictionary",
+      "origin": {
+        "projectId": 21585,
+        "fileId": 3596554,
+        "exportPath": "utf8/dynamic/runtime-templates.json",
+        "archiveSha256": "b84154b0aeee3fd6cc6004321d44e1a87a697a8f9f13e9417a20cf31a3c715fa"
+      }
+    },
+    {
+      "key": "runtime.template.hint.attack.upto.dual",
+      "file": "dynamic/runtime-templates.json",
+      "original": "{0}Click up to {1} targets to deal them <nobr>{2} {3}</nobr> and <nobr>{4} {5}</nobr> damage.",
+      "sourceSha256": "27c139535029b377e14d15de58b2691fc7e688a7cc6b303abba583d2f5497c20",
+      "context": "v0.1.51 已实现的完整提示模板；来源 runtime/DynamicDisplayRules.cs，译文原样取自 probe/dynamic-pilot.json Templates.hint.attack.upto.dual。保留全部占位符及标签。 {0}为可为空的已格式化来源标题（含加粗与冒号），不是数字。 原文为复数归一化表示；运行时按原文验证单复数，不展开为每个数字单独建词条。",
+      "kind": "dynamic.editorial-template",
+      "route": "inventory",
+      "holdReason": "runtime-template-bound-not-global-dictionary",
+      "origin": {
+        "projectId": 21585,
+        "fileId": 3596554,
+        "exportPath": "utf8/dynamic/runtime-templates.json",
+        "archiveSha256": "b84154b0aeee3fd6cc6004321d44e1a87a697a8f9f13e9417a20cf31a3c715fa"
+      }
+    },
+    {
+      "key": "runtime.template.hint.attack.upto.triple",
+      "file": "dynamic/runtime-templates.json",
+      "original": "{0}Click up to {1} targets to deal them <nobr>{2} {3}</nobr>, <nobr>{4} {5}</nobr>, and <nobr>{6} {7}</nobr> damage.",
+      "sourceSha256": "beba409b63dce27eab6b71e97e5947a29b6370bba0ba247fdf27042e7c77a95e",
+      "context": "v0.1.51 已实现的完整提示模板；来源 runtime/DynamicDisplayRules.cs，译文原样取自 probe/dynamic-pilot.json Templates.hint.attack.upto.triple。保留全部占位符及标签。 {0}为可为空的已格式化来源标题（含加粗与冒号），不是数字。 原文为复数归一化表示；运行时按原文验证单复数，不展开为每个数字单独建词条。",
+      "kind": "dynamic.editorial-template",
+      "route": "inventory",
+      "holdReason": "runtime-template-bound-not-global-dictionary",
+      "origin": {
+        "projectId": 21585,
+        "fileId": 3596554,
+        "exportPath": "utf8/dynamic/runtime-templates.json",
+        "archiveSha256": "b84154b0aeee3fd6cc6004321d44e1a87a697a8f9f13e9417a20cf31a3c715fa"
+      }
+    },
+    {
+      "key": "runtime.template.hint.attack.remaining.dual",
+      "file": "dynamic/runtime-templates.json",
+      "original": "{0}Click {1} more targets to deal them <nobr>{2} {3}</nobr> and <nobr>{4} {5}</nobr> damage.",
+      "sourceSha256": "3156e340c07245682093b0521eb84c53d21b1b99fc92306decf0f18c8fb2b96d",
+      "context": "v0.1.51 已实现的完整提示模板；来源 runtime/DynamicDisplayRules.cs，译文原样取自 probe/dynamic-pilot.json Templates.hint.attack.remaining.dual。保留全部占位符及标签。 {0}为可为空的已格式化来源标题（含加粗与冒号），不是数字。 原文为复数归一化表示；运行时按原文验证单复数，不展开为每个数字单独建词条。",
+      "kind": "dynamic.editorial-template",
+      "route": "inventory",
+      "holdReason": "runtime-template-bound-not-global-dictionary",
+      "origin": {
+        "projectId": 21585,
+        "fileId": 3596554,
+        "exportPath": "utf8/dynamic/runtime-templates.json",
+        "archiveSha256": "b84154b0aeee3fd6cc6004321d44e1a87a697a8f9f13e9417a20cf31a3c715fa"
+      }
+    },
+    {
+      "key": "runtime.template.hint.attack.remaining.triple",
+      "file": "dynamic/runtime-templates.json",
+      "original": "{0}Click {1} more targets to deal them <nobr>{2} {3}</nobr>, <nobr>{4} {5}</nobr>, and <nobr>{6} {7}</nobr> damage.",
+      "sourceSha256": "074d492f1eacf188955c3f1c7dce4a866ae73b5ea77186f89282d921c47607f5",
+      "context": "v0.1.51 已实现的完整提示模板；来源 runtime/DynamicDisplayRules.cs，译文原样取自 probe/dynamic-pilot.json Templates.hint.attack.remaining.triple。保留全部占位符及标签。 {0}为可为空的已格式化来源标题（含加粗与冒号），不是数字。 原文为复数归一化表示；运行时按原文验证单复数，不展开为每个数字单独建词条。",
+      "kind": "dynamic.editorial-template",
+      "route": "inventory",
+      "holdReason": "runtime-template-bound-not-global-dictionary",
+      "origin": {
+        "projectId": 21585,
+        "fileId": 3596554,
+        "exportPath": "utf8/dynamic/runtime-templates.json",
+        "archiveSha256": "b84154b0aeee3fd6cc6004321d44e1a87a697a8f9f13e9417a20cf31a3c715fa"
+      }
+    },
+    {
+      "key": "runtime.template.hint.attack.single.triple",
+      "file": "dynamic/runtime-templates.json",
+      "original": "{0}Click a target to deal it <nobr>{1} {2}</nobr>, <nobr>{3} {4}</nobr>, and <nobr>{5} {6}</nobr> damage.",
+      "sourceSha256": "6b49b40885589d2b6e8e8894a81e6f5863a505a715b37b75e8b71870d55f2ce9",
+      "context": "v0.1.51 已实现的完整提示模板；来源 runtime/DynamicDisplayRules.cs，译文原样取自 probe/dynamic-pilot.json Templates.hint.attack.single.triple。保留全部占位符及标签。 {0}为可为空的已格式化来源标题（含加粗与冒号），不是数字。",
+      "kind": "dynamic.editorial-template",
+      "route": "inventory",
+      "holdReason": "runtime-template-bound-not-global-dictionary",
+      "origin": {
+        "projectId": 21585,
+        "fileId": 3596554,
+        "exportPath": "utf8/dynamic/runtime-templates.json",
+        "archiveSha256": "b84154b0aeee3fd6cc6004321d44e1a87a697a8f9f13e9417a20cf31a3c715fa"
+      }
+    },
+    {
+      "key": "runtime.template.hint.summon.search",
+      "file": "dynamic/runtime-templates.json",
+      "original": "Click a location to search it for a card to summon.",
+      "sourceSha256": "457ea354b0156723916bc3c5fc75a61b5bad69a26b8d11fd97fc3076467d5416",
+      "context": "v0.1.51 已实现的完整提示模板；来源 runtime/DynamicDisplayRules.cs，译文原样取自 probe/dynamic-pilot.json Templates.hint.summon.search。保留全部占位符及标签。",
+      "kind": "dynamic.editorial-template",
+      "route": "inventory",
+      "holdReason": "runtime-template-bound-not-global-dictionary",
+      "origin": {
+        "projectId": 21585,
+        "fileId": 3596554,
+        "exportPath": "utf8/dynamic/runtime-templates.json",
+        "archiveSha256": "b84154b0aeee3fd6cc6004321d44e1a87a697a8f9f13e9417a20cf31a3c715fa"
+      }
+    },
+    {
+      "key": "runtime.template.hint.hero.discard.hand",
+      "file": "dynamic/runtime-templates.json",
+      "original": "Click a hero to discard their hand.",
+      "sourceSha256": "132d409633136b5921eb88b7f6d0f1472a35ddae2660da7f4f7ae3ac0abbdf90",
+      "context": "v0.1.51 已实现的完整提示模板；来源 runtime/DynamicDisplayRules.cs，译文原样取自 probe/dynamic-pilot.json Templates.hint.hero.discard.hand。保留全部占位符及标签。",
+      "kind": "dynamic.editorial-template",
+      "route": "inventory",
+      "holdReason": "runtime-template-bound-not-global-dictionary",
+      "origin": {
+        "projectId": 21585,
+        "fileId": 3596554,
+        "exportPath": "utf8/dynamic/runtime-templates.json",
+        "archiveSha256": "b84154b0aeee3fd6cc6004321d44e1a87a697a8f9f13e9417a20cf31a3c715fa"
+      }
+    },
+    {
+      "key": "runtime.template.hint.increase.dealt",
+      "file": "dynamic/runtime-templates.json",
+      "original": "{0}Click up to {1} targets to increase damage dealt by them.",
+      "sourceSha256": "bc824bc570852754ac4bdb44845d01e7dd53b4fe8542727a2e220f269ebba675",
+      "context": "v0.1.51 已实现的完整提示模板；来源 runtime/DynamicDisplayRules.cs，译文原样取自 probe/dynamic-pilot.json Templates.hint.increase.dealt。保留全部占位符及标签。 {0}为可为空的已格式化来源标题（含加粗与冒号），不是数字。",
+      "kind": "dynamic.editorial-template",
+      "route": "inventory",
+      "holdReason": "runtime-template-bound-not-global-dictionary",
+      "origin": {
+        "projectId": 21585,
+        "fileId": 3596554,
+        "exportPath": "utf8/dynamic/runtime-templates.json",
+        "archiveSha256": "b84154b0aeee3fd6cc6004321d44e1a87a697a8f9f13e9417a20cf31a3c715fa"
+      }
+    },
+    {
+      "key": "runtime.template.hint.discard.cards.upto",
+      "file": "dynamic/runtime-templates.json",
+      "original": "{0}Click up to {1} cards to discard them.",
+      "sourceSha256": "0f1232486378ab9137b629258789dc3054508f754a7c5192312849e5697dc4bc",
+      "context": "v0.1.51 已实现的完整提示模板；来源 runtime/DynamicDisplayRules.cs，译文原样取自 probe/dynamic-pilot.json Templates.hint.discard.cards.upto。保留全部占位符及标签。 {0}为可为空的已格式化来源标题（含加粗与冒号），不是数字。 原文为复数归一化表示；运行时按原文验证单复数，不展开为每个数字单独建词条。",
+      "kind": "dynamic.editorial-template",
+      "route": "inventory",
+      "holdReason": "runtime-template-bound-not-global-dictionary",
+      "origin": {
+        "projectId": 21585,
+        "fileId": 3596554,
+        "exportPath": "utf8/dynamic/runtime-templates.json",
+        "archiveSha256": "b84154b0aeee3fd6cc6004321d44e1a87a697a8f9f13e9417a20cf31a3c715fa"
+      }
+    },
+    {
+      "key": "runtime.template.hint.reaction.after.first",
+      "file": "dynamic/runtime-templates.json",
+      "original": "{0}<b>{1}</b> dealt <b>{2}</b> {3} {4} damage. Click a card to activate first.",
+      "sourceSha256": "87da1ee0c65a3b3697612e43b5e4ec9b422f37f298722b08061d4a1a49680534",
+      "context": "v0.1.51 已实现的完整提示模板；来源 runtime/DynamicDisplayRules.cs，译文原样取自 probe/dynamic-pilot.json Templates.hint.reaction.after.first。保留全部占位符及标签。 {0}为可为空的已格式化来源标题（含加粗与冒号），不是数字。",
+      "kind": "dynamic.editorial-template",
+      "route": "inventory",
+      "holdReason": "runtime-template-bound-not-global-dictionary",
+      "origin": {
+        "projectId": 21585,
+        "fileId": 3596554,
+        "exportPath": "utf8/dynamic/runtime-templates.json",
+        "archiveSha256": "b84154b0aeee3fd6cc6004321d44e1a87a697a8f9f13e9417a20cf31a3c715fa"
+      }
+    },
+    {
+      "key": "runtime.template.hint.destroy.targets.upto.first",
+      "file": "dynamic/runtime-templates.json",
+      "original": "{0}Click up to {1} targets to destroy them before other cards.",
+      "sourceSha256": "d01b042a35d4356a3ab337a9bf19f495188407d185830c50015b4cc8e95337e1",
+      "context": "v0.1.51 已实现的完整提示模板；来源 runtime/DynamicDisplayRules.cs，译文原样取自 probe/dynamic-pilot.json Templates.hint.destroy.targets.upto.first。保留全部占位符及标签。 {0}为可为空的已格式化来源标题（含加粗与冒号），不是数字。 原文为复数归一化表示；运行时按原文验证单复数，不展开为每个数字单独建词条。",
+      "kind": "dynamic.editorial-template",
+      "route": "inventory",
+      "holdReason": "runtime-template-bound-not-global-dictionary",
+      "origin": {
+        "projectId": 21585,
+        "fileId": 3596554,
+        "exportPath": "utf8/dynamic/runtime-templates.json",
+        "archiveSha256": "b84154b0aeee3fd6cc6004321d44e1a87a697a8f9f13e9417a20cf31a3c715fa"
+      }
+    },
+    {
+      "key": "runtime.template.hint.regain.amount",
+      "file": "dynamic/runtime-templates.json",
+      "original": "Click a button to choose how much HP to regain.",
+      "sourceSha256": "27c35121652777db5f16b322d7b64494bb355046356a942fb34b7a756e39901d",
+      "context": "v0.1.51 已实现的完整提示模板；来源 runtime/DynamicDisplayRules.cs，译文原样取自 probe/dynamic-pilot.json Templates.hint.regain.amount。保留全部占位符及标签。",
+      "kind": "dynamic.editorial-template",
+      "route": "inventory",
+      "holdReason": "runtime-template-bound-not-global-dictionary",
+      "origin": {
+        "projectId": 21585,
+        "fileId": 3596554,
+        "exportPath": "utf8/dynamic/runtime-templates.json",
+        "archiveSha256": "b84154b0aeee3fd6cc6004321d44e1a87a697a8f9f13e9417a20cf31a3c715fa"
+      }
+    },
+    {
+      "key": "runtime.template.hint.play.and.power",
+      "file": "dynamic/runtime-templates.json",
+      "original": "Click a card to play it. Click a power to use it.",
+      "sourceSha256": "28a052ea4a6a1d12c5a14b5ba6e7f6f715102ffcab14031c3110159828a02fe9",
+      "context": "v0.1.51 已实现的完整提示模板；来源 runtime/DynamicDisplayRules.cs，译文原样取自 probe/dynamic-pilot.json Templates.hint.play.and.power。保留全部占位符及标签。",
+      "kind": "dynamic.editorial-template",
+      "route": "inventory",
+      "holdReason": "runtime-template-bound-not-global-dictionary",
+      "origin": {
+        "projectId": 21585,
+        "fileId": 3596554,
+        "exportPath": "utf8/dynamic/runtime-templates.json",
+        "archiveSha256": "b84154b0aeee3fd6cc6004321d44e1a87a697a8f9f13e9417a20cf31a3c715fa"
+      }
+    },
+    {
+      "key": "display.damage-type.cold",
+      "file": "shared/damage-types.json",
+      "original": "Cold",
+      "sourceSha256": "f151cd9e12c8994edfa316e4624f956bc68460454869177f287146f8cc956a12",
+      "context": "完整伤害类型按钮标签；使用0.1.40既定伤害类型译名，只用于显示，不改内部枚举。实际英文控件源为首字母大写，截图全大写来自字体样式。",
+      "kind": "ui.editorial-candidate",
+      "route": "inventory",
+      "holdReason": "runtime-template-bound-not-global-dictionary",
+      "origin": {
+        "projectId": 21585,
+        "fileId": 3599040,
+        "exportPath": "utf8/shared/damage-types.json",
+        "archiveSha256": "b84154b0aeee3fd6cc6004321d44e1a87a697a8f9f13e9417a20cf31a3c715fa"
+      }
+    },
+    {
+      "key": "display.damage-type.energy",
+      "file": "shared/damage-types.json",
+      "original": "Energy",
+      "sourceSha256": "f2fcd3f7dccadd194c4c5a54a5102c9559487743ac236a6236301e4418d0dd7c",
+      "context": "完整伤害类型按钮标签；使用0.1.40既定伤害类型译名，只用于显示，不改内部枚举。实际英文控件源为首字母大写，截图全大写来自字体样式。",
+      "kind": "ui.editorial-candidate",
+      "route": "inventory",
+      "holdReason": "runtime-template-bound-not-global-dictionary",
+      "origin": {
+        "projectId": 21585,
+        "fileId": 3599040,
+        "exportPath": "utf8/shared/damage-types.json",
+        "archiveSha256": "b84154b0aeee3fd6cc6004321d44e1a87a697a8f9f13e9417a20cf31a3c715fa"
+      }
+    },
+    {
+      "key": "display.damage-type.fire",
+      "file": "shared/damage-types.json",
+      "original": "Fire",
+      "sourceSha256": "c141faa80e43a11909f5736d1e767f12e1468aa06dadd446081746934e875fc3",
+      "context": "完整伤害类型按钮标签；使用0.1.40既定伤害类型译名，只用于显示，不改内部枚举。实际英文控件源为首字母大写，截图全大写来自字体样式。",
+      "kind": "ui.editorial-candidate",
+      "route": "inventory",
+      "holdReason": "runtime-template-bound-not-global-dictionary",
+      "origin": {
+        "projectId": 21585,
+        "fileId": 3599040,
+        "exportPath": "utf8/shared/damage-types.json",
+        "archiveSha256": "b84154b0aeee3fd6cc6004321d44e1a87a697a8f9f13e9417a20cf31a3c715fa"
+      }
+    },
+    {
+      "key": "display.damage-type.infernal",
+      "file": "shared/damage-types.json",
+      "original": "Infernal",
+      "sourceSha256": "b08dcbcab9cb9856ca0bf5cdbb2f4a2958f328a9449be220117dc294accb2d1b",
+      "context": "完整伤害类型按钮标签；使用0.1.40既定伤害类型译名，只用于显示，不改内部枚举。实际英文控件源为首字母大写，截图全大写来自字体样式。",
+      "kind": "ui.editorial-candidate",
+      "route": "inventory",
+      "holdReason": "runtime-template-bound-not-global-dictionary",
+      "origin": {
+        "projectId": 21585,
+        "fileId": 3599040,
+        "exportPath": "utf8/shared/damage-types.json",
+        "archiveSha256": "b84154b0aeee3fd6cc6004321d44e1a87a697a8f9f13e9417a20cf31a3c715fa"
+      }
+    },
+    {
+      "key": "display.damage-type.lightning",
+      "file": "shared/damage-types.json",
+      "original": "Lightning",
+      "sourceSha256": "41e68f2cdb3806bb899cb2f3c3d80a2171f37c85b60e8e486742234e4e5f5738",
+      "context": "完整伤害类型按钮标签；使用0.1.40既定伤害类型译名，只用于显示，不改内部枚举。实际英文控件源为首字母大写，截图全大写来自字体样式。",
+      "kind": "ui.editorial-candidate",
+      "route": "inventory",
+      "holdReason": "runtime-template-bound-not-global-dictionary",
+      "origin": {
+        "projectId": 21585,
+        "fileId": 3599040,
+        "exportPath": "utf8/shared/damage-types.json",
+        "archiveSha256": "b84154b0aeee3fd6cc6004321d44e1a87a697a8f9f13e9417a20cf31a3c715fa"
+      }
+    },
+    {
+      "key": "display.damage-type.melee",
+      "file": "shared/damage-types.json",
+      "original": "Melee",
+      "sourceSha256": "2e24eb8ac3378a24fb64d99f02cd9135880e26f0b84b5dd3feac1be91a16a00f",
+      "context": "完整伤害类型按钮标签；使用0.1.40既定伤害类型译名，只用于显示，不改内部枚举。实际英文控件源为首字母大写，截图全大写来自字体样式。",
+      "kind": "ui.editorial-candidate",
+      "route": "inventory",
+      "holdReason": "runtime-template-bound-not-global-dictionary",
+      "origin": {
+        "projectId": 21585,
+        "fileId": 3599040,
+        "exportPath": "utf8/shared/damage-types.json",
+        "archiveSha256": "b84154b0aeee3fd6cc6004321d44e1a87a697a8f9f13e9417a20cf31a3c715fa"
+      }
+    },
+    {
+      "key": "display.damage-type.projectile",
+      "file": "shared/damage-types.json",
+      "original": "Projectile",
+      "sourceSha256": "98611a0b93d2d02e68650f368fc080b9db625974387ed38f430ae2f757b793dd",
+      "context": "完整伤害类型按钮标签；使用0.1.40既定伤害类型译名，只用于显示，不改内部枚举。实际英文控件源为首字母大写，截图全大写来自字体样式。",
+      "kind": "ui.editorial-candidate",
+      "route": "inventory",
+      "holdReason": "runtime-template-bound-not-global-dictionary",
+      "origin": {
+        "projectId": 21585,
+        "fileId": 3599040,
+        "exportPath": "utf8/shared/damage-types.json",
+        "archiveSha256": "b84154b0aeee3fd6cc6004321d44e1a87a697a8f9f13e9417a20cf31a3c715fa"
+      }
+    },
+    {
+      "key": "display.damage-type.psychic",
+      "file": "shared/damage-types.json",
+      "original": "Psychic",
+      "sourceSha256": "2c73e325cb1fae2c511b6613851f2978f7b4c084bea815467a132e28e19b0642",
+      "context": "完整伤害类型按钮标签；使用0.1.40既定伤害类型译名，只用于显示，不改内部枚举。实际英文控件源为首字母大写，截图全大写来自字体样式。",
+      "kind": "ui.editorial-candidate",
+      "route": "inventory",
+      "holdReason": "runtime-template-bound-not-global-dictionary",
+      "origin": {
+        "projectId": 21585,
+        "fileId": 3599040,
+        "exportPath": "utf8/shared/damage-types.json",
+        "archiveSha256": "b84154b0aeee3fd6cc6004321d44e1a87a697a8f9f13e9417a20cf31a3c715fa"
+      }
+    },
+    {
+      "key": "display.damage-type.radiant",
+      "file": "shared/damage-types.json",
+      "original": "Radiant",
+      "sourceSha256": "479682c90cdf868b9ecef5bde3878bfb14f26aaf0da999b146b2cdcef69b9010",
+      "context": "完整伤害类型按钮标签；使用0.1.40既定伤害类型译名，只用于显示，不改内部枚举。实际英文控件源为首字母大写，截图全大写来自字体样式。",
+      "kind": "ui.editorial-candidate",
+      "route": "inventory",
+      "holdReason": "runtime-template-bound-not-global-dictionary",
+      "origin": {
+        "projectId": 21585,
+        "fileId": 3599040,
+        "exportPath": "utf8/shared/damage-types.json",
+        "archiveSha256": "b84154b0aeee3fd6cc6004321d44e1a87a697a8f9f13e9417a20cf31a3c715fa"
+      }
+    },
+    {
+      "key": "display.damage-type.sonic",
+      "file": "shared/damage-types.json",
+      "original": "Sonic",
+      "sourceSha256": "9f4d6b987fe64ca8abe0407e2f332d27883509ddae801c54ca821d2ff07c8c11",
+      "context": "完整伤害类型按钮标签；使用0.1.40既定伤害类型译名，只用于显示，不改内部枚举。实际英文控件源为首字母大写，截图全大写来自字体样式。",
+      "kind": "ui.editorial-candidate",
+      "route": "inventory",
+      "holdReason": "runtime-template-bound-not-global-dictionary",
+      "origin": {
+        "projectId": 21585,
+        "fileId": 3599040,
+        "exportPath": "utf8/shared/damage-types.json",
+        "archiveSha256": "b84154b0aeee3fd6cc6004321d44e1a87a697a8f9f13e9417a20cf31a3c715fa"
+      }
+    },
+    {
+      "key": "display.damage-type.toxic",
+      "file": "shared/damage-types.json",
+      "original": "Toxic",
+      "sourceSha256": "bc2dfd1b79bd198847e269c1648c7d9ea193cd6083339a6d7a9f0a393c11bf81",
+      "context": "完整伤害类型按钮标签；使用0.1.40既定伤害类型译名，只用于显示，不改内部枚举。实际英文控件源为首字母大写，截图全大写来自字体样式。",
+      "kind": "ui.editorial-candidate",
+      "route": "inventory",
+      "holdReason": "runtime-template-bound-not-global-dictionary",
+      "origin": {
+        "projectId": 21585,
+        "fileId": 3599040,
+        "exportPath": "utf8/shared/damage-types.json",
+        "archiveSha256": "b84154b0aeee3fd6cc6004321d44e1a87a697a8f9f13e9417a20cf31a3c715fa"
+      }
     }
   ]
 }

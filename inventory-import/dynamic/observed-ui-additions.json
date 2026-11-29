@@ -225,14 +225,12 @@
     "key": "editorial.ui.hint.destroy.play.upto.first",
     "original": "Click up to {0} cards in play to destroy them before other cards.",
     "translation": "",
-    "stage": 0,
     "context": "0.1.37根据实际HUD完整原文接入；数量、场上范围与破坏先后限定保留。单数card/it，复数cards/them；仅由运行模板按HUD用途处理，不进入全局词典。"
   },
   {
     "key": "editorial.ui.hint.destroy.target.single",
     "original": "Click a target to destroy it.",
     "translation": "",
-    "stage": 0,
     "context": "0.1.37根据实际HUD完整原文接入；数量、场上范围与破坏先后限定保留。单数card/it，复数cards/them；仅由运行模板按HUD用途处理，不进入全局词典。"
   }
 ]

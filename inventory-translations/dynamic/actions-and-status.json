@@ -38,7 +38,7 @@
     "key": "literal.343799bfe1a9ac8275cf0e8a",
     "original": "All of the Heroes are incapacitated.",
     "translation": "所有英雄均已失去战斗能力。",
-    "stage": 2,
+    "stage": 1,
     "context": "程序常量索引：2725；用途：actions-and-status。\n显示候选，尚未证明全部调用位置；不得做全局字符串替换。保留首尾空格、占位符和标签。"
   },
   {
@@ -310,14 +310,14 @@
   {
     "key": "literal.392c7002192b7ef7b1e1d4a5",
     "original": "{0} is <b>immune</b> to damage dealt by {1} targets",
-    "translation": "{0}<b>免疫</b>{1}目标造成的伤害",
+    "translation": "{0}<b>无法受到</b>{1}目标造成的伤害",
     "stage": 2,
     "context": "程序常量索引：19596；用途：actions-and-status。\n显示候选，尚未证明全部调用位置；不得做全局字符串替换。保留首尾空格、占位符和标签。"
   },
   {
     "key": "literal.2db2da940537ebaaf0114cf7",
     "original": "{0} is <b>immune</b> to {1} damage",
-    "translation": "{0}<b>免疫</b>{1}伤害",
+    "translation": "{0}<b>无法受到</b>{1}伤害",
     "stage": 2,
     "context": "程序常量索引：19597；用途：actions-and-status。\n显示候选，尚未证明全部调用位置；不得做全局字符串替换。保留首尾空格、占位符和标签。"
   },
