@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "0.1.46",
+  "version": "0.1.47",
   "policy": "按功能与代表场景验收；所有离线组合仍必须通过，未知拼接与独立特殊结算另列。",
   "groups": [
     {
@@ -1444,6 +1444,59 @@
           }
         }
       ]
+    },
+    {
+      "id": "live-fixes-0.1.47",
+      "purpose": "本轮4项实机漏译复验",
+      "families": [
+        "live-fixes-0.1.47"
+      ],
+      "inventoryKeys": [],
+      "representativeCases": [
+        {
+          "family": "live-fixes-0.1.47",
+          "id": "lt001-1-sonic"
+        },
+        {
+          "family": "live-fixes-0.1.47",
+          "id": "lt003-2-6"
+        },
+        {
+          "family": "live-fixes-0.1.47",
+          "id": "lt004-3-3"
+        },
+        {
+          "family": "live-fixes-0.1.47",
+          "id": "lt002-0"
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "lt001-after-damage",
+          "check": "自适应装甲程序：伤害后触发顺序",
+          "passCriteria": "中文使用已造成伤害；伤害类型、数值和先发动选择正确",
+          "status": "pending"
+        },
+        {
+          "id": "lt003-revealed-discard",
+          "check": "掳人逼供：弃置展示牌",
+          "passCriteria": "提示为至多实际数量张牌，无手牌限定；选择弃置及剩余牌打出正确",
+          "status": "pending"
+        },
+        {
+          "id": "lt004-increase-dealt",
+          "check": "切分猛攻：选择增伤目标",
+          "passCriteria": "至多3个目标；明确增加其造成的伤害，实际效果不变",
+          "status": "pending"
+        },
+        {
+          "id": "lt002-smoke-flavor",
+          "check": "烟雾弹：大图及手牌风味引文",
+          "passCriteria": "显示既有中文引文，正好为粗体；署名正确，无标签泄漏",
+          "status": "pending"
+        }
+      ],
+      "kind": "live-functional"
     }
   ],
   "closeout": {

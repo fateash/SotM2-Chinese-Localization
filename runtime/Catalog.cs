@@ -17,7 +17,7 @@ public sealed class Catalog {
   if(c.BuildId!="26880829" || (c.RuntimeVersion!="0.1.4" && c.RuntimeVersion!="0.1.6"))throw new InvalidDataException("Catalog build/runtime mismatch");
   if(c.Ui==null || c.Cards==null || c.Display==null)throw new InvalidDataException("Null catalog arrays");
   c.DisplayRules=new DisplayRules(c.Display);
-  foreach(var e in c.Display)Validate(e.Source,e.Target);
+  foreach(var e in c.Display)Validate(AuthoredFlavorSource(e),e.Target);
   var keys=new HashSet<string>(StringComparer.Ordinal);
   foreach(var e in c.Ui) { Validate(e.Source,e.Target); if(e.ObjectName.Length==0 || !keys.Add("ui|"+e.ObjectName+"|"+e.Source)) throw new InvalidDataException("Duplicate/empty UI key"); }
   foreach(var e in c.Cards) { Validate(e.Source,e.Target); if(e.Card.Length==0 || !keys.Add("card|"+e.Card+"|"+e.Source)) throw new InvalidDataException("Duplicate/empty card key"); }
@@ -27,6 +27,16 @@ public sealed class Catalog {
   if(string.IsNullOrEmpty(source)||string.IsNullOrEmpty(target)) throw new InvalidDataException("Empty translation");
   string Tokens(string s)=>string.Join("\n",Regex.Matches(s,@"\{[^{}]+\}|<[^<>]+>").Cast<Match>().Select(m=>m.Value).OrderBy(s=>s,StringComparer.Ordinal));
   if(Tokens(source)!=Tokens(target)) throw new InvalidDataException("Token/tag mismatch: "+source);
+ }
+ // One authored source defect, scoped to the full Smoke Bombs flavor quote.
+ // Keep the actual source for exact display matching; validate the reviewed closing tag.
+ public static string AuthoredFlavorSource(DisplayEntry e) {
+  const string source="You think some smoke can stop me? You can’t hide{BR}from me. I’ve got you <b>right<b> where I want you!";
+  if(e.ObjectName=="Flavor Text Label" && e.Card=="SmokeBombs" && e.Mode=="exact" && e.Style=="")
+   foreach(var br in new[]{"\r\n","\n"})foreach(var quotes in new[]{("",""),("“","”"),("\"","\"")})
+    if(e.Source==quotes.Item1+source.Replace("{BR}",br)+quotes.Item2)
+     return e.Source.Replace("<b>right<b>","<b>right</b>");
+  return e.Source;
  }
  public string? UiText(string name,string source)=>Ui.FirstOrDefault(e=>e.ObjectName==name&&e.Source==source)?.Target;
  public string? CardText(string card,string source,bool replacementsActive)=>replacementsActive ? null : Cards.FirstOrDefault(e=>e.Card==card&&e.Source==source)?.Target;

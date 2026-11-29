@@ -148,6 +148,8 @@ public sealed class DynamicDisplayRules {
   ["hint.deck.reveal"]=(0,""),
   ["hint.discard.multiple"]=(2,""),
   ["hint.reduce"]=(2,""),
+  ["hint.increase.dealt"]=(2,""),["hint.discard.cards.upto"]=(2,""),
+  ["hint.reaction.after.first"]=(5,"<b></b><b></b>"),
   ["hint.attack.unspecified"]=(2,""),
   ["hint.attack.order"]=(3,"<nobr></nobr>"),
   ["hint.attack.order.dual"]=(5,"<nobr></nobr><nobr></nobr>"),
@@ -194,6 +196,9 @@ public sealed class DynamicDisplayRules {
  static readonly Dictionary<string,string> DamageNames=new(StringComparer.Ordinal){["fire"]="火焰",["melee"]="近战",["cold"]="寒冷",["energy"]="能量",["infernal"]="邪能",["lightning"]="闪电",["projectile"]="投射",["psychic"]="精神",["radiant"]="光耀",["sonic"]="音波",["toxic"]="毒素"};
  static readonly Regex DiscardMany=Rx(@"\AClick (?<n>[0-9]{1,6}) cards in hand to discard them\.\z");
  static readonly Regex Reduce=Rx(@"\AClick up to (?<n>[0-9]{1,6}) targets to reduce damage dealt to them\.\z");
+ static readonly Regex IncreaseDealt=Rx(@"\AClick up to (?<n>[0-9]{1,6}) targets to increase damage dealt by them\.\z");
+ static readonly Regex DiscardCardsUpTo=Rx(@"\AClick up to (?<n>[0-9]{1,6}) (?<unit>cards?) to discard (?<pronoun>it|them)\.\z");
+ static readonly Regex ReactionAfter=Rx(@"\A<b>(?<from>[^<>\r\n]{1,200})</b> dealt <b>(?<to>[^<>\r\n]{1,200})</b> (?<n>[0-9]{1,6}) (?<type>fire|melee|cold|energy|infernal|lightning|projectile|psychic|radiant|sonic|toxic) damage\. Click a card to activate first\.\z");
  static readonly Regex UnspecifiedDamage=Rx(@"\AClick a target to deal it (?<type>[a-z]+) damage\.\z");
  static readonly Regex DamageOrder=Rx(@"\AClick targets to choose the order of dealing them <nobr>(?<n>[0-9]{1,6}) (?<type>fire|melee|cold|energy|infernal|lightning|projectile|psychic|radiant|sonic|toxic)</nobr> damage\.\z");
  static readonly Regex MultiDamageOrder=Rx(@"\AClick targets to choose the order of dealing them <nobr>(?<n1>[0-9]{1,6}) (?<type1>[a-z]+)</nobr>(?: and <nobr>(?<n2>[0-9]{1,6}) (?<type2>[a-z]+)</nobr>|, <nobr>(?<n2>[0-9]{1,6}) (?<type2>[a-z]+)</nobr>, and <nobr>(?<n3>[0-9]{1,6}) (?<type3>[a-z]+)</nobr>) damage\.\z");
@@ -465,6 +470,9 @@ public sealed class DynamicDisplayRules {
   if(ownerDraw.Success && (ownerDraw.Groups["n"].Value=="1")== (ownerDraw.Groups["unit"].Value=="card"))return Format("hint.draw.owner",prefix,ownerDraw.Groups["owner"].Value,ownerDraw.Groups["n"].Value);
   var discardUpTo=DiscardUpTo.Match(body);
   if(discardUpTo.Success)return Format("hint.discard.upto",prefix,discardUpTo.Groups["n"].Value);
+  var discardCards=DiscardCardsUpTo.Match(body);
+  if(discardCards.Success && (discardCards.Groups["n"].Value=="1")== (discardCards.Groups["unit"].Value=="card") && (discardCards.Groups["n"].Value=="1")== (discardCards.Groups["pronoun"].Value=="it"))
+   return Format("hint.discard.cards.upto",prefix,discardCards.Groups["n"].Value);
   var destroyExact=DestroyExact.Match(body);
   if(destroyExact.Success && (destroyExact.Groups["n"].Value=="1")== (destroyExact.Groups["unit"].Value=="card") && (destroyExact.Groups["n"].Value=="1")== (destroyExact.Groups["pronoun"].Value=="it"))return Format("hint.destroy.exact",prefix,destroyExact.Groups["n"].Value);
   var underHint=PutUnder.Match(body);
@@ -568,6 +576,8 @@ public sealed class DynamicDisplayRules {
   if(match.Success)return Format("hint.attack.multiple",prefix,match.Groups["count"].Value,match.Groups["n"].Value,DamageNames[match.Groups["type"].Value]);
   match=UnspecifiedDamage.Match(body);if(match.Success && DamageNames.TryGetValue(match.Groups["type"].Value,out var unspecifiedType))return Format("hint.attack.unspecified",prefix,unspecifiedType);
   match=DamageOrder.Match(body);if(match.Success)return Format("hint.attack.order",prefix,match.Groups["n"].Value,DamageNames[match.Groups["type"].Value]);
+  match=IncreaseDealt.Match(body);if(match.Success)return Format("hint.increase.dealt",prefix,match.Groups["n"].Value);
+  match=ReactionAfter.Match(body);if(match.Success)return Format("hint.reaction.after.first",prefix,match.Groups["from"].Value,match.Groups["to"].Value,match.Groups["n"].Value,DamageNames[match.Groups["type"].Value]);
   if(!header.Success)return null;
   match=DiscardMany.Match(body);if(match.Success)return Format("hint.discard.multiple",prefix,match.Groups["n"].Value);
   match=Reduce.Match(body);if(match.Success)return Format("hint.reduce",prefix,match.Groups["n"].Value);

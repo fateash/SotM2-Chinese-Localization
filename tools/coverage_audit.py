@@ -185,7 +185,7 @@ def validate_nonhero_matrix(matrix, contracts, root=ROOT):
     return {'owners': len(owners), 'contracts': len(used), 'liveAccepted': False}
 
 def validate_contracts(contract, templates, root=ROOT):
-    required_files = {'runtime/DynamicDisplayRules.cs', 'runtime/SurfaceProbeRules.cs',
+    required_files = {'runtime/Catalog.cs', 'tools/inventory.py', 'runtime/DynamicDisplayRules.cs', 'runtime/SurfaceProbeRules.cs',
                       'runtime/SurfaceProbe.cs', 'runtime/Plugin.cs', 'runtime/EnvironmentTitleFont.cs', 'runtime/VillainLogos.cs', 'runtime/VillainLogoRules.cs', 'runtime/VillainDeckBacks.cs', 'runtime/VillainDeckBackRules.cs', 'runtime/HeroArtwork.cs', 'runtime/HeroArtRules.cs', 'runtime/DisplayRules.cs', 'runtime/RenderedDisplayRules.cs',
                       'probe/dynamic-pilot.json'}
     if set(contract['reviewedFiles']) != required_files:
