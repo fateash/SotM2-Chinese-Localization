@@ -30,6 +30,8 @@ $configRelative='BepInEx/config/sotm2.zh.prototype.cfg'
 $stateRelative='SotM2ChineseCleanState.json'
 $statePath=SafePath $GamePath $stateRelative
 $archiveRoot=SafePath $GamePath 'SotM2ChineseArchives'
+$diagnosticLogging=($manifest.PSObject.Properties.Name -contains 'diagnosticLogging') -and $manifest.diagnosticLogging
+if($diagnosticLogging){. (Join-Path $PSScriptRoot 'Diagnostic-Logging.ps1')}
 $names=@('SotM2ChinesePrototype.dll','surface-probe.json','sample-texts.json','NotoSansCJKsc-Regular.otf','OFL.txt')
 if($manifest.pluginFiles.PSObject.Properties.Name -contains 'NotoSansCJKsc-Bold.otf'){$names+=@('NotoSansCJKsc-Bold.otf')}
 if($manifest.pluginFiles.PSObject.Properties.Name -contains 'villain-deckbacks.bytes'){$names+=@('villain-deckbacks.bytes')}
@@ -68,6 +70,7 @@ function OwnDlls {
  }
 }
 function VerifyInstalled {
+ if($diagnosticLogging -and !(LoggingEnabled)){throw 'Diagnostic disk logging is not enabled.'}
  foreach($n in $names){$p=SafePath $plugin $n;if(!(Test-Path -LiteralPath $p) -or (Digest $p) -ne $manifest.pluginFiles.$n){throw ('Installed file mismatch: '+$n)}}
  $files=@(Get-ChildItem -LiteralPath $plugin -Recurse -File -Force)
  if($files.Count -ne $names.Count){throw 'Unexpected files in managed plugin folder.'}
@@ -86,6 +89,12 @@ if($Action -eq 'Collect'){
  foreach($f in $manifest.runtimeFiles.PSObject.Properties){$p=SafePath $GamePath $f.Name;if(Test-Path -LiteralPath $p){$report.runtimeFiles[$f.Name]=Digest $p}else{$report.runtimeFiles[$f.Name]='ABSENT'}}
  try{VerifyInstalled;$report.pureStateVerified=$true}catch{$report.verificationError=$_.Exception.Message}
  WriteJson (Join-Path $out 'clean-state-check.json') $report
+ if($diagnosticLogging){
+  $capture=[string](Get-Content -LiteralPath (Join-Path $out 'LogOutput.log') -Raw)
+  $captureReport=@{loggingEnabled=(LoggingEnabled);diagnosticStartupObserved=($capture -match 'SURFACE_PROBE_ENABLED');surfaceRecords=([regex]::Matches($capture,'SURFACE_PROBE \{')).Count;note='Record counts are observations, not proof of exhaustive coverage. Collect before restarting the game.'}
+  WriteJson (Join-Path $out 'diagnostic-session.json') $captureReport
+  if(!$captureReport.diagnosticStartupObserved){Write-Warning 'Diagnostic startup marker not found. Launch the game with this kit, reproduce, then collect before another launch.'}
+ }
  if($manifest.PSObject.Properties.Name -contains 'heroArtKeys'){
   $logLines=@(Get-Content -LiteralPath (Join-Path $out 'LogOutput.log'))
   $applied=@($logLines | ForEach-Object {if($_ -match 'HERO_ART_APPLIED key=([^ ]+)'){$Matches[1]}} | Sort-Object -Unique)
@@ -128,6 +137,8 @@ if($Action -eq 'Restore'){
  if((Test-Path -LiteralPath $cfg) -and !(ChineseConfig $cfg)){throw 'Configuration changed after install; restore stopped.'}
  $cacheRelative='BepInEx/cache/chainloader_typeloader.dat'
  foreach($relative in $j.moves){if($relative -notin @($pluginRelative,$configRelative,$stateRelative,$cacheRelative) -and (Test-Path -LiteralPath (SafePath $GamePath $relative))){throw ('Restore destination occupied: '+$relative)}}
+ $loggingPlan=$null
+ if($j.PSObject.Properties.Name -contains 'diagnosticLogging'){$loggingPlan=PlanLoggingRestore $ArchivePath $j}
  $cache=SafePath $GamePath $cacheRelative
  if(Test-Path -LiteralPath $cache){
   $cacheArchive=Join-Path $ArchivePath ('post-install-cache-'+[Guid]::NewGuid().ToString('N'))
@@ -135,6 +146,7 @@ if($Action -eq 'Restore'){
  }
  foreach($p in @($plugin,$cfg,$statePath)){if(Test-Path -LiteralPath $p){Remove-Item -LiteralPath $p -Recurse -Force}}
  RestoreArchive $j $ArchivePath
+ if($null -ne $loggingPlan){RestoreLogging $loggingPlan}
  $j.status='restored';WriteJson (Join-Path $ArchivePath 'transaction.json') $j
  Write-Host ('Previous project installation restored. Archive retained: '+$ArchivePath);exit 0
 }
@@ -155,6 +167,7 @@ foreach($relative in $moves){
  foreach($f in $files){$originalFiles[$f.FullName.Substring($GamePath.Length+1).Replace('\','/')]=Digest $f.FullName}
 }
 $j=@{product='SotM2ChinesePrototype';version=$manifest.version;status='prepared';moves=@($moves.ToArray());originalFiles=$originalFiles;installedFiles=$manifest.pluginFiles;configSha256=$manifest.configSha256}
+if($diagnosticLogging){PrepareLogging $archive $j}
 WriteJson (Join-Path $archive 'transaction.json') $j
 Write-Host ('Recovery archive: '+$archive)
 $moved=New-Object 'System.Collections.Generic.List[string]';$writingNew=$false
@@ -170,6 +183,7 @@ try{
  foreach($n in $names){Copy-Item -LiteralPath (SafePath $PSScriptRoot ('payload/'+$n)) -Destination (SafePath $plugin $n) -Force}
  New-Item -ItemType Directory -Path ([IO.Path]::GetDirectoryName((SafePath $GamePath $configRelative))) -Force | Out-Null
  Copy-Item -LiteralPath (SafePath $PSScriptRoot 'payload/sotm2.zh.prototype.cfg') -Destination (SafePath $GamePath $configRelative) -Force
+ if($diagnosticLogging){EnableLogging $j}
  VerifyInstalled
  WriteJson $statePath @{product='SotM2ChinesePrototype';version=$manifest.version;archive=[IO.Path]::GetFileName($archive)}
  $j.status='installed';WriteJson (Join-Path $archive 'transaction.json') $j
@@ -180,6 +194,7 @@ try{
   $dst=SafePath $GamePath $relative;New-Item -ItemType Directory -Path ([IO.Path]::GetDirectoryName($dst)) -Force | Out-Null
   Copy-Item -LiteralPath (SafePath $archive ('original/'+$relative)) -Destination $dst -Recurse -Force
  }
+ if($diagnosticLogging){Copy-Item -LiteralPath (Join-Path $archive 'logging-original.cfg') -Destination $diagnosticLogPath -Force}
  $j.status='rolled-back';WriteJson (Join-Path $archive 'transaction.json') $j
  throw ($failure+' | Previous files restored; archive: '+$archive)
 }
