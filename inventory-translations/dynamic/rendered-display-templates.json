@@ -1,0 +1,135 @@
+[
+  {
+    "key": "runtime.rendered.preview.none",
+    "original": "none",
+    "translation": "无",
+    "stage": 1,
+    "context": "v0.1.51 runtime/RenderedDisplayRules.cs 已实现的显示层模板归档；参数是原生结果的显示值，不计算规则、不修改游戏状态。仅卡面动态候选注释；不作为全局子串替换。"
+  },
+  {
+    "key": "runtime.rendered.preview.tied",
+    "original": "{0} tied",
+    "translation": "并列：{0}",
+    "stage": 1,
+    "context": "v0.1.51 runtime/RenderedDisplayRules.cs 已实现的显示层模板归档；参数是原生结果的显示值，不计算规则、不修改游戏状态。{0}为原样保留的并列数量。"
+  },
+  {
+    "key": "runtime.rendered.nemesis",
+    "original": "Any time {0} and {1} deal damage to one another, that damage is increased by +1.",
+    "translation": "{0}与{1}相互造成伤害时，该伤害+1。",
+    "stage": 1,
+    "context": "v0.1.51 runtime/RenderedDisplayRules.cs 已实现的显示层模板归档；参数是原生结果的显示值，不计算规则、不修改游戏状态。{0}/{1}为已审定角色名；英雄、反派宿敌图标共用。保留+1。"
+  },
+  {
+    "key": "runtime.rendered.effect.damage.by",
+    "original": "{0} damage dealt by {1}",
+    "translation": "{1}造成的伤害{0}",
+    "stage": 1,
+    "context": "v0.1.51 runtime/RenderedDisplayRules.cs 已实现的显示层模板归档；参数是原生结果的显示值，不计算规则、不修改游戏状态。{0}为含正负号的原始数值；{1}为目标/来源名称。"
+  },
+  {
+    "key": "runtime.rendered.effect.damage.typed.by",
+    "original": "{0} {1} damage dealt by {2}",
+    "translation": "{2}造成的{1}伤害{0}",
+    "stage": 1,
+    "context": "v0.1.51 runtime/RenderedDisplayRules.cs 已实现的显示层模板归档；参数是原生结果的显示值，不计算规则、不修改游戏状态。{0}为含正负号的数值；{1}为伤害类型（沿用 shared/damage-types.json）；{2}为名称。"
+  },
+  {
+    "key": "runtime.rendered.effect.damage.to",
+    "original": "{0} damage dealt to {1}",
+    "translation": "{1}受到的伤害{0}",
+    "stage": 1,
+    "context": "v0.1.51 runtime/RenderedDisplayRules.cs 已实现的显示层模板归档；参数是原生结果的显示值，不计算规则、不修改游戏状态。{0}为含正负号的原始数值；{1}为目标/来源名称。"
+  },
+  {
+    "key": "runtime.rendered.effect.damage.typed.to",
+    "original": "{0} {1} damage dealt to {2}",
+    "translation": "{2}受到的{1}伤害{0}",
+    "stage": 1,
+    "context": "v0.1.51 runtime/RenderedDisplayRules.cs 已实现的显示层模板归档；参数是原生结果的显示值，不计算规则、不修改游戏状态。{0}为含正负号的数值；{1}为伤害类型（沿用 shared/damage-types.json）；{2}为名称。"
+  },
+  {
+    "key": "runtime.rendered.effect.cannot.deal",
+    "original": "{0} <b>cannot deal</b> any damage",
+    "translation": "{0}<b>无法造成</b>任何伤害",
+    "stage": 1,
+    "context": "v0.1.51 runtime/RenderedDisplayRules.cs 已实现的显示层模板归档；参数是原生结果的显示值，不计算规则、不修改游戏状态。{0}为目标名称；运行时兼容无加粗版本。"
+  },
+  {
+    "key": "runtime.rendered.effect.irreducible",
+    "original": "Damage dealt by {0} is <b>irreducible</b>",
+    "translation": "{0}造成的伤害<b>不可削减</b>",
+    "stage": 1,
+    "context": "v0.1.51 runtime/RenderedDisplayRules.cs 已实现的显示层模板归档；参数是原生结果的显示值，不计算规则、不修改游戏状态。{0}为伤害来源；运行时兼容无加粗版本。"
+  },
+  {
+    "key": "runtime.rendered.effect.blank",
+    "original": "{0} has no game text",
+    "translation": "{0}的规则文本视为空白",
+    "stage": 1,
+    "context": "v0.1.51 runtime/RenderedDisplayRules.cs 已实现的显示层模板归档；参数是原生结果的显示值，不计算规则、不修改游戏状态。仅翻译图标说明，不表示修复原生读档/撤销状态问题。"
+  },
+  {
+    "key": "runtime.rendered.hint.abandon",
+    "original": "Are you sure you want to abandon your game in progress?",
+    "translation": "确定要放弃本局游戏吗？",
+    "stage": 1,
+    "context": "v0.1.51 runtime/RenderedDisplayRules.cs 已实现的显示层模板归档；参数是原生结果的显示值，不计算规则、不修改游戏状态。提示来源标题在外部保留；不另建有/无标题重复项。"
+  },
+  {
+    "key": "runtime.rendered.hint.advanced",
+    "original": "<i>Advanced...</i>",
+    "translation": "<i>进阶……</i>",
+    "stage": 1,
+    "context": "v0.1.51 runtime/RenderedDisplayRules.cs 已实现的显示层模板归档；参数是原生结果的显示值，不计算规则、不修改游戏状态。提示来源标题在外部保留；不另建有/无标题重复项。"
+  },
+  {
+    "key": "runtime.rendered.hint.first",
+    "original": "Click a card in play to act first.",
+    "translation": "点击一张在场的牌，让其先行动。",
+    "stage": 1,
+    "context": "v0.1.51 runtime/RenderedDisplayRules.cs 已实现的显示层模板归档；参数是原生结果的显示值，不计算规则、不修改游戏状态。提示来源标题在外部保留；不另建有/无标题重复项。"
+  },
+  {
+    "key": "runtime.rendered.hint.rank.hero.lowest.safe",
+    "original": "Click a Hero to determine which has the lowest HP (will not be dealt damage).",
+    "translation": "点击一位英雄，确定谁视为生命值最低者（不会因此受到伤害）。",
+    "stage": 1,
+    "context": "v0.1.51 runtime/RenderedDisplayRules.cs 已实现的显示层模板归档；参数是原生结果的显示值，不计算规则、不修改游戏状态。提示来源标题在外部保留。"
+  },
+  {
+    "key": "runtime.rendered.hint.rank.hero.highest",
+    "original": "Click a Hero to determine which has the highest HP.",
+    "translation": "点击一位英雄，确定谁视为生命值最高者。",
+    "stage": 1,
+    "context": "v0.1.51 runtime/RenderedDisplayRules.cs 已实现的显示层模板归档；参数是原生结果的显示值，不计算规则、不修改游戏状态。提示来源标题在外部保留。"
+  },
+  {
+    "key": "runtime.rendered.hint.rank.hero.highest.safe",
+    "original": "Click a Hero to determine which has the highest HP (will not be dealt damage).",
+    "translation": "点击一位英雄，确定谁视为生命值最高者（不会因此受到伤害）。",
+    "stage": 1,
+    "context": "v0.1.51 runtime/RenderedDisplayRules.cs 已实现的显示层模板归档；参数是原生结果的显示值，不计算规则、不修改游戏状态。提示来源标题在外部保留。"
+  },
+  {
+    "key": "runtime.rendered.hint.rank.target.lowest.safe",
+    "original": "Click a target to determine which has the lowest HP (will not be dealt damage).",
+    "translation": "点击一个目标，确定谁视为生命值最低者（不会因此受到伤害）。",
+    "stage": 1,
+    "context": "v0.1.51 runtime/RenderedDisplayRules.cs 已实现的显示层模板归档；参数是原生结果的显示值，不计算规则、不修改游戏状态。提示来源标题在外部保留。"
+  },
+  {
+    "key": "runtime.rendered.hint.rank.target.highest",
+    "original": "Click a target to determine which has the highest HP.",
+    "translation": "点击一个目标，确定谁视为生命值最高者。",
+    "stage": 1,
+    "context": "v0.1.51 runtime/RenderedDisplayRules.cs 已实现的显示层模板归档；参数是原生结果的显示值，不计算规则、不修改游戏状态。提示来源标题在外部保留。"
+  },
+  {
+    "key": "runtime.rendered.hint.rank.target.highest.safe",
+    "original": "Click a target to determine which has the highest HP (will not be dealt damage).",
+    "translation": "点击一个目标，确定谁视为生命值最高者（不会因此受到伤害）。",
+    "stage": 1,
+    "context": "v0.1.51 runtime/RenderedDisplayRules.cs 已实现的显示层模板归档；参数是原生结果的显示值，不计算规则、不修改游戏状态。提示来源标题在外部保留。"
+  }
+]

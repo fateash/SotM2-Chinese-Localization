@@ -607,5 +607,292 @@
     "translation": "{0}<b>{1}</b>将对<b>{2}</b>造成{3}点{4}伤害。点击一张牌，先发动其效果。",
     "stage": 1,
     "context": "归一化显示模板；绑定hint.reaction.first。按实际句式归一化；{0}若为来源前缀可含粗体标签并以空格结尾；单复数由调用端处理。不是游戏新增原始键。 保留所有占位符及标签；本包不改变运行配置。"
+  },
+  {
+    "key": "editorial.ui.hint.regain.target",
+    "original": "Click a target to regain HP.",
+    "translation": "点击一个目标，使其恢复生命值。",
+    "stage": 1,
+    "context": "0.1.40接入HUD恢复生命值目标提示；来源名称前缀由显示层独立处理；画面验收尚无明确确认。"
+  },
+  {
+    "key": "runtime.template.hint.attack.remaining.upto",
+    "original": "{0}Click up to {1} more targets to deal them <nobr>{2} {3}</nobr> damage.",
+    "translation": "{0}再点击至多{1}个目标，对其各造成<nobr>{2}点{3}伤害</nobr>。",
+    "stage": 1,
+    "context": "归一化运行模板；绑定hint.attack.remaining.upto。{0}为可空的来源前缀（可能含粗体标签）；{1}为剩余可选择目标上限；后续参数为各伤害量/伤害类型，target/targets由调用端选择。投掷飞刀单伤害已获0.1.41实机确认，双/三伤害仅合成回归。不是游戏原生键。"
+  },
+  {
+    "key": "runtime.template.hint.attack.remaining.upto.dual",
+    "original": "{0}Click up to {1} more targets to deal them <nobr>{2} {3}</nobr> and <nobr>{4} {5}</nobr> damage.",
+    "translation": "{0}再点击至多{1}个目标，对其各造成<nobr>{2}点{3}伤害</nobr>和<nobr>{4}点{5}伤害</nobr>。",
+    "stage": 1,
+    "context": "归一化运行模板；绑定hint.attack.remaining.upto.dual。{0}为可空的来源前缀（可能含粗体标签）；{1}为剩余可选择目标上限；后续参数为各伤害量/伤害类型，target/targets由调用端选择。投掷飞刀单伤害已获0.1.41实机确认，双/三伤害仅合成回归。不是游戏原生键。"
+  },
+  {
+    "key": "runtime.template.hint.attack.remaining.upto.triple",
+    "original": "{0}Click up to {1} more targets to deal them <nobr>{2} {3}</nobr>, <nobr>{4} {5}</nobr>, and <nobr>{6} {7}</nobr> damage.",
+    "translation": "{0}再点击至多{1}个目标，对其各造成<nobr>{2}点{3}伤害</nobr>、<nobr>{4}点{5}伤害</nobr>和<nobr>{6}点{7}伤害</nobr>。",
+    "stage": 1,
+    "context": "归一化运行模板；绑定hint.attack.remaining.upto.triple。{0}为可空的来源前缀（可能含粗体标签）；{1}为剩余可选择目标上限；后续参数为各伤害量/伤害类型，target/targets由调用端选择。投掷飞刀单伤害已获0.1.41实机确认，双/三伤害仅合成回归。不是游戏原生键。"
+  },
+  {
+    "key": "runtime.template.result.wagner.exploded",
+    "original": "The Wagner Mars Base exploded!",
+    "translation": "瓦格纳火星基地爆炸了！",
+    "stage": 1,
+    "context": "归一化运行显示条目；绑定result.wagner.exploded。保留全部字面数字；{0}若出现表示牌名而非数量。瓦格纳特殊结算已获实机确认；不得据此推定其他特殊失败结算通过。"
+  },
+  {
+    "key": "runtime.template.message.zero.under",
+    "original": "There are 0 cards under {0}.",
+    "translation": "{0}下方有0张牌。",
+    "stage": 1,
+    "context": "归一化运行显示条目；绑定message.zero.under。保留全部字面数字；{0}若出现表示牌名而非数量。瓦格纳特殊结算已获实机确认；不得据此推定其他特殊失败结算通过。"
+  },
+  {
+    "key": "runtime.template.message.villain.targets10",
+    "original": "There are 10 or more Villain targets in play.",
+    "translation": "场上有至少10个反派目标。",
+    "stage": 1,
+    "context": "归一化运行显示条目；绑定message.villain.targets10。保留全部字面数字；{0}若出现表示牌名而非数量。瓦格纳特殊结算已获实机确认；不得据此推定其他特殊失败结算通过。"
+  },
+  {
+    "key": "runtime.template.message.villain.trash15",
+    "original": "There are 15 or more cards in the Villain trash.",
+    "translation": "反派弃牌堆中有至少15张牌。",
+    "stage": 1,
+    "context": "归一化运行显示条目；绑定message.villain.trash15。保留全部字面数字；{0}若出现表示牌名而非数量。瓦格纳特殊结算已获实机确认；不得据此推定其他特殊失败结算通过。"
+  },
+  {
+    "key": "runtime.template.hint.hero.take.power",
+    "original": "Click a hero to take their Power phase now.",
+    "translation": "点击一位英雄，让其立即进行异能阶段。",
+    "stage": 1,
+    "context": "v0.1.51 已实现的完整提示模板；来源 runtime/DynamicDisplayRules.cs，译文原样取自 probe/dynamic-pilot.json Templates.hint.hero.take.power。保留全部占位符及标签。"
+  },
+  {
+    "key": "runtime.template.message.game-over",
+    "original": "Game Over",
+    "translation": "游戏结束",
+    "stage": 1,
+    "context": "v0.1.51 已实现的完整提示模板；来源 runtime/DynamicDisplayRules.cs，译文原样取自 probe/dynamic-pilot.json Templates.message.game-over。保留全部占位符及标签。"
+  },
+  {
+    "key": "runtime.template.hint.regain.hero",
+    "original": "Click a Hero to regain HP.",
+    "translation": "点击一位英雄，使其恢复生命值。",
+    "stage": 1,
+    "context": "v0.1.51 已实现的完整提示模板；来源 runtime/DynamicDisplayRules.cs，译文原样取自 probe/dynamic-pilot.json Templates.hint.regain.hero。保留全部占位符及标签。"
+  },
+  {
+    "key": "runtime.template.hint.attack.required.list",
+    "original": "{0}Click {1} and {2} more targets to deal them <nobr>{3} {4}</nobr> damage.",
+    "translation": "{0}点击{1}及另外{2}个目标，对其各造成<nobr>{3}点{4}伤害</nobr>。",
+    "stage": 1,
+    "context": "v0.1.51 已实现的完整提示模板；来源 runtime/DynamicDisplayRules.cs，译文原样取自 probe/dynamic-pilot.json Templates.hint.attack.required.list。保留全部占位符及标签。 {0}为可为空的已格式化来源标题（含加粗与冒号），不是数字。 {1}为完整目标名单，内部加粗与分隔符由运行时提供。"
+  },
+  {
+    "key": "runtime.template.hint.attack.exact.unspecified",
+    "original": "{0}Click {1} targets to deal them {2} damage.",
+    "translation": "{0}点击{1}个目标，对其各造成{2}伤害。",
+    "stage": 1,
+    "context": "v0.1.51 已实现的完整提示模板；来源 runtime/DynamicDisplayRules.cs，译文原样取自 probe/dynamic-pilot.json Templates.hint.attack.exact.unspecified。保留全部占位符及标签。 {0}为可为空的已格式化来源标题（含加粗与冒号），不是数字。 原文为复数归一化表示；运行时按原文验证单复数，不展开为每个数字单独建词条。"
+  },
+  {
+    "key": "runtime.template.hint.attack.dual",
+    "original": "{0}Click a target to deal it <nobr>{1} {2}</nobr> and <nobr>{3} {4}</nobr> damage.",
+    "translation": "{0}点击一个目标，对其造成<nobr>{1}点{2}伤害</nobr>和<nobr>{3}点{4}伤害</nobr>。",
+    "stage": 1,
+    "context": "v0.1.51 已实现的完整提示模板；来源 runtime/DynamicDisplayRules.cs，译文原样取自 probe/dynamic-pilot.json Templates.hint.attack.dual。保留全部占位符及标签。 {0}为可为空的已格式化来源标题（含加粗与冒号），不是数字。"
+  },
+  {
+    "key": "runtime.template.hint.damage.amount",
+    "original": "Click a button to choose how much damage to deal.",
+    "translation": "点击一个按钮，选择造成的伤害量。",
+    "stage": 1,
+    "context": "v0.1.51 已实现的完整提示模板；来源 runtime/DynamicDisplayRules.cs，译文原样取自 probe/dynamic-pilot.json Templates.hint.damage.amount。保留全部占位符及标签。"
+  },
+  {
+    "key": "runtime.template.hint.attack.remaining",
+    "original": "{0}Click {1} more targets to deal them <nobr>{2} {3}</nobr> damage.",
+    "translation": "{0}再点击{1}个目标，对其各造成<nobr>{2}点{3}伤害</nobr>。",
+    "stage": 1,
+    "context": "v0.1.51 已实现的完整提示模板；来源 runtime/DynamicDisplayRules.cs，译文原样取自 probe/dynamic-pilot.json Templates.hint.attack.remaining。保留全部占位符及标签。 {0}为可为空的已格式化来源标题（含加粗与冒号），不是数字。 原文为复数归一化表示；运行时按原文验证单复数，不展开为每个数字单独建词条。"
+  },
+  {
+    "key": "runtime.template.hint.attack.required.unspecified",
+    "original": "{0}Click {1} and {2} more targets to deal them {3} damage.",
+    "translation": "{0}点击{1}及另外{2}个目标，对其各造成{3}伤害。",
+    "stage": 1,
+    "context": "v0.1.51 已实现的完整提示模板；来源 runtime/DynamicDisplayRules.cs，译文原样取自 probe/dynamic-pilot.json Templates.hint.attack.required.unspecified。保留全部占位符及标签。 {0}为可为空的已格式化来源标题（含加粗与冒号），不是数字。 {1}为完整目标名单，内部加粗与分隔符由运行时提供。"
+  },
+  {
+    "key": "runtime.template.hint.hp.rank.multiple",
+    "original": "{0}Click {1} targets to determine which has the {2} HP.",
+    "translation": "{0}点击{1}个目标，将其视为生命值最{2}的目标。",
+    "stage": 1,
+    "context": "v0.1.51 已实现的完整提示模板；来源 runtime/DynamicDisplayRules.cs，译文原样取自 probe/dynamic-pilot.json Templates.hint.hp.rank.multiple。保留全部占位符及标签。 {0}为可为空的已格式化来源标题（含加粗与冒号），不是数字。 {1}为目标数；{2}原文为lowest/highest，译文参数为低/高。"
+  },
+  {
+    "key": "runtime.template.hint.target.topdeck",
+    "original": "Click a target to put it on top of its deck.",
+    "translation": "点击一个目标，将其置于所属牌库顶。",
+    "stage": 1,
+    "context": "v0.1.51 已实现的完整提示模板；来源 runtime/DynamicDisplayRules.cs，译文原样取自 probe/dynamic-pilot.json Templates.hint.target.topdeck。保留全部占位符及标签。"
+  },
+  {
+    "key": "runtime.template.hint.destroy.play.under.upto",
+    "original": "{0}Click up to {1} cards in play or under {2} to destroy them.",
+    "translation": "{0}点击至多{1}张在场或位于{2}下方的牌以将其破坏。",
+    "stage": 1,
+    "context": "v0.1.51 已实现的完整提示模板；来源 runtime/DynamicDisplayRules.cs，译文原样取自 probe/dynamic-pilot.json Templates.hint.destroy.play.under.upto。保留全部占位符及标签。 {0}为可为空的已格式化来源标题（含加粗与冒号），不是数字。 原文为复数归一化表示；运行时按原文验证单复数，不展开为每个数字单独建词条。"
+  },
+  {
+    "key": "runtime.template.hint.destroy.play.under.upto.first",
+    "original": "{0}Click up to {1} cards in play or under {2} to destroy them before other cards.",
+    "translation": "{0}点击至多{1}张在场或位于{2}下方的牌，先于其他牌将其破坏。",
+    "stage": 1,
+    "context": "v0.1.51 已实现的完整提示模板；来源 runtime/DynamicDisplayRules.cs，译文原样取自 probe/dynamic-pilot.json Templates.hint.destroy.play.under.upto.first。保留全部占位符及标签。 {0}为可为空的已格式化来源标题（含加粗与冒号），不是数字。 原文为复数归一化表示；运行时按原文验证单复数，不展开为每个数字单独建词条。"
+  },
+  {
+    "key": "runtime.template.hint.destroy.play.under.exact.first",
+    "original": "{0}Click {1} cards in play or under {2} to destroy them before other cards.",
+    "translation": "{0}点击{1}张在场或位于{2}下方的牌，先于其他牌将其破坏。",
+    "stage": 1,
+    "context": "v0.1.51 已实现的完整提示模板；来源 runtime/DynamicDisplayRules.cs，译文原样取自 probe/dynamic-pilot.json Templates.hint.destroy.play.under.exact.first。保留全部占位符及标签。 {0}为可为空的已格式化来源标题（含加粗与冒号），不是数字。 原文为复数归一化表示；运行时按原文验证单复数，不展开为每个数字单独建词条。"
+  },
+  {
+    "key": "runtime.template.hint.trash.salvage.upto",
+    "original": "{0}Click up to {1} cards in the trash to salvage them.",
+    "translation": "{0}点击弃牌堆中的至多{1}张牌以将其回收。",
+    "stage": 1,
+    "context": "v0.1.51 已实现的完整提示模板；来源 runtime/DynamicDisplayRules.cs，译文原样取自 probe/dynamic-pilot.json Templates.hint.trash.salvage.upto。保留全部占位符及标签。 {0}为可为空的已格式化来源标题（含加粗与冒号），不是数字。 原文为复数归一化表示；运行时按原文验证单复数，不展开为每个数字单独建词条。"
+  },
+  {
+    "key": "runtime.template.hint.attack.required.dual",
+    "original": "{0}Click {1} and {2} more targets to deal them <nobr>{3} {4}</nobr> and <nobr>{5} {6}</nobr> damage.",
+    "translation": "{0}点击{1}及另外{2}个目标，对其各造成<nobr>{3}点{4}伤害</nobr>和<nobr>{5}点{6}伤害</nobr>。",
+    "stage": 1,
+    "context": "v0.1.51 已实现的完整提示模板；来源 runtime/DynamicDisplayRules.cs，译文原样取自 probe/dynamic-pilot.json Templates.hint.attack.required.dual。保留全部占位符及标签。 {0}为可为空的已格式化来源标题（含加粗与冒号），不是数字。 {1}为完整目标名单，内部加粗与分隔符由运行时提供。"
+  },
+  {
+    "key": "runtime.template.hint.attack.required.triple",
+    "original": "{0}Click {1} and {2} more targets to deal them <nobr>{3} {4}</nobr>, <nobr>{5} {6}</nobr>, and <nobr>{7} {8}</nobr> damage.",
+    "translation": "{0}点击{1}及另外{2}个目标，对其各造成<nobr>{3}点{4}伤害</nobr>、<nobr>{5}点{6}伤害</nobr>和<nobr>{7}点{8}伤害</nobr>。",
+    "stage": 1,
+    "context": "v0.1.51 已实现的完整提示模板；来源 runtime/DynamicDisplayRules.cs，译文原样取自 probe/dynamic-pilot.json Templates.hint.attack.required.triple。保留全部占位符及标签。 {0}为可为空的已格式化来源标题（含加粗与冒号），不是数字。 {1}为完整目标名单，内部加粗与分隔符由运行时提供。"
+  },
+  {
+    "key": "runtime.template.hint.blank.target",
+    "original": "Click a target to make it have no game text.",
+    "translation": "点击一个目标，使其规则文本视为空白。",
+    "stage": 1,
+    "context": "v0.1.51 已实现的完整提示模板；来源 runtime/DynamicDisplayRules.cs，译文原样取自 probe/dynamic-pilot.json Templates.hint.blank.target。保留全部占位符及标签。"
+  },
+  {
+    "key": "runtime.template.hint.attack.exact.dual",
+    "original": "{0}Click {1} targets to deal them <nobr>{2} {3}</nobr> and <nobr>{4} {5}</nobr> damage.",
+    "translation": "{0}点击{1}个目标，对其各造成<nobr>{2}点{3}伤害</nobr>和<nobr>{4}点{5}伤害</nobr>。",
+    "stage": 1,
+    "context": "v0.1.51 已实现的完整提示模板；来源 runtime/DynamicDisplayRules.cs，译文原样取自 probe/dynamic-pilot.json Templates.hint.attack.exact.dual。保留全部占位符及标签。 {0}为可为空的已格式化来源标题（含加粗与冒号），不是数字。 原文为复数归一化表示；运行时按原文验证单复数，不展开为每个数字单独建词条。"
+  },
+  {
+    "key": "runtime.template.hint.attack.exact.triple",
+    "original": "{0}Click {1} targets to deal them <nobr>{2} {3}</nobr>, <nobr>{4} {5}</nobr>, and <nobr>{6} {7}</nobr> damage.",
+    "translation": "{0}点击{1}个目标，对其各造成<nobr>{2}点{3}伤害</nobr>、<nobr>{4}点{5}伤害</nobr>和<nobr>{6}点{7}伤害</nobr>。",
+    "stage": 1,
+    "context": "v0.1.51 已实现的完整提示模板；来源 runtime/DynamicDisplayRules.cs，译文原样取自 probe/dynamic-pilot.json Templates.hint.attack.exact.triple。保留全部占位符及标签。 {0}为可为空的已格式化来源标题（含加粗与冒号），不是数字。 原文为复数归一化表示；运行时按原文验证单复数，不展开为每个数字单独建词条。"
+  },
+  {
+    "key": "runtime.template.hint.attack.upto.dual",
+    "original": "{0}Click up to {1} targets to deal them <nobr>{2} {3}</nobr> and <nobr>{4} {5}</nobr> damage.",
+    "translation": "{0}点击至多{1}个目标，对其各造成<nobr>{2}点{3}伤害</nobr>和<nobr>{4}点{5}伤害</nobr>。",
+    "stage": 1,
+    "context": "v0.1.51 已实现的完整提示模板；来源 runtime/DynamicDisplayRules.cs，译文原样取自 probe/dynamic-pilot.json Templates.hint.attack.upto.dual。保留全部占位符及标签。 {0}为可为空的已格式化来源标题（含加粗与冒号），不是数字。 原文为复数归一化表示；运行时按原文验证单复数，不展开为每个数字单独建词条。"
+  },
+  {
+    "key": "runtime.template.hint.attack.upto.triple",
+    "original": "{0}Click up to {1} targets to deal them <nobr>{2} {3}</nobr>, <nobr>{4} {5}</nobr>, and <nobr>{6} {7}</nobr> damage.",
+    "translation": "{0}点击至多{1}个目标，对其各造成<nobr>{2}点{3}伤害</nobr>、<nobr>{4}点{5}伤害</nobr>和<nobr>{6}点{7}伤害</nobr>。",
+    "stage": 1,
+    "context": "v0.1.51 已实现的完整提示模板；来源 runtime/DynamicDisplayRules.cs，译文原样取自 probe/dynamic-pilot.json Templates.hint.attack.upto.triple。保留全部占位符及标签。 {0}为可为空的已格式化来源标题（含加粗与冒号），不是数字。 原文为复数归一化表示；运行时按原文验证单复数，不展开为每个数字单独建词条。"
+  },
+  {
+    "key": "runtime.template.hint.attack.remaining.dual",
+    "original": "{0}Click {1} more targets to deal them <nobr>{2} {3}</nobr> and <nobr>{4} {5}</nobr> damage.",
+    "translation": "{0}点击另外{1}个目标，对其各造成<nobr>{2}点{3}伤害</nobr>和<nobr>{4}点{5}伤害</nobr>。",
+    "stage": 1,
+    "context": "v0.1.51 已实现的完整提示模板；来源 runtime/DynamicDisplayRules.cs，译文原样取自 probe/dynamic-pilot.json Templates.hint.attack.remaining.dual。保留全部占位符及标签。 {0}为可为空的已格式化来源标题（含加粗与冒号），不是数字。 原文为复数归一化表示；运行时按原文验证单复数，不展开为每个数字单独建词条。"
+  },
+  {
+    "key": "runtime.template.hint.attack.remaining.triple",
+    "original": "{0}Click {1} more targets to deal them <nobr>{2} {3}</nobr>, <nobr>{4} {5}</nobr>, and <nobr>{6} {7}</nobr> damage.",
+    "translation": "{0}点击另外{1}个目标，对其各造成<nobr>{2}点{3}伤害</nobr>、<nobr>{4}点{5}伤害</nobr>和<nobr>{6}点{7}伤害</nobr>。",
+    "stage": 1,
+    "context": "v0.1.51 已实现的完整提示模板；来源 runtime/DynamicDisplayRules.cs，译文原样取自 probe/dynamic-pilot.json Templates.hint.attack.remaining.triple。保留全部占位符及标签。 {0}为可为空的已格式化来源标题（含加粗与冒号），不是数字。 原文为复数归一化表示；运行时按原文验证单复数，不展开为每个数字单独建词条。"
+  },
+  {
+    "key": "runtime.template.hint.attack.single.triple",
+    "original": "{0}Click a target to deal it <nobr>{1} {2}</nobr>, <nobr>{3} {4}</nobr>, and <nobr>{5} {6}</nobr> damage.",
+    "translation": "{0}点击一个目标，对其造成<nobr>{1}点{2}伤害</nobr>、<nobr>{3}点{4}伤害</nobr>和<nobr>{5}点{6}伤害</nobr>。",
+    "stage": 1,
+    "context": "v0.1.51 已实现的完整提示模板；来源 runtime/DynamicDisplayRules.cs，译文原样取自 probe/dynamic-pilot.json Templates.hint.attack.single.triple。保留全部占位符及标签。 {0}为可为空的已格式化来源标题（含加粗与冒号），不是数字。"
+  },
+  {
+    "key": "runtime.template.hint.summon.search",
+    "original": "Click a location to search it for a card to summon.",
+    "translation": "点击一个区域，从中查找一张牌以将其召唤。",
+    "stage": 1,
+    "context": "v0.1.51 已实现的完整提示模板；来源 runtime/DynamicDisplayRules.cs，译文原样取自 probe/dynamic-pilot.json Templates.hint.summon.search。保留全部占位符及标签。"
+  },
+  {
+    "key": "runtime.template.hint.hero.discard.hand",
+    "original": "Click a hero to discard their hand.",
+    "translation": "点击一名英雄，使其弃置全部手牌。",
+    "stage": 1,
+    "context": "v0.1.51 已实现的完整提示模板；来源 runtime/DynamicDisplayRules.cs，译文原样取自 probe/dynamic-pilot.json Templates.hint.hero.discard.hand。保留全部占位符及标签。"
+  },
+  {
+    "key": "runtime.template.hint.increase.dealt",
+    "original": "{0}Click up to {1} targets to increase damage dealt by them.",
+    "translation": "{0}点击至多{1}个目标，增加它们造成的伤害。",
+    "stage": 1,
+    "context": "v0.1.51 已实现的完整提示模板；来源 runtime/DynamicDisplayRules.cs，译文原样取自 probe/dynamic-pilot.json Templates.hint.increase.dealt。保留全部占位符及标签。 {0}为可为空的已格式化来源标题（含加粗与冒号），不是数字。"
+  },
+  {
+    "key": "runtime.template.hint.discard.cards.upto",
+    "original": "{0}Click up to {1} cards to discard them.",
+    "translation": "{0}点击至多{1}张牌以将其弃置。",
+    "stage": 1,
+    "context": "v0.1.51 已实现的完整提示模板；来源 runtime/DynamicDisplayRules.cs，译文原样取自 probe/dynamic-pilot.json Templates.hint.discard.cards.upto。保留全部占位符及标签。 {0}为可为空的已格式化来源标题（含加粗与冒号），不是数字。 原文为复数归一化表示；运行时按原文验证单复数，不展开为每个数字单独建词条。"
+  },
+  {
+    "key": "runtime.template.hint.reaction.after.first",
+    "original": "{0}<b>{1}</b> dealt <b>{2}</b> {3} {4} damage. Click a card to activate first.",
+    "translation": "{0}<b>{1}</b>已对<b>{2}</b>造成{3}点{4}伤害。点击一张牌，先发动其效果。",
+    "stage": 1,
+    "context": "v0.1.51 已实现的完整提示模板；来源 runtime/DynamicDisplayRules.cs，译文原样取自 probe/dynamic-pilot.json Templates.hint.reaction.after.first。保留全部占位符及标签。 {0}为可为空的已格式化来源标题（含加粗与冒号），不是数字。"
+  },
+  {
+    "key": "runtime.template.hint.destroy.targets.upto.first",
+    "original": "{0}Click up to {1} targets to destroy them before other cards.",
+    "translation": "{0}点击至多{1}个目标，使其先于其他牌被破坏。",
+    "stage": 1,
+    "context": "v0.1.51 已实现的完整提示模板；来源 runtime/DynamicDisplayRules.cs，译文原样取自 probe/dynamic-pilot.json Templates.hint.destroy.targets.upto.first。保留全部占位符及标签。 {0}为可为空的已格式化来源标题（含加粗与冒号），不是数字。 原文为复数归一化表示；运行时按原文验证单复数，不展开为每个数字单独建词条。"
+  },
+  {
+    "key": "runtime.template.hint.regain.amount",
+    "original": "Click a button to choose how much HP to regain.",
+    "translation": "点击按钮选择要恢复的生命值数量。",
+    "stage": 1,
+    "context": "v0.1.51 已实现的完整提示模板；来源 runtime/DynamicDisplayRules.cs，译文原样取自 probe/dynamic-pilot.json Templates.hint.regain.amount。保留全部占位符及标签。"
+  },
+  {
+    "key": "runtime.template.hint.play.and.power",
+    "original": "Click a card to play it. Click a power to use it.",
+    "translation": "点击一张牌以打出。点击一个异能以使用。",
+    "stage": 1,
+    "context": "v0.1.51 已实现的完整提示模板；来源 runtime/DynamicDisplayRules.cs，译文原样取自 probe/dynamic-pilot.json Templates.hint.play.and.power。保留全部占位符及标签。"
   }
 ]
