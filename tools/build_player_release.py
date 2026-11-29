@@ -7,7 +7,7 @@ import shutil
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = '0.1.48'
+VERSION = '0.1.51'
 INSTALLER_REVISION = 2
 PLUGIN = 'BepInEx/plugins/SotM2ChinesePrototype/'
 PROJECT = ('SotM2ChinesePrototype.dll', 'sample-texts.json', 'display-rules.json',

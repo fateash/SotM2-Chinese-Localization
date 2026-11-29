@@ -4,7 +4,7 @@
 
 ## 当前内容与适用范围
 
-当前版本为 **0.1.48**，适用于 **Windows x64、Steam Build 26880829**。
+当前版本为 **0.1.51**，适用于 **Windows x64、Steam Build 26880829**。
 
 - 界面、卡牌名称、规则正文与风味文字，以及已接入的动态提示和操作按钮。
 - 中文字体、卡牌标题与正文排版，保留图标、生命值及规则数字。
@@ -15,15 +15,15 @@ Collection 等尚未开放的内容不计入当前支持范围，后续游戏更
 
 汉化不改变卡牌规则、生命值、牌库计数或存档格式。已完成范围内仍可能存在漏译或排版问题，欢迎反馈。
 
-## 0.1.48 更新
+## 0.1.51 更新
 
-修复部分未汉化文本，补充卡牌文字与动态提示的中文显示。完整更新说明见 [v0.1.48 发布页](https://github.com/fateash/SotM2-Chinese-Localization/releases/tag/v0.1.48)。
+修复部分未汉化文本，补充卡牌文字与动态提示的中文显示。完整更新说明见 [v0.1.51 发布页](https://github.com/fateash/SotM2-Chinese-Localization/releases/tag/v0.1.51)。
 
 ## 下载与安装
 
-**0.1.48 已正式发布**：[下载完整汉化安装包](https://github.com/fateash/SotM2-Chinese-Localization/releases/download/v0.1.48/SotM2-Chinese-Player-0.1.48.zip)。完整说明与配套文件见 [0.1.48 发布页](https://github.com/fateash/SotM2-Chinese-Localization/releases/tag/v0.1.48)。GitHub 的 **Code → Download ZIP** 是项目源码，不能直接当作汉化补丁安装。
+**0.1.51 已正式发布**：[下载完整汉化安装包](https://github.com/fateash/SotM2-Chinese-Localization/releases/download/v0.1.51/SotM2-Chinese-Player-0.1.51.zip)。完整说明与配套文件见 [0.1.51 发布页](https://github.com/fateash/SotM2-Chinese-Localization/releases/tag/v0.1.51)。GitHub 的 **Code → Download ZIP** 是项目源码，不能直接当作汉化补丁安装。
 
-请下载 `SotM2-Chinese-Player-0.1.48.zip`，并按以下步骤操作：
+请下载 `SotM2-Chinese-Player-0.1.51.zip`，并按以下步骤操作：
 
 1. 确认游戏版本符合要求，完全退出游戏。
 2. 在 Steam 库中右键游戏，选择“管理 → 浏览本地文件”，复制游戏目录。

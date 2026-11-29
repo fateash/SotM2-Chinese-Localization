@@ -100,6 +100,42 @@
         "scope": "this-session-capture-limit-closeout",
         "baselineVersion": "0.1.42-rc.1"
       }
+    },
+    {
+      "file": "SotM2-Dynamic-Evidence-20261129-205153-74d89a.zip",
+      "sha256": "1b5434d265f737632e5f1cb512d830eee7754996c1b7c195f58b6edf6edfcdc3",
+      "version": "0.1.50-diag.1",
+      "buildId": "26880829",
+      "issue": "bounded-capture-limit-reached",
+      "approvedBy": "项目维护者（用户）",
+      "approvedAt": "2026-11-29",
+      "authorization": "非开启汉化引起的问题我们目前暂时不投入精力处理，先把我们截至目前我们修复的内容同步至main分支并更新release包和各个相关说明，后续我将采用刚才的0.1.51-diag.1诊断包继续做测试",
+      "reason": "已在交付中明确告知本次三份历史日志达到采集上限、覆盖审计尚未整体通过；用户随后明确要求将截至0.1.51的修复合并main并更新Release，且继续诊断测试。按此授权仅放行本次合并，不认定采集完整或实机验收通过。",
+      "scope": "merge-only-not-live-acceptance"
+    },
+    {
+      "file": "SotM2-Dynamic-Evidence-20261129-205747-4d9f96.zip",
+      "sha256": "ff6a6bec32a396659af6f36d2df18a6abe82713ebf7a218478c6ddd0ef5bb486",
+      "version": "0.1.50-diag.1",
+      "buildId": "26880829",
+      "issue": "bounded-capture-limit-reached",
+      "approvedBy": "项目维护者（用户）",
+      "approvedAt": "2026-11-29",
+      "authorization": "非开启汉化引起的问题我们目前暂时不投入精力处理，先把我们截至目前我们修复的内容同步至main分支并更新release包和各个相关说明，后续我将采用刚才的0.1.51-diag.1诊断包继续做测试",
+      "reason": "已在交付中明确告知本次三份历史日志达到采集上限、覆盖审计尚未整体通过；用户随后明确要求将截至0.1.51的修复合并main并更新Release，且继续诊断测试。按此授权仅放行本次合并，不认定采集完整或实机验收通过。",
+      "scope": "merge-only-not-live-acceptance"
+    },
+    {
+      "file": "SotM2-Dynamic-Evidence-20261129-213004-3b6e24.zip",
+      "sha256": "01de28e43a2ca45c939972fdc851de3f06d7721592cc22ce1b3b5794aa51ee4e",
+      "version": "0.1.50-diag.1",
+      "buildId": "26880829",
+      "issue": "bounded-capture-limit-reached",
+      "approvedBy": "项目维护者（用户）",
+      "approvedAt": "2026-11-29",
+      "authorization": "非开启汉化引起的问题我们目前暂时不投入精力处理，先把我们截至目前我们修复的内容同步至main分支并更新release包和各个相关说明，后续我将采用刚才的0.1.51-diag.1诊断包继续做测试",
+      "reason": "已在交付中明确告知本次三份历史日志达到采集上限、覆盖审计尚未整体通过；用户随后明确要求将截至0.1.51的修复合并main并更新Release，且继续诊断测试。按此授权仅放行本次合并，不认定采集完整或实机验收通过。",
+      "scope": "merge-only-not-live-acceptance"
     }
   ]
 }
