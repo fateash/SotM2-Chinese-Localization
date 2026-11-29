@@ -294,3 +294,22 @@ New-Item -ItemType Directory -Path ''' + quote(self.state) + ''' -Force | Out-Nu
         self.run_script('CleanInstall', False)
         self.assertEqual((self.plugin / 'SotM2ChinesePrototype.dll').read_bytes(), b'old plugin')
         self.assertFalse(self.state.exists())
+
+    def test_diagnostic_archived_transaction_recovers_before_or_after_log_write(self):
+        self.enable_diagnostic_kit()
+        for logging_written in (False, True):
+            self.run_script('CleanInstall')
+            state = json.loads(self.state.read_text())
+            archive = self.game / 'SotM2ChineseArchives' / state['archive']
+            p = archive / 'transaction.json'; journal = json.loads(p.read_text())
+            prepared = archive / 'logging-diagnostic.cfg'
+            self.assertEqual(sha(prepared), journal['diagnosticLogging']['installedSha256'])
+            journal['status'] = 'archived'; p.write_text(json.dumps(journal))
+            self.state.unlink()
+            if not logging_written:
+                self.log_config.write_bytes(self.log_original)
+            r = subprocess.run([PWSH, '-NoProfile', '-File', str(self.kit / 'Manage.ps1'),
+                                '-Action', 'Restore', '-GamePath', str(self.game), '-ArchivePath', str(archive)],
+                               capture_output=True, text=True)
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            self.assert_original()
