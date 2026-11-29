@@ -7,7 +7,7 @@ import shutil
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = '0.1.46'
+VERSION = '0.1.48'
 INSTALLER_REVISION = 2
 PLUGIN = 'BepInEx/plugins/SotM2ChinesePrototype/'
 PROJECT = ('SotM2ChinesePrototype.dll', 'sample-texts.json', 'display-rules.json',
@@ -61,6 +61,7 @@ def build(dll, accepted, runtime, licenses, out, commit, hero_art):
     (cfg/'BepInEx.cfg').write_bytes(b'[IL2CPP]\r\nUpdateInteropAssemblies = false\r\nPreloadIL2CPPInteropAssemblies = true\r\n[Logging]\r\nUnityLogListening = false\r\n[Logging.Console]\r\nEnabled = false\r\n[Logging.Disk]\r\nEnabled = true\r\nAppendLog = false\r\nLogLevels = Fatal, Error, Warning, Message\r\n')
     shutil.copy2(ROOT/'release/Manage.ps1',package/'Manage.ps1')
     shutil.copy2(ROOT/'release/使用说明.md',package/'使用说明.md')
+    shutil.copy2(ROOT/'release/更新日志.md',package/'更新日志.md')
     for name, expected in lock['licenses'].items():
         src=licenses/name
         if sha(src)!=expected: raise ValueError('License changed: '+name)
@@ -79,7 +80,7 @@ def build(dll, accepted, runtime, licenses, out, commit, hero_art):
     expected=set(lock['files'])|{PLUGIN+n for n in PROJECT}|{'BepInEx/config/BepInEx.cfg','BepInEx/config/sotm2.zh.prototype.cfg'}
     if set(files)!=expected: raise ValueError('Player payload is not the exact allowlist')
     manifest=dict(product='SotM2ChinesePlayer',version=VERSION,flavor='player-no-diagnostics',buildId='26880829',
-                  sourceCommit=commit,installerRevision=INSTALLER_REVISION,installerSha256=sha(package/'Manage.ps1'),acceptedBaseline='07f51d2251d1f147d57dfa686a95c648a5a88bc7',
+                  sourceCommit=commit,installerRevision=INSTALLER_REVISION,installerSha256=sha(package/'Manage.ps1'),acceptedBaseline=content['acceptedCommit'],
                   acceptedArtwork=artwork,gameFiles=lock['gameFiles'],dependencies=list(lock['files']),files=files,correspondingSource=lock['correspondingSource'])
     (package/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
     archive=out/(package.name+'.zip')

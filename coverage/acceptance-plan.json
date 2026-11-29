@@ -1497,6 +1497,41 @@
         }
       ],
       "kind": "live-functional"
+    },
+    {
+      "id": "source-immunity-0.1.48",
+      "kind": "live-functional",
+      "purpose": "LT-005来源限定免疫提示复验",
+      "families": [
+        "source-immunity-0.1.48"
+      ],
+      "inventoryKeys": [],
+      "representativeCases": [
+        {
+          "family": "source-immunity-0.1.48",
+          "id": "lt005-observed"
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "source-immunity-hero",
+          "check": "英雄目标造成的伤害免疫：卡面效果悬浮提示",
+          "passCriteria": "目标名称、来源限定与粗体正确；大图与缩略图分别记录；不改变伤害结算",
+          "status": "pending"
+        },
+        {
+          "id": "source-immunity-villain",
+          "check": "反派目标造成的伤害免疫：卡面效果悬浮提示",
+          "passCriteria": "目标名称、来源限定与粗体正确；大图与缩略图分别记录；不改变伤害结算",
+          "status": "pending"
+        },
+        {
+          "id": "source-immunity-environment",
+          "check": "环境目标造成的伤害免疫：卡面效果悬浮提示",
+          "passCriteria": "目标名称、来源限定与粗体正确；大图与缩略图分别记录；不改变伤害结算",
+          "status": "pending"
+        }
+      ]
     }
   ],
   "closeout": {

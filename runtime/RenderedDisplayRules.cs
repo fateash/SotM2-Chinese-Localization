@@ -106,6 +106,11 @@ public sealed class RenderedDisplayRules {
   if(m.Success && (!m.Groups["type"].Success || Damage.ContainsKey(m.Groups["type"].Value)))
    return Name(m.Groups["name"].Value)+(m.Groups["direction"].Value.Equals("by",StringComparison.OrdinalIgnoreCase)?"造成的":"受到的")+
     (m.Groups["type"].Success?Damage[m.Groups["type"].Value]:"")+"伤害"+m.Groups["n"].Value;
+  m=Regex.Match(source,@"\A(?<name>[^<>\r\n]{1,200}) is (?<open><b>)?immune(?<close></b>)? to damage dealt by (?<side>Hero|Villain|Environment) targets\z",RegexOptions.IgnoreCase|RegexOptions.CultureInvariant);
+  if(m.Success && m.Groups["open"].Success==m.Groups["close"].Success){
+   var side=m.Groups["side"].Value.ToLowerInvariant() switch {"hero"=>"英雄","villain"=>"反派",_=>"环境"};
+   return Name(m.Groups["name"].Value)+m.Groups["open"].Value+"无法受到"+m.Groups["close"].Value+side+"目标造成的伤害";
+  }
   m=Regex.Match(source,@"\A(?<name>[^<>\r\n]{1,200}) is (?<open><b>)?immune(?<close></b>)? to (?<type>all|[a-z]+) damage\z",RegexOptions.IgnoreCase|RegexOptions.CultureInvariant);
   if(m.Success && m.Groups["open"].Success==m.Groups["close"].Success && (m.Groups["type"].Value.Equals("all",StringComparison.OrdinalIgnoreCase) || Damage.ContainsKey(m.Groups["type"].Value)))
    return Name(m.Groups["name"].Value)+m.Groups["open"].Value+"无法受到"+m.Groups["close"].Value+(m.Groups["type"].Value.Equals("all",StringComparison.OrdinalIgnoreCase)?"任何":Damage[m.Groups["type"].Value])+"伤害";
