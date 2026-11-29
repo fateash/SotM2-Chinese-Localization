@@ -17,6 +17,7 @@ public sealed class DynamicDisplayRules {
  static readonly Dictionary<string,(int Args,string Tags)> Specs=new(){
   ["newgame.choose.heroes"]=(0,""),["newgame.choose.villain"]=(0,""),["newgame.choose.environment"]=(0,""),
   ["newgame.rating.difficulty"]=(1,""),["newgame.rating.peril"]=(1,""),
+  ["hint.destroy.targets.upto.first"]=(2,""),["hint.hero.most.play.consequences"]=(0,""),["hint.regain.amount"]=(0,""),["hint.play.and.power"]=(0,""),
   ["hint.destroy.play.upto.first"]=(2,""),["hint.destroy.target.single"]=(0,""),
   ["hint.destroy.play.under.upto"]=(3,""),["hint.destroy.play.under.upto.first"]=(3,""),["hint.destroy.play.under.exact.first"]=(3,""),
   ["hint.card.replace"]=(0,""),
@@ -408,6 +409,8 @@ public sealed class DynamicDisplayRules {
   string prefix=header.Success?header.Groups["prefix"].Value:"",body=header.Success?header.Groups["body"].Value:source;
   var fixedText=body switch {
    "Click a button to choose how much damage to deal."=>"hint.damage.amount",
+   "Click a button to choose how much HP to regain."=>"hint.regain.amount",
+   "Click a card to play it. Click a power to use it."=>"hint.play.and.power",
    "Click a button to choose a number."=>"hint.choose.number",
    "Click a target to reduce damage dealt to it."=>"hint.reduce.single",
    "Click a target to have it deal damage."=>"hint.dealer",
@@ -424,6 +427,7 @@ public sealed class DynamicDisplayRules {
    "Click a Hero to regain HP."=>"hint.regain.hero",
    "Click a Hero to take damage."=>"hint.hero.take.damage",
    "Click the hero who is considered to have the most cards in play."=>"hint.hero.most.play",
+   "Click the hero who is considered to have the most cards in play (will take damage and destroy cards)."=>"hint.hero.most.play.consequences",
    "Click a card in the trash to put it under a card."=>"hint.trash.under",
    "Click a hero to salvage a card."=>"hint.hero.salvage",
    "Click a card in the trash to salvage it."=>"hint.trash.salvage",
@@ -494,9 +498,9 @@ public sealed class DynamicDisplayRules {
     if(phaseText!=null)return prefix+phaseText+" "+Format(choice.Template);
    }
   }
-  var destroyFirst=Regex.Match(body,@"\AClick up to (?<n>[0-9]{1,6}) (?<unit>card|cards) in play to destroy (?<pronoun>it|them) before other cards\.\z",RegexOptions.CultureInvariant);
-  if(destroyFirst.Success && (destroyFirst.Groups["n"].Value=="1")== (destroyFirst.Groups["unit"].Value=="card") && (destroyFirst.Groups["n"].Value=="1")== (destroyFirst.Groups["pronoun"].Value=="it"))
-   return Format("hint.destroy.play.upto.first",prefix,destroyFirst.Groups["n"].Value);
+  var destroyFirst=Regex.Match(body,@"\AClick up to (?<n>[0-9]{1,6}) (?<unit>card in play|cards in play|target|targets) to destroy (?<pronoun>it|them) before other cards\.\z",RegexOptions.CultureInvariant);
+  if(destroyFirst.Success && (destroyFirst.Groups["n"].Value=="1")== (destroyFirst.Groups["unit"].Value is "card in play" or "target") && (destroyFirst.Groups["n"].Value=="1")== (destroyFirst.Groups["pronoun"].Value=="it"))
+   return Format(destroyFirst.Groups["unit"].Value.StartsWith("target",StringComparison.Ordinal)?"hint.destroy.targets.upto.first":"hint.destroy.play.upto.first",prefix,destroyFirst.Groups["n"].Value);
   if(body=="Click a target to destroy it.")return prefix+Format("hint.destroy.target.single");
   var destroy=DestroyMany.Match(body);
   if(destroy.Success)return Format(destroy.Groups["kind"].Value=="targets"?"hint.destroy.targets":"hint.destroy.cards",prefix,destroy.Groups["n"].Value);

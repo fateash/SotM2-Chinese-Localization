@@ -232,7 +232,11 @@
     "hint.attack.remaining.upto.triple": "{0}再点击至多{1}个目标，对其各造成<nobr>{2}点{3}伤害</nobr>、<nobr>{4}点{5}伤害</nobr>和<nobr>{6}点{7}伤害</nobr>。",
     "hint.increase.dealt": "{0}点击至多{1}个目标，增加它们造成的伤害。",
     "hint.discard.cards.upto": "{0}点击至多{1}张牌以将其弃置。",
-    "hint.reaction.after.first": "{0}<b>{1}</b>已对<b>{2}</b>造成{3}点{4}伤害。点击一张牌，先发动其效果。"
+    "hint.reaction.after.first": "{0}<b>{1}</b>已对<b>{2}</b>造成{3}点{4}伤害。点击一张牌，先发动其效果。",
+    "hint.hero.most.play.consequences": "点击视为场上牌最多的英雄（其将受到伤害并破坏牌）。",
+    "hint.destroy.targets.upto.first": "{0}点击至多{1}个目标，使其先于其他牌被破坏。",
+    "hint.regain.amount": "点击按钮选择要恢复的生命值数量。",
+    "hint.play.and.power": "点击一张牌以打出。点击一个异能以使用。"
   },
   "DeckNames": {
     "Absolute Zero": "绝对零度",

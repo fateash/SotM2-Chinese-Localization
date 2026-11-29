@@ -49,10 +49,5 @@ public sealed class Catalog {
   }
   return changed ? string.Concat(parts) : null;
  }
- // The native display-time replacement function is read-only. Check both languages:
- // unrelated/no-op entries must not suppress translation; effective changes retain English.
- public static bool ReplacementNeutral(string source,string translated,Func<string,string> apply) =>
-  string.Equals(apply(source),source,StringComparison.Ordinal) &&
-  string.Equals(apply(translated),translated,StringComparison.Ordinal);
  public string Glyphs()=>string.Concat(Ui.Select(e=>e.Target).Concat(Cards.Select(e=>e.Target)).Concat(Display.Select(e=>e.Target)));
 }

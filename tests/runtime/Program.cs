@@ -540,4 +540,53 @@ foreach(var bad in new[]{new DisplayEntry{ObjectName="Body Label",Card="SmokeBom
 Check(SurfaceProbeRules.CanObserve("Flavor Text Label",true,false),"card flavor diagnostic captured");
 Check(!SurfaceProbeRules.CanObserve("Flavor Text Label",true,true),"flavor input field excluded");
 Check(!SurfaceProbeRules.CanObserve("Flavor Text Label",false,false),"unbound flavor label excluded");
+
+// 0.1.49: exercise the full card catalog with native-expanded English input.
+// This catches dependencies on the removed pre-engine CardPrefix, not just new samples.
+var native049=new RenderedDisplayRules(catalog,pilot.DeckNames,pilot.Templates);
+var token049=new Dictionary<string,(string En,string Zh)>();
+foreach(var t in catalog.Display.Where(t=>t.ObjectName=="Title Label" && t.Card.EndsWith("Character") && pilot.DeckNames.ContainsKey(t.Source)))
+ token049["{"+t.Card[..^9]+"}"]=(t.Source,pilot.DeckNames[t.Source]);
+foreach(var phase049 in new[]{"Start","Play","Power","Draw","End","Incapacitated"}){
+ var phaseEn049="<nobr><b>"+phase049.ToUpperInvariant()+" PHASE</b></nobr>";
+ token049["{"+phase049+"}"]=(phaseEn049,catalog.DisplayRules.Apply("Body Label","",phaseEn049)??phaseEn049);
+}
+token049["{Flip}"]=("<sprite name=\"Flip\" color=#FFFFFF>","<sprite name=\"Flip\" color=#FFFFFF>");
+foreach(var a049 in new[]{("Perform","演奏"),("Accompany","伴奏"),("Fabricate","制造"),("Exterminate","灭绝")}){
+ var en049="<nobr><sprite name=\""+a049.Item1+"\" color=#FFFFFF> <style=BoldItalic>"+a049.Item1.ToUpperInvariant()+"</style></nobr>";
+ token049["{"+a049.Item1+"Ability}"]=(en049,en049.Replace(">"+a049.Item1.ToUpperInvariant()+"<",">"+a049.Item2+"<"));
+}
+var h049="<sprite name=\"H\" color=#000000>";
+token049["{H}"]=(h049,h049);
+foreach(var n049 in new[]{1,2})foreach(var sign049 in new[]{"-","+"})
+ token049["{H "+sign049+" "+n049+"}"]=(h049+(sign049=="-"?" minus ":" plus ")+n049,h049+(sign049=="-"?"减":"加")+n049);
+string Expand049(string input049,bool zh049,string br049)=>System.Text.RegularExpressions.Regex.Replace(input049,@"\{[^{}]+\}",m049=>m049.Value=="{BR}"?br049:zh049?token049[m049.Value].Zh:token049[m049.Value].En);
+foreach(var entry049 in catalog.Cards)foreach(var br049 in entry049.Source.Contains("{BR}")?new[]{"\r\n","\n"}:new[]{"\r\n"}){
+ var en049=Expand049(entry049.Source,false,br049);
+ var zh049=Expand049(entry049.Target,true,br049);
+ zh049=catalog.DisplayRules.Apply("Body Label",entry049.Card,zh049)??zh049;
+ if(entry049.Card=="OmnitronCharacter" && zh049.StartsWith("全能智创生命值为0且为场上唯一装置牌时，英雄才能获胜。"))zh049="\n"+zh049;
+ var path049="Full Card Canvas/Full Card Panel/Card Parent/CardView "+entry049.Card+"-0 FullCardFront/Body Box/Body Label";
+ var actual049=native049.Apply(path049,"Body Label",entry049.Card,true,false,en049)??en049;
+ Check(actual049==zh049,"native-complete catalog "+entry049.Card+" / "+en049+" ACTUAL="+actual049+" EXPECTED="+zh049);
+}
+
+
+// Each active X definition gets changing native previews; zero must not be cached.
+foreach(var entry049 in catalog.Cards.Where(e049=>e049.Source.Contains("where X"))){
+ var en049=Expand049(entry049.Source,false,"\r\n");
+ var zh049=Expand049(entry049.Target,true,"\r\n");
+ int dot049=en049.IndexOf('.',en049.IndexOf("where X",StringComparison.Ordinal));
+ int stop049=zh049.IndexOf('。',zh049.IndexOf("X为",StringComparison.Ordinal));
+ foreach(var value049 in new[]{" (0)"," (9)"," (0)"})foreach(var blank049 in new[]{false,true}){
+  string open049=blank049?"<s>":"",close049=blank049?"</s>":"";
+  var original049=open049+en049.Insert(dot049,value049)+"\r\n"+close049;
+  var expected049=open049+zh049.Insert(stop049,value049)+"\r\n"+close049;
+  expected049=catalog.DisplayRules.Apply("Body Label",entry049.Card,expected049)??expected049;
+  var actual049=native049.Apply("Full Card Canvas/Full Card Panel/Card Parent/CardView "+entry049.Card+"-0 FullCardFront/Body Box/Body Label","Body Label",entry049.Card,true,false,original049);
+  Check(actual049==expected049,"native current value "+entry049.Card+value049+" blank="+blank049);
+  Check(native049.Apply("Full Card Canvas/Full Card Panel/Card Parent/CardView "+entry049.Card+"-0 FullCardFront/Body Box/Body Label","Body Label",entry049.Card,true,false,actual049!)==null,"idempotent current value "+entry049.Card);
+ }
+}
+
 Console.WriteLine("FINAL_RUNTIME_CHECKS "+count);

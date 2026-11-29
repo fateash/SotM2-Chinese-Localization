@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "reviewedFiles": {
-    "runtime/DynamicDisplayRules.cs": "f7367112530ed0b9cd8584dc16c0431377881e5e613d4cd8bda85af22c194006",
+    "runtime/DynamicDisplayRules.cs": "36a8b6bcb99ea5eb44899dce0c36a93f434868c6d9f1bc1148f8ec5d7828fb1e",
     "runtime/SurfaceProbeRules.cs": "b90856a8f40e3eda3a77ab0711edf9109fd04628f10a6e114a9c8f5db9dd8e66",
     "runtime/SurfaceProbe.cs": "b61b3f110f46cf08b9ad86d9c12ec434539e26ae4a64e189f6c121757977445f",
-    "runtime/Plugin.cs": "c0bc92d09b78cee672cd40d9ec51e1e1b929b62a0c393e48b14bfb6275c7b426",
+    "runtime/Plugin.cs": "feb4880479c7127a3dcdbcb8878debe58759e2612ab4bd34c7280133f6698fda",
     "runtime/DisplayRules.cs": "a2d9ce20b06781608cdd07b35eb364c7ea930f0d5934a7e8a124655d253ca6a4",
-    "probe/dynamic-pilot.json": "ea0878a0904ff0d058b7ecf52548555ba192c9b0cf631d8358d1c3b3d2fb1e4e",
-    "runtime/RenderedDisplayRules.cs": "70abaf65701868aa2183c57905508193756f4af52f9416fdd84f45df6416bd6b",
+    "probe/dynamic-pilot.json": "a7710715fc6e000623e539ec4a3fc3f9117cad7f1141f07b60463f6fb6d80e9e",
+    "runtime/RenderedDisplayRules.cs": "67e0232deb19b077448e26d44afbd80e7b4aebb71559d68b3189c3681de967b8",
     "runtime/EnvironmentTitleFont.cs": "6a83ff32aba9e014a85fa58f243e6872570fb907ec0132828e173da48fe78796",
     "runtime/VillainLogoRules.cs": "a60a35f1dc9ad9d6a77218c0a12b1e5433a3c6ace8377744a70fd4c0f6fb5dee",
     "runtime/VillainLogos.cs": "12083c91670eb495e7cf014ed2805d23e71e3d9b6b8895bf631062b0753cd030",
@@ -15,7 +15,7 @@
     "runtime/VillainDeckBackRules.cs": "ef1e774de577a5fddb580e822ae7460424d8be0da3455ebcbe7a261ea5a9adfc",
     "runtime/HeroArtwork.cs": "b52ad008dd51a3ece9a947bcc973b25ed3939c86158213a015d4c5df97b290bc",
     "runtime/HeroArtRules.cs": "0380ed49413e1001c0d6d65931f1ea7c4907336c6ec30f5dd7477a5dc3d9477f",
-    "runtime/Catalog.cs": "7d7ba85ee2368c3f5dd6ef81cd40f4dee312e0ce07dd70ee5214ede13d21d714",
+    "runtime/Catalog.cs": "0cecf938a569159c3ea9939b62a47d874148d4648d7eb778aeaafd97f83e211f",
     "tools/inventory.py": "e90b4d607b07f256f8758a3fd44164a6e68e98c6795b36763c15e3e86508481c"
   },
   "families": [
@@ -3520,18 +3520,18 @@
         },
         {
           "id": "022-divine-reject4",
-          "status": "excluded",
+          "status": "offline-covered",
           "view": "HUD",
           "heroState": "not-applicable",
           "layout": "shared",
-          "reason": "伤害量选择与剩余目标数分别核对；边界为合成契约，待实机。",
+          "reason": "0.1.49新增独立生命恢复量语法；旧伤害量反例现在由不同模板正确处理，仍不准译为伤害量。合成组合，未实测。",
           "case": {
             "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
             "objectName": "Hint Label",
             "cardId": "",
             "inCardView": false,
             "source": "<b>Divine Sacrifice:</b> Click a button to choose how much HP to regain.",
-            "expected": null
+            "expected": "<b>神圣献身:</b> 点击按钮选择要恢复的生命值数量。"
           }
         },
         {
@@ -88294,6 +88294,1505 @@
             "effectTooltip": true,
             "source": "Freedom Security Staff is immune to damage dealt by Hero target",
             "expected": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "native-display-0.1.49",
+      "templates": [
+        "hint.hero.most.play.consequences",
+        "hint.destroy.targets.upto.first",
+        "hint.regain.amount",
+        "hint.play.and.power"
+      ],
+      "contexts": [
+        {
+          "id": "lt006",
+          "status": "offline-covered",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.49原生显示后翻译：已观察原文与明确标注的合成组合，未实机验收。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "<b>Entropic Fungi:</b> Click the hero who is considered to have the most cards in play (will take damage and destroy cards).",
+            "expected": "<b>熵蚀菌群:</b> 点击视为场上牌最多的英雄（其将受到伤害并破坏牌）。"
+          }
+        },
+        {
+          "id": "lt008-1False",
+          "status": "offline-covered",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.49原生显示后翻译：已观察原文与明确标注的合成组合，未实机验收。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "Click up to 1 target to destroy it before other cards.",
+            "expected": "点击至多1个目标，使其先于其他牌被破坏。"
+          }
+        },
+        {
+          "id": "lt008-1True",
+          "status": "offline-covered",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.49原生显示后翻译：已观察原文与明确标注的合成组合，未实机验收。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "<b>Disrupt the Field:</b> Click up to 1 target to destroy it before other cards.",
+            "expected": "<b>地动山摇:</b> 点击至多1个目标，使其先于其他牌被破坏。"
+          }
+        },
+        {
+          "id": "lt008-4False",
+          "status": "offline-covered",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.49原生显示后翻译：已观察原文与明确标注的合成组合，未实机验收。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "Click up to 4 targets to destroy them before other cards.",
+            "expected": "点击至多4个目标，使其先于其他牌被破坏。"
+          }
+        },
+        {
+          "id": "lt008-4True",
+          "status": "offline-covered",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.49原生显示后翻译：已观察原文与明确标注的合成组合，未实机验收。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "<b>Disrupt the Field:</b> Click up to 4 targets to destroy them before other cards.",
+            "expected": "<b>地动山摇:</b> 点击至多4个目标，使其先于其他牌被破坏。"
+          }
+        },
+        {
+          "id": "lt008-12False",
+          "status": "offline-covered",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.49原生显示后翻译：已观察原文与明确标注的合成组合，未实机验收。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "Click up to 12 targets to destroy them before other cards.",
+            "expected": "点击至多12个目标，使其先于其他牌被破坏。"
+          }
+        },
+        {
+          "id": "lt008-12True",
+          "status": "offline-covered",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.49原生显示后翻译：已观察原文与明确标注的合成组合，未实机验收。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "<b>Disrupt the Field:</b> Click up to 12 targets to destroy them before other cards.",
+            "expected": "<b>地动山摇:</b> 点击至多12个目标，使其先于其他牌被破坏。"
+          }
+        },
+        {
+          "id": "lt008-negative",
+          "status": "excluded",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.49原生显示后翻译：已观察原文与明确标注的合成组合，未实机验收。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "Click up to 4 targets to destroy them after other cards.",
+            "expected": null
+          }
+        },
+        {
+          "id": "lt006-negative",
+          "status": "excluded",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.49原生显示后翻译：已观察原文与明确标注的合成组合，未实机验收。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "Click the hero who is considered to have the fewest cards in play (will take damage and destroy cards).",
+            "expected": null
+          }
+        },
+        {
+          "id": "preview-ConstructCataclysm-SmallCardFront-0-False",
+          "status": "offline-covered",
+          "view": "SmallCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.49原生显示后翻译：已观察原文与明确标注的合成组合，未实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView ConstructCataclysm-0 SmallCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "ConstructCataclysm",
+            "inCardView": true,
+            "source": "Destroy any number of Construct cards. Captain Cosmic either deals 1 target X irreducible energy damage, or deals up to X targets 3 energy damage each, where X is the number of Construct cards in your trash (0).\r\n",
+            "expected": "破坏任意数量的构造牌。宇宙队长对1个目标造成X点不可削减的能量伤害，或对至多X个目标各造成3点能量伤害，X为你的弃牌堆中的构造牌数量 (0)。\r\n"
+          }
+        },
+        {
+          "id": "preview-ConstructCataclysm-SmallCardFront-0-True",
+          "status": "offline-covered",
+          "view": "SmallCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.49原生显示后翻译：已观察原文与明确标注的合成组合，未实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView ConstructCataclysm-0 SmallCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "ConstructCataclysm",
+            "inCardView": true,
+            "source": "<s>Destroy any number of Construct cards. Captain Cosmic either deals 1 target X irreducible energy damage, or deals up to X targets 3 energy damage each, where X is the number of Construct cards in your trash (0).\r\n</s>",
+            "expected": "<s>破坏任意数量的构造牌。宇宙队长对1个目标造成X点不可削减的能量伤害，或对至多X个目标各造成3点能量伤害，X为你的弃牌堆中的构造牌数量 (0)。\r\n</s>"
+          }
+        },
+        {
+          "id": "preview-ConstructCataclysm-SmallCardFront-1-False",
+          "status": "offline-covered",
+          "view": "SmallCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.49原生显示后翻译：已观察原文与明确标注的合成组合，未实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView ConstructCataclysm-0 SmallCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "ConstructCataclysm",
+            "inCardView": true,
+            "source": "Destroy any number of Construct cards. Captain Cosmic either deals 1 target X irreducible energy damage, or deals up to X targets 3 energy damage each, where X is the number of Construct cards in your trash (7).\r\n",
+            "expected": "破坏任意数量的构造牌。宇宙队长对1个目标造成X点不可削减的能量伤害，或对至多X个目标各造成3点能量伤害，X为你的弃牌堆中的构造牌数量 (7)。\r\n"
+          }
+        },
+        {
+          "id": "preview-ConstructCataclysm-SmallCardFront-1-True",
+          "status": "offline-covered",
+          "view": "SmallCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.49原生显示后翻译：已观察原文与明确标注的合成组合，未实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView ConstructCataclysm-0 SmallCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "ConstructCataclysm",
+            "inCardView": true,
+            "source": "<s>Destroy any number of Construct cards. Captain Cosmic either deals 1 target X irreducible energy damage, or deals up to X targets 3 energy damage each, where X is the number of Construct cards in your trash (7).\r\n</s>",
+            "expected": "<s>破坏任意数量的构造牌。宇宙队长对1个目标造成X点不可削减的能量伤害，或对至多X个目标各造成3点能量伤害，X为你的弃牌堆中的构造牌数量 (7)。\r\n</s>"
+          }
+        },
+        {
+          "id": "preview-ConstructCataclysm-SmallCardFront-2-False",
+          "status": "offline-covered",
+          "view": "SmallCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.49原生显示后翻译：已观察原文与明确标注的合成组合，未实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView ConstructCataclysm-0 SmallCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "ConstructCataclysm",
+            "inCardView": true,
+            "source": "Destroy any number of Construct cards. Captain Cosmic either deals 1 target X irreducible energy damage, or deals up to X targets 3 energy damage each, where X is the number of Construct cards in your trash (123).\r\n",
+            "expected": "破坏任意数量的构造牌。宇宙队长对1个目标造成X点不可削减的能量伤害，或对至多X个目标各造成3点能量伤害，X为你的弃牌堆中的构造牌数量 (123)。\r\n"
+          }
+        },
+        {
+          "id": "preview-ConstructCataclysm-SmallCardFront-2-True",
+          "status": "offline-covered",
+          "view": "SmallCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.49原生显示后翻译：已观察原文与明确标注的合成组合，未实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView ConstructCataclysm-0 SmallCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "ConstructCataclysm",
+            "inCardView": true,
+            "source": "<s>Destroy any number of Construct cards. Captain Cosmic either deals 1 target X irreducible energy damage, or deals up to X targets 3 energy damage each, where X is the number of Construct cards in your trash (123).\r\n</s>",
+            "expected": "<s>破坏任意数量的构造牌。宇宙队长对1个目标造成X点不可削减的能量伤害，或对至多X个目标各造成3点能量伤害，X为你的弃牌堆中的构造牌数量 (123)。\r\n</s>"
+          }
+        },
+        {
+          "id": "preview-ConstructCataclysm-SmallCardFront-3-False",
+          "status": "offline-covered",
+          "view": "SmallCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.49原生显示后翻译：已观察原文与明确标注的合成组合，未实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView ConstructCataclysm-0 SmallCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "ConstructCataclysm",
+            "inCardView": true,
+            "source": "Destroy any number of Construct cards. Captain Cosmic either deals 1 target X irreducible energy damage, or deals up to X targets 3 energy damage each, where X is the number of Construct cards in your trash (<b>2</b>).\r\n",
+            "expected": "破坏任意数量的构造牌。宇宙队长对1个目标造成X点不可削减的能量伤害，或对至多X个目标各造成3点能量伤害，X为你的弃牌堆中的构造牌数量 (<b>2</b>)。\r\n"
+          }
+        },
+        {
+          "id": "preview-ConstructCataclysm-SmallCardFront-3-True",
+          "status": "offline-covered",
+          "view": "SmallCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.49原生显示后翻译：已观察原文与明确标注的合成组合，未实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView ConstructCataclysm-0 SmallCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "ConstructCataclysm",
+            "inCardView": true,
+            "source": "<s>Destroy any number of Construct cards. Captain Cosmic either deals 1 target X irreducible energy damage, or deals up to X targets 3 energy damage each, where X is the number of Construct cards in your trash (<b>2</b>).\r\n</s>",
+            "expected": "<s>破坏任意数量的构造牌。宇宙队长对1个目标造成X点不可削减的能量伤害，或对至多X个目标各造成3点能量伤害，X为你的弃牌堆中的构造牌数量 (<b>2</b>)。\r\n</s>"
+          }
+        },
+        {
+          "id": "preview-ConstructCataclysm-SmallCardFront-4-False",
+          "status": "offline-covered",
+          "view": "SmallCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.49原生显示后翻译：已观察原文与明确标注的合成组合，未实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView ConstructCataclysm-0 SmallCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "ConstructCataclysm",
+            "inCardView": true,
+            "source": "Destroy any number of Construct cards. Captain Cosmic either deals 1 target X irreducible energy damage, or deals up to X targets 3 energy damage each, where X is the number of Construct cards in your trash <b>(5)</b>.\r\n",
+            "expected": "破坏任意数量的构造牌。宇宙队长对1个目标造成X点不可削减的能量伤害，或对至多X个目标各造成3点能量伤害，X为你的弃牌堆中的构造牌数量 <b>(5)</b>。\r\n"
+          }
+        },
+        {
+          "id": "preview-ConstructCataclysm-SmallCardFront-4-True",
+          "status": "offline-covered",
+          "view": "SmallCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.49原生显示后翻译：已观察原文与明确标注的合成组合，未实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView ConstructCataclysm-0 SmallCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "ConstructCataclysm",
+            "inCardView": true,
+            "source": "<s>Destroy any number of Construct cards. Captain Cosmic either deals 1 target X irreducible energy damage, or deals up to X targets 3 energy damage each, where X is the number of Construct cards in your trash <b>(5)</b>.\r\n</s>",
+            "expected": "<s>破坏任意数量的构造牌。宇宙队长对1个目标造成X点不可削减的能量伤害，或对至多X个目标各造成3点能量伤害，X为你的弃牌堆中的构造牌数量 <b>(5)</b>。\r\n</s>"
+          }
+        },
+        {
+          "id": "preview-ConstructCataclysm-SmallCardFront-5-False",
+          "status": "offline-covered",
+          "view": "SmallCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.49原生显示后翻译：已观察原文与明确标注的合成组合，未实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView ConstructCataclysm-0 SmallCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "ConstructCataclysm",
+            "inCardView": true,
+            "source": "Destroy any number of Construct cards. Captain Cosmic either deals 1 target X irreducible energy damage, or deals up to X targets 3 energy damage each, where X is the number of Construct cards in your trash.\r\n",
+            "expected": "破坏任意数量的构造牌。宇宙队长对1个目标造成X点不可削减的能量伤害，或对至多X个目标各造成3点能量伤害，X为你的弃牌堆中的构造牌数量。\r\n"
+          }
+        },
+        {
+          "id": "preview-ConstructCataclysm-SmallCardFront-5-True",
+          "status": "offline-covered",
+          "view": "SmallCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.49原生显示后翻译：已观察原文与明确标注的合成组合，未实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView ConstructCataclysm-0 SmallCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "ConstructCataclysm",
+            "inCardView": true,
+            "source": "<s>Destroy any number of Construct cards. Captain Cosmic either deals 1 target X irreducible energy damage, or deals up to X targets 3 energy damage each, where X is the number of Construct cards in your trash.\r\n</s>",
+            "expected": "<s>破坏任意数量的构造牌。宇宙队长对1个目标造成X点不可削减的能量伤害，或对至多X个目标各造成3点能量伤害，X为你的弃牌堆中的构造牌数量。\r\n</s>"
+          }
+        },
+        {
+          "id": "preview-ConstructCataclysm-FullCardFront-0-False",
+          "status": "offline-covered",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.49原生显示后翻译：已观察原文与明确标注的合成组合，未实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView ConstructCataclysm-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "ConstructCataclysm",
+            "inCardView": true,
+            "source": "Destroy any number of Construct cards. Captain Cosmic either deals 1 target X irreducible energy damage, or deals up to X targets 3 energy damage each, where X is the number of Construct cards in your trash (0).\r\n",
+            "expected": "破坏任意数量的构造牌。宇宙队长对1个目标造成X点不可削减的能量伤害，或对至多X个目标各造成3点能量伤害，X为你的弃牌堆中的构造牌数量 (0)。\r\n"
+          }
+        },
+        {
+          "id": "preview-ConstructCataclysm-FullCardFront-0-True",
+          "status": "offline-covered",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.49原生显示后翻译：已观察原文与明确标注的合成组合，未实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView ConstructCataclysm-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "ConstructCataclysm",
+            "inCardView": true,
+            "source": "<s>Destroy any number of Construct cards. Captain Cosmic either deals 1 target X irreducible energy damage, or deals up to X targets 3 energy damage each, where X is the number of Construct cards in your trash (0).\r\n</s>",
+            "expected": "<s>破坏任意数量的构造牌。宇宙队长对1个目标造成X点不可削减的能量伤害，或对至多X个目标各造成3点能量伤害，X为你的弃牌堆中的构造牌数量 (0)。\r\n</s>"
+          }
+        },
+        {
+          "id": "preview-ConstructCataclysm-FullCardFront-1-False",
+          "status": "offline-covered",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.49原生显示后翻译：已观察原文与明确标注的合成组合，未实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView ConstructCataclysm-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "ConstructCataclysm",
+            "inCardView": true,
+            "source": "Destroy any number of Construct cards. Captain Cosmic either deals 1 target X irreducible energy damage, or deals up to X targets 3 energy damage each, where X is the number of Construct cards in your trash (7).\r\n",
+            "expected": "破坏任意数量的构造牌。宇宙队长对1个目标造成X点不可削减的能量伤害，或对至多X个目标各造成3点能量伤害，X为你的弃牌堆中的构造牌数量 (7)。\r\n"
+          }
+        },
+        {
+          "id": "preview-ConstructCataclysm-FullCardFront-1-True",
+          "status": "offline-covered",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.49原生显示后翻译：已观察原文与明确标注的合成组合，未实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView ConstructCataclysm-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "ConstructCataclysm",
+            "inCardView": true,
+            "source": "<s>Destroy any number of Construct cards. Captain Cosmic either deals 1 target X irreducible energy damage, or deals up to X targets 3 energy damage each, where X is the number of Construct cards in your trash (7).\r\n</s>",
+            "expected": "<s>破坏任意数量的构造牌。宇宙队长对1个目标造成X点不可削减的能量伤害，或对至多X个目标各造成3点能量伤害，X为你的弃牌堆中的构造牌数量 (7)。\r\n</s>"
+          }
+        },
+        {
+          "id": "preview-ConstructCataclysm-FullCardFront-2-False",
+          "status": "offline-covered",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.49原生显示后翻译：已观察原文与明确标注的合成组合，未实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView ConstructCataclysm-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "ConstructCataclysm",
+            "inCardView": true,
+            "source": "Destroy any number of Construct cards. Captain Cosmic either deals 1 target X irreducible energy damage, or deals up to X targets 3 energy damage each, where X is the number of Construct cards in your trash (123).\r\n",
+            "expected": "破坏任意数量的构造牌。宇宙队长对1个目标造成X点不可削减的能量伤害，或对至多X个目标各造成3点能量伤害，X为你的弃牌堆中的构造牌数量 (123)。\r\n"
+          }
+        },
+        {
+          "id": "preview-ConstructCataclysm-FullCardFront-2-True",
+          "status": "offline-covered",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.49原生显示后翻译：已观察原文与明确标注的合成组合，未实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView ConstructCataclysm-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "ConstructCataclysm",
+            "inCardView": true,
+            "source": "<s>Destroy any number of Construct cards. Captain Cosmic either deals 1 target X irreducible energy damage, or deals up to X targets 3 energy damage each, where X is the number of Construct cards in your trash (123).\r\n</s>",
+            "expected": "<s>破坏任意数量的构造牌。宇宙队长对1个目标造成X点不可削减的能量伤害，或对至多X个目标各造成3点能量伤害，X为你的弃牌堆中的构造牌数量 (123)。\r\n</s>"
+          }
+        },
+        {
+          "id": "preview-ConstructCataclysm-FullCardFront-3-False",
+          "status": "offline-covered",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.49原生显示后翻译：已观察原文与明确标注的合成组合，未实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView ConstructCataclysm-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "ConstructCataclysm",
+            "inCardView": true,
+            "source": "Destroy any number of Construct cards. Captain Cosmic either deals 1 target X irreducible energy damage, or deals up to X targets 3 energy damage each, where X is the number of Construct cards in your trash (<b>2</b>).\r\n",
+            "expected": "破坏任意数量的构造牌。宇宙队长对1个目标造成X点不可削减的能量伤害，或对至多X个目标各造成3点能量伤害，X为你的弃牌堆中的构造牌数量 (<b>2</b>)。\r\n"
+          }
+        },
+        {
+          "id": "preview-ConstructCataclysm-FullCardFront-3-True",
+          "status": "offline-covered",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.49原生显示后翻译：已观察原文与明确标注的合成组合，未实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView ConstructCataclysm-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "ConstructCataclysm",
+            "inCardView": true,
+            "source": "<s>Destroy any number of Construct cards. Captain Cosmic either deals 1 target X irreducible energy damage, or deals up to X targets 3 energy damage each, where X is the number of Construct cards in your trash (<b>2</b>).\r\n</s>",
+            "expected": "<s>破坏任意数量的构造牌。宇宙队长对1个目标造成X点不可削减的能量伤害，或对至多X个目标各造成3点能量伤害，X为你的弃牌堆中的构造牌数量 (<b>2</b>)。\r\n</s>"
+          }
+        },
+        {
+          "id": "preview-ConstructCataclysm-FullCardFront-4-False",
+          "status": "offline-covered",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.49原生显示后翻译：已观察原文与明确标注的合成组合，未实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView ConstructCataclysm-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "ConstructCataclysm",
+            "inCardView": true,
+            "source": "Destroy any number of Construct cards. Captain Cosmic either deals 1 target X irreducible energy damage, or deals up to X targets 3 energy damage each, where X is the number of Construct cards in your trash <b>(5)</b>.\r\n",
+            "expected": "破坏任意数量的构造牌。宇宙队长对1个目标造成X点不可削减的能量伤害，或对至多X个目标各造成3点能量伤害，X为你的弃牌堆中的构造牌数量 <b>(5)</b>。\r\n"
+          }
+        },
+        {
+          "id": "preview-ConstructCataclysm-FullCardFront-4-True",
+          "status": "offline-covered",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.49原生显示后翻译：已观察原文与明确标注的合成组合，未实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView ConstructCataclysm-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "ConstructCataclysm",
+            "inCardView": true,
+            "source": "<s>Destroy any number of Construct cards. Captain Cosmic either deals 1 target X irreducible energy damage, or deals up to X targets 3 energy damage each, where X is the number of Construct cards in your trash <b>(5)</b>.\r\n</s>",
+            "expected": "<s>破坏任意数量的构造牌。宇宙队长对1个目标造成X点不可削减的能量伤害，或对至多X个目标各造成3点能量伤害，X为你的弃牌堆中的构造牌数量 <b>(5)</b>。\r\n</s>"
+          }
+        },
+        {
+          "id": "preview-ConstructCataclysm-FullCardFront-5-False",
+          "status": "offline-covered",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.49原生显示后翻译：已观察原文与明确标注的合成组合，未实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView ConstructCataclysm-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "ConstructCataclysm",
+            "inCardView": true,
+            "source": "Destroy any number of Construct cards. Captain Cosmic either deals 1 target X irreducible energy damage, or deals up to X targets 3 energy damage each, where X is the number of Construct cards in your trash.\r\n",
+            "expected": "破坏任意数量的构造牌。宇宙队长对1个目标造成X点不可削减的能量伤害，或对至多X个目标各造成3点能量伤害，X为你的弃牌堆中的构造牌数量。\r\n"
+          }
+        },
+        {
+          "id": "preview-ConstructCataclysm-FullCardFront-5-True",
+          "status": "offline-covered",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.49原生显示后翻译：已观察原文与明确标注的合成组合，未实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView ConstructCataclysm-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "ConstructCataclysm",
+            "inCardView": true,
+            "source": "<s>Destroy any number of Construct cards. Captain Cosmic either deals 1 target X irreducible energy damage, or deals up to X targets 3 energy damage each, where X is the number of Construct cards in your trash.\r\n</s>",
+            "expected": "<s>破坏任意数量的构造牌。宇宙队长对1个目标造成X点不可削减的能量伤害，或对至多X个目标各造成3点能量伤害，X为你的弃牌堆中的构造牌数量。\r\n</s>"
+          }
+        },
+        {
+          "id": "preview-ConstructCataclysm-FullCardFront (Temporary)-0-False",
+          "status": "offline-covered",
+          "view": "FullCardFront (Temporary)",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.49原生显示后翻译：已观察原文与明确标注的合成组合，未实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView ConstructCataclysm-0 FullCardFront (Temporary)/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "ConstructCataclysm",
+            "inCardView": true,
+            "source": "Destroy any number of Construct cards. Captain Cosmic either deals 1 target X irreducible energy damage, or deals up to X targets 3 energy damage each, where X is the number of Construct cards in your trash (0).\r\n",
+            "expected": "破坏任意数量的构造牌。宇宙队长对1个目标造成X点不可削减的能量伤害，或对至多X个目标各造成3点能量伤害，X为你的弃牌堆中的构造牌数量 (0)。\r\n"
+          }
+        },
+        {
+          "id": "preview-ConstructCataclysm-FullCardFront (Temporary)-0-True",
+          "status": "offline-covered",
+          "view": "FullCardFront (Temporary)",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.49原生显示后翻译：已观察原文与明确标注的合成组合，未实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView ConstructCataclysm-0 FullCardFront (Temporary)/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "ConstructCataclysm",
+            "inCardView": true,
+            "source": "<s>Destroy any number of Construct cards. Captain Cosmic either deals 1 target X irreducible energy damage, or deals up to X targets 3 energy damage each, where X is the number of Construct cards in your trash (0).\r\n</s>",
+            "expected": "<s>破坏任意数量的构造牌。宇宙队长对1个目标造成X点不可削减的能量伤害，或对至多X个目标各造成3点能量伤害，X为你的弃牌堆中的构造牌数量 (0)。\r\n</s>"
+          }
+        },
+        {
+          "id": "preview-ConstructCataclysm-FullCardFront (Temporary)-1-False",
+          "status": "offline-covered",
+          "view": "FullCardFront (Temporary)",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.49原生显示后翻译：已观察原文与明确标注的合成组合，未实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView ConstructCataclysm-0 FullCardFront (Temporary)/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "ConstructCataclysm",
+            "inCardView": true,
+            "source": "Destroy any number of Construct cards. Captain Cosmic either deals 1 target X irreducible energy damage, or deals up to X targets 3 energy damage each, where X is the number of Construct cards in your trash (7).\r\n",
+            "expected": "破坏任意数量的构造牌。宇宙队长对1个目标造成X点不可削减的能量伤害，或对至多X个目标各造成3点能量伤害，X为你的弃牌堆中的构造牌数量 (7)。\r\n"
+          }
+        },
+        {
+          "id": "preview-ConstructCataclysm-FullCardFront (Temporary)-1-True",
+          "status": "offline-covered",
+          "view": "FullCardFront (Temporary)",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.49原生显示后翻译：已观察原文与明确标注的合成组合，未实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView ConstructCataclysm-0 FullCardFront (Temporary)/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "ConstructCataclysm",
+            "inCardView": true,
+            "source": "<s>Destroy any number of Construct cards. Captain Cosmic either deals 1 target X irreducible energy damage, or deals up to X targets 3 energy damage each, where X is the number of Construct cards in your trash (7).\r\n</s>",
+            "expected": "<s>破坏任意数量的构造牌。宇宙队长对1个目标造成X点不可削减的能量伤害，或对至多X个目标各造成3点能量伤害，X为你的弃牌堆中的构造牌数量 (7)。\r\n</s>"
+          }
+        },
+        {
+          "id": "preview-ConstructCataclysm-FullCardFront (Temporary)-2-False",
+          "status": "offline-covered",
+          "view": "FullCardFront (Temporary)",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.49原生显示后翻译：已观察原文与明确标注的合成组合，未实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView ConstructCataclysm-0 FullCardFront (Temporary)/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "ConstructCataclysm",
+            "inCardView": true,
+            "source": "Destroy any number of Construct cards. Captain Cosmic either deals 1 target X irreducible energy damage, or deals up to X targets 3 energy damage each, where X is the number of Construct cards in your trash (123).\r\n",
+            "expected": "破坏任意数量的构造牌。宇宙队长对1个目标造成X点不可削减的能量伤害，或对至多X个目标各造成3点能量伤害，X为你的弃牌堆中的构造牌数量 (123)。\r\n"
+          }
+        },
+        {
+          "id": "preview-ConstructCataclysm-FullCardFront (Temporary)-2-True",
+          "status": "offline-covered",
+          "view": "FullCardFront (Temporary)",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.49原生显示后翻译：已观察原文与明确标注的合成组合，未实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView ConstructCataclysm-0 FullCardFront (Temporary)/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "ConstructCataclysm",
+            "inCardView": true,
+            "source": "<s>Destroy any number of Construct cards. Captain Cosmic either deals 1 target X irreducible energy damage, or deals up to X targets 3 energy damage each, where X is the number of Construct cards in your trash (123).\r\n</s>",
+            "expected": "<s>破坏任意数量的构造牌。宇宙队长对1个目标造成X点不可削减的能量伤害，或对至多X个目标各造成3点能量伤害，X为你的弃牌堆中的构造牌数量 (123)。\r\n</s>"
+          }
+        },
+        {
+          "id": "preview-ConstructCataclysm-FullCardFront (Temporary)-3-False",
+          "status": "offline-covered",
+          "view": "FullCardFront (Temporary)",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.49原生显示后翻译：已观察原文与明确标注的合成组合，未实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView ConstructCataclysm-0 FullCardFront (Temporary)/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "ConstructCataclysm",
+            "inCardView": true,
+            "source": "Destroy any number of Construct cards. Captain Cosmic either deals 1 target X irreducible energy damage, or deals up to X targets 3 energy damage each, where X is the number of Construct cards in your trash (<b>2</b>).\r\n",
+            "expected": "破坏任意数量的构造牌。宇宙队长对1个目标造成X点不可削减的能量伤害，或对至多X个目标各造成3点能量伤害，X为你的弃牌堆中的构造牌数量 (<b>2</b>)。\r\n"
+          }
+        },
+        {
+          "id": "preview-ConstructCataclysm-FullCardFront (Temporary)-3-True",
+          "status": "offline-covered",
+          "view": "FullCardFront (Temporary)",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.49原生显示后翻译：已观察原文与明确标注的合成组合，未实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView ConstructCataclysm-0 FullCardFront (Temporary)/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "ConstructCataclysm",
+            "inCardView": true,
+            "source": "<s>Destroy any number of Construct cards. Captain Cosmic either deals 1 target X irreducible energy damage, or deals up to X targets 3 energy damage each, where X is the number of Construct cards in your trash (<b>2</b>).\r\n</s>",
+            "expected": "<s>破坏任意数量的构造牌。宇宙队长对1个目标造成X点不可削减的能量伤害，或对至多X个目标各造成3点能量伤害，X为你的弃牌堆中的构造牌数量 (<b>2</b>)。\r\n</s>"
+          }
+        },
+        {
+          "id": "preview-ConstructCataclysm-FullCardFront (Temporary)-4-False",
+          "status": "offline-covered",
+          "view": "FullCardFront (Temporary)",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.49原生显示后翻译：已观察原文与明确标注的合成组合，未实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView ConstructCataclysm-0 FullCardFront (Temporary)/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "ConstructCataclysm",
+            "inCardView": true,
+            "source": "Destroy any number of Construct cards. Captain Cosmic either deals 1 target X irreducible energy damage, or deals up to X targets 3 energy damage each, where X is the number of Construct cards in your trash <b>(5)</b>.\r\n",
+            "expected": "破坏任意数量的构造牌。宇宙队长对1个目标造成X点不可削减的能量伤害，或对至多X个目标各造成3点能量伤害，X为你的弃牌堆中的构造牌数量 <b>(5)</b>。\r\n"
+          }
+        },
+        {
+          "id": "preview-ConstructCataclysm-FullCardFront (Temporary)-4-True",
+          "status": "offline-covered",
+          "view": "FullCardFront (Temporary)",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.49原生显示后翻译：已观察原文与明确标注的合成组合，未实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView ConstructCataclysm-0 FullCardFront (Temporary)/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "ConstructCataclysm",
+            "inCardView": true,
+            "source": "<s>Destroy any number of Construct cards. Captain Cosmic either deals 1 target X irreducible energy damage, or deals up to X targets 3 energy damage each, where X is the number of Construct cards in your trash <b>(5)</b>.\r\n</s>",
+            "expected": "<s>破坏任意数量的构造牌。宇宙队长对1个目标造成X点不可削减的能量伤害，或对至多X个目标各造成3点能量伤害，X为你的弃牌堆中的构造牌数量 <b>(5)</b>。\r\n</s>"
+          }
+        },
+        {
+          "id": "preview-ConstructCataclysm-FullCardFront (Temporary)-5-False",
+          "status": "offline-covered",
+          "view": "FullCardFront (Temporary)",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.49原生显示后翻译：已观察原文与明确标注的合成组合，未实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView ConstructCataclysm-0 FullCardFront (Temporary)/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "ConstructCataclysm",
+            "inCardView": true,
+            "source": "Destroy any number of Construct cards. Captain Cosmic either deals 1 target X irreducible energy damage, or deals up to X targets 3 energy damage each, where X is the number of Construct cards in your trash.\r\n",
+            "expected": "破坏任意数量的构造牌。宇宙队长对1个目标造成X点不可削减的能量伤害，或对至多X个目标各造成3点能量伤害，X为你的弃牌堆中的构造牌数量。\r\n"
+          }
+        },
+        {
+          "id": "preview-ConstructCataclysm-FullCardFront (Temporary)-5-True",
+          "status": "offline-covered",
+          "view": "FullCardFront (Temporary)",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.49原生显示后翻译：已观察原文与明确标注的合成组合，未实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView ConstructCataclysm-0 FullCardFront (Temporary)/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "ConstructCataclysm",
+            "inCardView": true,
+            "source": "<s>Destroy any number of Construct cards. Captain Cosmic either deals 1 target X irreducible energy damage, or deals up to X targets 3 energy damage each, where X is the number of Construct cards in your trash.\r\n</s>",
+            "expected": "<s>破坏任意数量的构造牌。宇宙队长对1个目标造成X点不可削减的能量伤害，或对至多X个目标各造成3点能量伤害，X为你的弃牌堆中的构造牌数量。\r\n</s>"
+          }
+        },
+        {
+          "id": "wrong-card-ConstructCataclysm",
+          "status": "excluded",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.49原生显示后翻译：已观察原文与明确标注的合成组合，未实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView UnrelatedCard-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "UnrelatedCard",
+            "inCardView": true,
+            "source": "Destroy any number of Construct cards. Captain Cosmic either deals 1 target X irreducible energy damage, or deals up to X targets 3 energy damage each, where X is the number of Construct cards in your trash (7).",
+            "expected": null
+          }
+        },
+        {
+          "id": "wrong-role-ConstructCataclysm",
+          "status": "excluded",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.49原生显示后翻译：已观察原文与明确标注的合成组合，未实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView ConstructCataclysm-0 FullCardFront/Body Box/HP Label",
+            "objectName": "HP Label",
+            "cardId": "ConstructCataclysm",
+            "inCardView": true,
+            "source": "Destroy any number of Construct cards. Captain Cosmic either deals 1 target X irreducible energy damage, or deals up to X targets 3 energy damage each, where X is the number of Construct cards in your trash (7).",
+            "expected": null
+          }
+        },
+        {
+          "id": "unknown-value-ConstructCataclysm",
+          "status": "excluded",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.49原生显示后翻译：已观察原文与明确标注的合成组合，未实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView ConstructCataclysm-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "ConstructCataclysm",
+            "inCardView": true,
+            "source": "Destroy any number of Construct cards. Captain Cosmic either deals 1 target X irreducible energy damage, or deals up to X targets 3 energy damage each, where X is the number of Construct cards in your trash (unknown).",
+            "expected": null
+          }
+        },
+        {
+          "id": "changed-literal-ConstructCataclysm",
+          "status": "excluded",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.49原生显示后翻译：已观察原文与明确标注的合成组合，未实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView ConstructCataclysm-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "ConstructCataclysm",
+            "inCardView": true,
+            "source": "Destroy any number of Construct cards. Captain Cosmic either deals 1 target X irreducible energy damage, or deals up to X targets 99 energy damage each, where X is the number of Construct cards in your trash (7).",
+            "expected": null
+          }
+        },
+        {
+          "id": "preview-DivineSacrifice-SmallCardFront-0-False",
+          "status": "offline-covered",
+          "view": "SmallCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.49原生显示后翻译：已观察原文与明确标注的合成组合，未实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView DivineSacrifice-0 SmallCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "DivineSacrifice",
+            "inCardView": true,
+            "source": "Fanatic deals X targets 3 radiant damage each, where X is the amount of damage dealt to Fanatic this turn (0).\r\n",
+            "expected": "狂信对X个目标各造成3点光耀伤害，X为本回合狂信受到的伤害总量 (0)。\r\n"
+          }
+        },
+        {
+          "id": "preview-DivineSacrifice-SmallCardFront-0-True",
+          "status": "offline-covered",
+          "view": "SmallCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.49原生显示后翻译：已观察原文与明确标注的合成组合，未实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView DivineSacrifice-0 SmallCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "DivineSacrifice",
+            "inCardView": true,
+            "source": "<s>Fanatic deals X targets 3 radiant damage each, where X is the amount of damage dealt to Fanatic this turn (0).\r\n</s>",
+            "expected": "<s>狂信对X个目标各造成3点光耀伤害，X为本回合狂信受到的伤害总量 (0)。\r\n</s>"
+          }
+        },
+        {
+          "id": "preview-DivineSacrifice-SmallCardFront-1-False",
+          "status": "offline-covered",
+          "view": "SmallCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.49原生显示后翻译：已观察原文与明确标注的合成组合，未实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView DivineSacrifice-0 SmallCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "DivineSacrifice",
+            "inCardView": true,
+            "source": "Fanatic deals X targets 3 radiant damage each, where X is the amount of damage dealt to Fanatic this turn (7).\r\n",
+            "expected": "狂信对X个目标各造成3点光耀伤害，X为本回合狂信受到的伤害总量 (7)。\r\n"
+          }
+        },
+        {
+          "id": "preview-DivineSacrifice-SmallCardFront-1-True",
+          "status": "offline-covered",
+          "view": "SmallCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.49原生显示后翻译：已观察原文与明确标注的合成组合，未实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView DivineSacrifice-0 SmallCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "DivineSacrifice",
+            "inCardView": true,
+            "source": "<s>Fanatic deals X targets 3 radiant damage each, where X is the amount of damage dealt to Fanatic this turn (7).\r\n</s>",
+            "expected": "<s>狂信对X个目标各造成3点光耀伤害，X为本回合狂信受到的伤害总量 (7)。\r\n</s>"
+          }
+        },
+        {
+          "id": "preview-DivineSacrifice-SmallCardFront-2-False",
+          "status": "offline-covered",
+          "view": "SmallCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.49原生显示后翻译：已观察原文与明确标注的合成组合，未实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView DivineSacrifice-0 SmallCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "DivineSacrifice",
+            "inCardView": true,
+            "source": "Fanatic deals X targets 3 radiant damage each, where X is the amount of damage dealt to Fanatic this turn (123).\r\n",
+            "expected": "狂信对X个目标各造成3点光耀伤害，X为本回合狂信受到的伤害总量 (123)。\r\n"
+          }
+        },
+        {
+          "id": "preview-DivineSacrifice-SmallCardFront-2-True",
+          "status": "offline-covered",
+          "view": "SmallCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.49原生显示后翻译：已观察原文与明确标注的合成组合，未实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView DivineSacrifice-0 SmallCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "DivineSacrifice",
+            "inCardView": true,
+            "source": "<s>Fanatic deals X targets 3 radiant damage each, where X is the amount of damage dealt to Fanatic this turn (123).\r\n</s>",
+            "expected": "<s>狂信对X个目标各造成3点光耀伤害，X为本回合狂信受到的伤害总量 (123)。\r\n</s>"
+          }
+        },
+        {
+          "id": "preview-DivineSacrifice-SmallCardFront-3-False",
+          "status": "offline-covered",
+          "view": "SmallCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.49原生显示后翻译：已观察原文与明确标注的合成组合，未实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView DivineSacrifice-0 SmallCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "DivineSacrifice",
+            "inCardView": true,
+            "source": "Fanatic deals X targets 3 radiant damage each, where X is the amount of damage dealt to Fanatic this turn (<b>2</b>).\r\n",
+            "expected": "狂信对X个目标各造成3点光耀伤害，X为本回合狂信受到的伤害总量 (<b>2</b>)。\r\n"
+          }
+        },
+        {
+          "id": "preview-DivineSacrifice-SmallCardFront-3-True",
+          "status": "offline-covered",
+          "view": "SmallCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.49原生显示后翻译：已观察原文与明确标注的合成组合，未实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView DivineSacrifice-0 SmallCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "DivineSacrifice",
+            "inCardView": true,
+            "source": "<s>Fanatic deals X targets 3 radiant damage each, where X is the amount of damage dealt to Fanatic this turn (<b>2</b>).\r\n</s>",
+            "expected": "<s>狂信对X个目标各造成3点光耀伤害，X为本回合狂信受到的伤害总量 (<b>2</b>)。\r\n</s>"
+          }
+        },
+        {
+          "id": "preview-DivineSacrifice-SmallCardFront-4-False",
+          "status": "offline-covered",
+          "view": "SmallCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.49原生显示后翻译：已观察原文与明确标注的合成组合，未实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView DivineSacrifice-0 SmallCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "DivineSacrifice",
+            "inCardView": true,
+            "source": "Fanatic deals X targets 3 radiant damage each, where X is the amount of damage dealt to Fanatic this turn <b>(5)</b>.\r\n",
+            "expected": "狂信对X个目标各造成3点光耀伤害，X为本回合狂信受到的伤害总量 <b>(5)</b>。\r\n"
+          }
+        },
+        {
+          "id": "preview-DivineSacrifice-SmallCardFront-4-True",
+          "status": "offline-covered",
+          "view": "SmallCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.49原生显示后翻译：已观察原文与明确标注的合成组合，未实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView DivineSacrifice-0 SmallCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "DivineSacrifice",
+            "inCardView": true,
+            "source": "<s>Fanatic deals X targets 3 radiant damage each, where X is the amount of damage dealt to Fanatic this turn <b>(5)</b>.\r\n</s>",
+            "expected": "<s>狂信对X个目标各造成3点光耀伤害，X为本回合狂信受到的伤害总量 <b>(5)</b>。\r\n</s>"
+          }
+        },
+        {
+          "id": "preview-DivineSacrifice-SmallCardFront-5-False",
+          "status": "offline-covered",
+          "view": "SmallCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.49原生显示后翻译：已观察原文与明确标注的合成组合，未实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView DivineSacrifice-0 SmallCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "DivineSacrifice",
+            "inCardView": true,
+            "source": "Fanatic deals X targets 3 radiant damage each, where X is the amount of damage dealt to Fanatic this turn.\r\n",
+            "expected": "狂信对X个目标各造成3点光耀伤害，X为本回合狂信受到的伤害总量。\r\n"
+          }
+        },
+        {
+          "id": "preview-DivineSacrifice-SmallCardFront-5-True",
+          "status": "offline-covered",
+          "view": "SmallCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.49原生显示后翻译：已观察原文与明确标注的合成组合，未实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView DivineSacrifice-0 SmallCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "DivineSacrifice",
+            "inCardView": true,
+            "source": "<s>Fanatic deals X targets 3 radiant damage each, where X is the amount of damage dealt to Fanatic this turn.\r\n</s>",
+            "expected": "<s>狂信对X个目标各造成3点光耀伤害，X为本回合狂信受到的伤害总量。\r\n</s>"
+          }
+        },
+        {
+          "id": "preview-DivineSacrifice-FullCardFront-0-False",
+          "status": "offline-covered",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.49原生显示后翻译：已观察原文与明确标注的合成组合，未实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView DivineSacrifice-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "DivineSacrifice",
+            "inCardView": true,
+            "source": "Fanatic deals X targets 3 radiant damage each, where X is the amount of damage dealt to Fanatic this turn (0).\r\n",
+            "expected": "狂信对X个目标各造成3点光耀伤害，X为本回合狂信受到的伤害总量 (0)。\r\n"
+          }
+        },
+        {
+          "id": "preview-DivineSacrifice-FullCardFront-0-True",
+          "status": "offline-covered",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.49原生显示后翻译：已观察原文与明确标注的合成组合，未实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView DivineSacrifice-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "DivineSacrifice",
+            "inCardView": true,
+            "source": "<s>Fanatic deals X targets 3 radiant damage each, where X is the amount of damage dealt to Fanatic this turn (0).\r\n</s>",
+            "expected": "<s>狂信对X个目标各造成3点光耀伤害，X为本回合狂信受到的伤害总量 (0)。\r\n</s>"
+          }
+        },
+        {
+          "id": "preview-DivineSacrifice-FullCardFront-1-False",
+          "status": "offline-covered",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.49原生显示后翻译：已观察原文与明确标注的合成组合，未实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView DivineSacrifice-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "DivineSacrifice",
+            "inCardView": true,
+            "source": "Fanatic deals X targets 3 radiant damage each, where X is the amount of damage dealt to Fanatic this turn (7).\r\n",
+            "expected": "狂信对X个目标各造成3点光耀伤害，X为本回合狂信受到的伤害总量 (7)。\r\n"
+          }
+        },
+        {
+          "id": "preview-DivineSacrifice-FullCardFront-1-True",
+          "status": "offline-covered",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.49原生显示后翻译：已观察原文与明确标注的合成组合，未实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView DivineSacrifice-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "DivineSacrifice",
+            "inCardView": true,
+            "source": "<s>Fanatic deals X targets 3 radiant damage each, where X is the amount of damage dealt to Fanatic this turn (7).\r\n</s>",
+            "expected": "<s>狂信对X个目标各造成3点光耀伤害，X为本回合狂信受到的伤害总量 (7)。\r\n</s>"
+          }
+        },
+        {
+          "id": "preview-DivineSacrifice-FullCardFront-2-False",
+          "status": "offline-covered",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.49原生显示后翻译：已观察原文与明确标注的合成组合，未实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView DivineSacrifice-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "DivineSacrifice",
+            "inCardView": true,
+            "source": "Fanatic deals X targets 3 radiant damage each, where X is the amount of damage dealt to Fanatic this turn (123).\r\n",
+            "expected": "狂信对X个目标各造成3点光耀伤害，X为本回合狂信受到的伤害总量 (123)。\r\n"
+          }
+        },
+        {
+          "id": "preview-DivineSacrifice-FullCardFront-2-True",
+          "status": "offline-covered",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.49原生显示后翻译：已观察原文与明确标注的合成组合，未实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView DivineSacrifice-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "DivineSacrifice",
+            "inCardView": true,
+            "source": "<s>Fanatic deals X targets 3 radiant damage each, where X is the amount of damage dealt to Fanatic this turn (123).\r\n</s>",
+            "expected": "<s>狂信对X个目标各造成3点光耀伤害，X为本回合狂信受到的伤害总量 (123)。\r\n</s>"
+          }
+        },
+        {
+          "id": "preview-DivineSacrifice-FullCardFront-3-False",
+          "status": "offline-covered",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.49原生显示后翻译：已观察原文与明确标注的合成组合，未实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView DivineSacrifice-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "DivineSacrifice",
+            "inCardView": true,
+            "source": "Fanatic deals X targets 3 radiant damage each, where X is the amount of damage dealt to Fanatic this turn (<b>2</b>).\r\n",
+            "expected": "狂信对X个目标各造成3点光耀伤害，X为本回合狂信受到的伤害总量 (<b>2</b>)。\r\n"
+          }
+        },
+        {
+          "id": "preview-DivineSacrifice-FullCardFront-3-True",
+          "status": "offline-covered",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.49原生显示后翻译：已观察原文与明确标注的合成组合，未实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView DivineSacrifice-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "DivineSacrifice",
+            "inCardView": true,
+            "source": "<s>Fanatic deals X targets 3 radiant damage each, where X is the amount of damage dealt to Fanatic this turn (<b>2</b>).\r\n</s>",
+            "expected": "<s>狂信对X个目标各造成3点光耀伤害，X为本回合狂信受到的伤害总量 (<b>2</b>)。\r\n</s>"
+          }
+        },
+        {
+          "id": "preview-DivineSacrifice-FullCardFront-4-False",
+          "status": "offline-covered",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.49原生显示后翻译：已观察原文与明确标注的合成组合，未实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView DivineSacrifice-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "DivineSacrifice",
+            "inCardView": true,
+            "source": "Fanatic deals X targets 3 radiant damage each, where X is the amount of damage dealt to Fanatic this turn <b>(5)</b>.\r\n",
+            "expected": "狂信对X个目标各造成3点光耀伤害，X为本回合狂信受到的伤害总量 <b>(5)</b>。\r\n"
+          }
+        },
+        {
+          "id": "preview-DivineSacrifice-FullCardFront-4-True",
+          "status": "offline-covered",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.49原生显示后翻译：已观察原文与明确标注的合成组合，未实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView DivineSacrifice-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "DivineSacrifice",
+            "inCardView": true,
+            "source": "<s>Fanatic deals X targets 3 radiant damage each, where X is the amount of damage dealt to Fanatic this turn <b>(5)</b>.\r\n</s>",
+            "expected": "<s>狂信对X个目标各造成3点光耀伤害，X为本回合狂信受到的伤害总量 <b>(5)</b>。\r\n</s>"
+          }
+        },
+        {
+          "id": "preview-DivineSacrifice-FullCardFront-5-False",
+          "status": "offline-covered",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.49原生显示后翻译：已观察原文与明确标注的合成组合，未实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView DivineSacrifice-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "DivineSacrifice",
+            "inCardView": true,
+            "source": "Fanatic deals X targets 3 radiant damage each, where X is the amount of damage dealt to Fanatic this turn.\r\n",
+            "expected": "狂信对X个目标各造成3点光耀伤害，X为本回合狂信受到的伤害总量。\r\n"
+          }
+        },
+        {
+          "id": "preview-DivineSacrifice-FullCardFront-5-True",
+          "status": "offline-covered",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.49原生显示后翻译：已观察原文与明确标注的合成组合，未实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView DivineSacrifice-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "DivineSacrifice",
+            "inCardView": true,
+            "source": "<s>Fanatic deals X targets 3 radiant damage each, where X is the amount of damage dealt to Fanatic this turn.\r\n</s>",
+            "expected": "<s>狂信对X个目标各造成3点光耀伤害，X为本回合狂信受到的伤害总量。\r\n</s>"
+          }
+        },
+        {
+          "id": "preview-DivineSacrifice-FullCardFront (Temporary)-0-False",
+          "status": "offline-covered",
+          "view": "FullCardFront (Temporary)",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.49原生显示后翻译：已观察原文与明确标注的合成组合，未实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView DivineSacrifice-0 FullCardFront (Temporary)/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "DivineSacrifice",
+            "inCardView": true,
+            "source": "Fanatic deals X targets 3 radiant damage each, where X is the amount of damage dealt to Fanatic this turn (0).\r\n",
+            "expected": "狂信对X个目标各造成3点光耀伤害，X为本回合狂信受到的伤害总量 (0)。\r\n"
+          }
+        },
+        {
+          "id": "preview-DivineSacrifice-FullCardFront (Temporary)-0-True",
+          "status": "offline-covered",
+          "view": "FullCardFront (Temporary)",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.49原生显示后翻译：已观察原文与明确标注的合成组合，未实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView DivineSacrifice-0 FullCardFront (Temporary)/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "DivineSacrifice",
+            "inCardView": true,
+            "source": "<s>Fanatic deals X targets 3 radiant damage each, where X is the amount of damage dealt to Fanatic this turn (0).\r\n</s>",
+            "expected": "<s>狂信对X个目标各造成3点光耀伤害，X为本回合狂信受到的伤害总量 (0)。\r\n</s>"
+          }
+        },
+        {
+          "id": "preview-DivineSacrifice-FullCardFront (Temporary)-1-False",
+          "status": "offline-covered",
+          "view": "FullCardFront (Temporary)",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.49原生显示后翻译：已观察原文与明确标注的合成组合，未实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView DivineSacrifice-0 FullCardFront (Temporary)/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "DivineSacrifice",
+            "inCardView": true,
+            "source": "Fanatic deals X targets 3 radiant damage each, where X is the amount of damage dealt to Fanatic this turn (7).\r\n",
+            "expected": "狂信对X个目标各造成3点光耀伤害，X为本回合狂信受到的伤害总量 (7)。\r\n"
+          }
+        },
+        {
+          "id": "preview-DivineSacrifice-FullCardFront (Temporary)-1-True",
+          "status": "offline-covered",
+          "view": "FullCardFront (Temporary)",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.49原生显示后翻译：已观察原文与明确标注的合成组合，未实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView DivineSacrifice-0 FullCardFront (Temporary)/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "DivineSacrifice",
+            "inCardView": true,
+            "source": "<s>Fanatic deals X targets 3 radiant damage each, where X is the amount of damage dealt to Fanatic this turn (7).\r\n</s>",
+            "expected": "<s>狂信对X个目标各造成3点光耀伤害，X为本回合狂信受到的伤害总量 (7)。\r\n</s>"
+          }
+        },
+        {
+          "id": "preview-DivineSacrifice-FullCardFront (Temporary)-2-False",
+          "status": "offline-covered",
+          "view": "FullCardFront (Temporary)",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.49原生显示后翻译：已观察原文与明确标注的合成组合，未实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView DivineSacrifice-0 FullCardFront (Temporary)/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "DivineSacrifice",
+            "inCardView": true,
+            "source": "Fanatic deals X targets 3 radiant damage each, where X is the amount of damage dealt to Fanatic this turn (123).\r\n",
+            "expected": "狂信对X个目标各造成3点光耀伤害，X为本回合狂信受到的伤害总量 (123)。\r\n"
+          }
+        },
+        {
+          "id": "preview-DivineSacrifice-FullCardFront (Temporary)-2-True",
+          "status": "offline-covered",
+          "view": "FullCardFront (Temporary)",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.49原生显示后翻译：已观察原文与明确标注的合成组合，未实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView DivineSacrifice-0 FullCardFront (Temporary)/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "DivineSacrifice",
+            "inCardView": true,
+            "source": "<s>Fanatic deals X targets 3 radiant damage each, where X is the amount of damage dealt to Fanatic this turn (123).\r\n</s>",
+            "expected": "<s>狂信对X个目标各造成3点光耀伤害，X为本回合狂信受到的伤害总量 (123)。\r\n</s>"
+          }
+        },
+        {
+          "id": "preview-DivineSacrifice-FullCardFront (Temporary)-3-False",
+          "status": "offline-covered",
+          "view": "FullCardFront (Temporary)",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.49原生显示后翻译：已观察原文与明确标注的合成组合，未实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView DivineSacrifice-0 FullCardFront (Temporary)/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "DivineSacrifice",
+            "inCardView": true,
+            "source": "Fanatic deals X targets 3 radiant damage each, where X is the amount of damage dealt to Fanatic this turn (<b>2</b>).\r\n",
+            "expected": "狂信对X个目标各造成3点光耀伤害，X为本回合狂信受到的伤害总量 (<b>2</b>)。\r\n"
+          }
+        },
+        {
+          "id": "preview-DivineSacrifice-FullCardFront (Temporary)-3-True",
+          "status": "offline-covered",
+          "view": "FullCardFront (Temporary)",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.49原生显示后翻译：已观察原文与明确标注的合成组合，未实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView DivineSacrifice-0 FullCardFront (Temporary)/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "DivineSacrifice",
+            "inCardView": true,
+            "source": "<s>Fanatic deals X targets 3 radiant damage each, where X is the amount of damage dealt to Fanatic this turn (<b>2</b>).\r\n</s>",
+            "expected": "<s>狂信对X个目标各造成3点光耀伤害，X为本回合狂信受到的伤害总量 (<b>2</b>)。\r\n</s>"
+          }
+        },
+        {
+          "id": "preview-DivineSacrifice-FullCardFront (Temporary)-4-False",
+          "status": "offline-covered",
+          "view": "FullCardFront (Temporary)",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.49原生显示后翻译：已观察原文与明确标注的合成组合，未实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView DivineSacrifice-0 FullCardFront (Temporary)/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "DivineSacrifice",
+            "inCardView": true,
+            "source": "Fanatic deals X targets 3 radiant damage each, where X is the amount of damage dealt to Fanatic this turn <b>(5)</b>.\r\n",
+            "expected": "狂信对X个目标各造成3点光耀伤害，X为本回合狂信受到的伤害总量 <b>(5)</b>。\r\n"
+          }
+        },
+        {
+          "id": "preview-DivineSacrifice-FullCardFront (Temporary)-4-True",
+          "status": "offline-covered",
+          "view": "FullCardFront (Temporary)",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.49原生显示后翻译：已观察原文与明确标注的合成组合，未实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView DivineSacrifice-0 FullCardFront (Temporary)/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "DivineSacrifice",
+            "inCardView": true,
+            "source": "<s>Fanatic deals X targets 3 radiant damage each, where X is the amount of damage dealt to Fanatic this turn <b>(5)</b>.\r\n</s>",
+            "expected": "<s>狂信对X个目标各造成3点光耀伤害，X为本回合狂信受到的伤害总量 <b>(5)</b>。\r\n</s>"
+          }
+        },
+        {
+          "id": "preview-DivineSacrifice-FullCardFront (Temporary)-5-False",
+          "status": "offline-covered",
+          "view": "FullCardFront (Temporary)",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.49原生显示后翻译：已观察原文与明确标注的合成组合，未实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView DivineSacrifice-0 FullCardFront (Temporary)/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "DivineSacrifice",
+            "inCardView": true,
+            "source": "Fanatic deals X targets 3 radiant damage each, where X is the amount of damage dealt to Fanatic this turn.\r\n",
+            "expected": "狂信对X个目标各造成3点光耀伤害，X为本回合狂信受到的伤害总量。\r\n"
+          }
+        },
+        {
+          "id": "preview-DivineSacrifice-FullCardFront (Temporary)-5-True",
+          "status": "offline-covered",
+          "view": "FullCardFront (Temporary)",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.49原生显示后翻译：已观察原文与明确标注的合成组合，未实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView DivineSacrifice-0 FullCardFront (Temporary)/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "DivineSacrifice",
+            "inCardView": true,
+            "source": "<s>Fanatic deals X targets 3 radiant damage each, where X is the amount of damage dealt to Fanatic this turn.\r\n</s>",
+            "expected": "<s>狂信对X个目标各造成3点光耀伤害，X为本回合狂信受到的伤害总量。\r\n</s>"
+          }
+        },
+        {
+          "id": "wrong-card-DivineSacrifice",
+          "status": "excluded",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.49原生显示后翻译：已观察原文与明确标注的合成组合，未实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView UnrelatedCard-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "UnrelatedCard",
+            "inCardView": true,
+            "source": "Fanatic deals X targets 3 radiant damage each, where X is the amount of damage dealt to Fanatic this turn (7).",
+            "expected": null
+          }
+        },
+        {
+          "id": "wrong-role-DivineSacrifice",
+          "status": "excluded",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.49原生显示后翻译：已观察原文与明确标注的合成组合，未实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView DivineSacrifice-0 FullCardFront/Body Box/HP Label",
+            "objectName": "HP Label",
+            "cardId": "DivineSacrifice",
+            "inCardView": true,
+            "source": "Fanatic deals X targets 3 radiant damage each, where X is the amount of damage dealt to Fanatic this turn (7).",
+            "expected": null
+          }
+        },
+        {
+          "id": "unknown-value-DivineSacrifice",
+          "status": "excluded",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.49原生显示后翻译：已观察原文与明确标注的合成组合，未实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView DivineSacrifice-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "DivineSacrifice",
+            "inCardView": true,
+            "source": "Fanatic deals X targets 3 radiant damage each, where X is the amount of damage dealt to Fanatic this turn (unknown).",
+            "expected": null
+          }
+        },
+        {
+          "id": "changed-literal-DivineSacrifice",
+          "status": "excluded",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.49原生显示后翻译：已观察原文与明确标注的合成组合，未实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView DivineSacrifice-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "DivineSacrifice",
+            "inCardView": true,
+            "source": "Fanatic deals X targets 99 radiant damage each, where X is the amount of damage dealt to Fanatic this turn (7).",
+            "expected": null
+          }
+        },
+        {
+          "id": "lt007",
+          "status": "offline-covered",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.49原生显示后翻译：已观察原文与明确标注的合成组合，未实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView LivingRockslide-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "LivingRockslide",
+            "inCardView": true,
+            "source": "<s>此牌被破坏时，Akash'Bhuta对自身造成10点固定能量伤害。\r\n</s>",
+            "expected": "<s>此牌被破坏时，阿卡什怖妲对自身造成10点固定能量伤害。\r\n</s>"
+          }
+        },
+        {
+          "id": "lt007-native",
+          "status": "offline-covered",
+          "view": "FullCardFront",
+          "heroState": "not-applicable",
+          "layout": "semantic-component",
+          "reason": "0.1.49原生显示后翻译：已观察原文与明确标注的合成组合，未实机验收。",
+          "case": {
+            "path": "Full Card Canvas/Full Card Panel/Card Parent/CardView LivingRockslide-0 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "LivingRockslide",
+            "inCardView": true,
+            "source": "<s>When this card is destroyed, Akash'Bhuta deals herself 10 fixed energy damage.\r\n</s>",
+            "expected": "<s>此牌被破坏时，阿卡什怖妲对自身造成10点固定能量伤害。\r\n</s>"
+          }
+        },
+        {
+          "id": "lt010-regain",
+          "status": "offline-covered",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "新收集日志中的完整提示，待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "<b>Rosary of the Mysteries:</b> Click a button to choose how much HP to regain.",
+            "expected": "<b>奥迹念珠:</b> 点击按钮选择要恢复的生命值数量。"
+          }
+        },
+        {
+          "id": "lt010-play-power",
+          "status": "offline-covered",
+          "view": "HUD",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "新收集日志中的完整提示，待实机复验。",
+          "case": {
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "source": "Click a card to play it. Click a power to use it.",
+            "expected": "点击一张牌以打出。点击一个异能以使用。"
           }
         }
       ]

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "0.1.47",
+  "version": "0.1.49",
   "policy": "按功能与代表场景验收；所有离线组合仍必须通过，未知拼接与独立特殊结算另列。",
   "groups": [
     {
@@ -1529,6 +1529,59 @@
           "id": "source-immunity-environment",
           "check": "环境目标造成的伤害免疫：卡面效果悬浮提示",
           "passCriteria": "目标名称、来源限定与粗体正确；大图与缩略图分别记录；不改变伤害结算",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "id": "native-display-0.1.49",
+      "kind": "live-functional",
+      "purpose": "正文显示与原生规则隔离、动态数值及本轮漏译复验",
+      "families": [
+        "native-display-0.1.49"
+      ],
+      "inventoryKeys": [],
+      "representativeCases": [
+        {
+          "family": "native-display-0.1.49",
+          "id": "lt006"
+        },
+        {
+          "family": "native-display-0.1.49",
+          "id": "lt008-4True"
+        },
+        {
+          "family": "native-display-0.1.49",
+          "id": "lt007-native"
+        },
+        {
+          "family": "native-display-0.1.49",
+          "id": "preview-ConstructCataclysm-FullCardFront-0-False"
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "rt001",
+          "check": "新局空白来源与目标离场／再入场",
+          "passCriteria": "音波抑制器环境牌与严酷责罚活体岩崩分开复验：合法期限内仍为空白，来源／目标离场按原生规则恢复，阶段与破坏结算正常；旧存档另作对照",
+          "status": "pending"
+        },
+        {
+          "id": "lt009",
+          "check": "卡面当前值0、非0及随条件刷新",
+          "passCriteria": "构造灾变与神圣献身括号显示与原版同状态一致；手牌、大图、悬浮；至少一个其他英雄／反派／环境候选",
+          "status": "pending"
+        },
+        {
+          "id": "lt007",
+          "check": "空白状态卡面名称与删除线",
+          "passCriteria": "专名中文且原生删除线保留；恢复后删除线消失",
+          "status": "pending"
+        },
+        {
+          "id": "lt006-lt008",
+          "check": "熵蚀菌群、地动山摇提示",
+          "passCriteria": "完整翻译，保留后果、目标数上限及优先顺序，点击结算正常",
           "status": "pending"
         }
       ]

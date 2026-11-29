@@ -13,6 +13,26 @@ public sealed class RenderedDisplayRules {
  static readonly Regex Token=new(@"\{[^{}]+\}",RegexOptions.CultureInvariant);
  const string HeroSprite="<sprite name=\"H\" color=#000000>";
  const string HeroSpritePattern="<sprite name=\"H\" color=#(?:000000|FFFFFF)>";
+ // Only catalog-authored whole lines inside a bound card body are eligible.
+ // Strikethrough is native state decoration; retain it on both languages.
+ const string LineStart=@"(?<prefix>(?:\A|\r\n|\n|\r|\\r\\n|\\n|\\r|<style=PowerBody>|<style=ReactionBody>|<b><i>Setup</i></b>: )(?:<s>)?)";
+ const string LineEnd=@"(?=\r|\n|\\r|\\n|</style>|</s>|\z)";
+ const string PreviewMarker="\uE000";
+ // The engine supplies these values. Never evaluate X, read counters, or cache a value.
+ const string PreviewPattern=@"(?<live> (?:\([+−-]?[0-9]{1,6}\)|\(<b>[+−-]?[0-9]{1,6}</b>\)|<b>\([+−-]?[0-9]{1,6}\)</b>))?";
+ static (Regex Pattern,string Target) RenderedRule(string source,string target){
+  int where=source.IndexOf("where X",StringComparison.Ordinal);
+  int end=where<0?-1:source.IndexOf('.',where);
+  int zh=target.IndexOf("X为",StringComparison.Ordinal);
+  int zhEnd=zh<0?-1:target.IndexOf('。',zh);
+  string pattern=HeroSpriteLinePattern(source);
+  if(end>=0 && zhEnd>=0){
+   // Bind the optional preview to the exact X definition, including any following sentence.
+   pattern=HeroSpriteLinePattern(source.Substring(0,end))+PreviewPattern+HeroSpriteLinePattern(source.Substring(end));
+   target=target.Insert(zhEnd,PreviewMarker);
+  }
+  return (new Regex(LineStart+pattern+LineEnd,RegexOptions.CultureInvariant),target);
+ }
  // Match only a complete catalog-authored line. Retain each H sprite's original color.
  static string HeroSpriteLinePattern(string source){
   int i=0;return Regex.Replace(Regex.Escape(source),Regex.Escape(Regex.Escape(HeroSprite)),_=>"(?<h"+(i++)+">"+HeroSpritePattern+")");
@@ -20,7 +40,7 @@ public sealed class RenderedDisplayRules {
  static string PreserveHeroSprites(Match match,string target){
   int i=0;return Regex.Replace(target,Regex.Escape(HeroSprite),_=>{
    var sprite=match.Groups["h"+(i++)];return sprite.Success?sprite.Value:HeroSprite;
-  });
+  }).Replace(PreviewMarker,match.Groups["live"].Value);
  }
  static readonly Regex PowerPath=new(@"/Power Container/[0-9]{1,6}/UsePower-[A-Za-z0-9_]+-(?<card>[A-Za-z0-9_]+)/Label\z",RegexOptions.CultureInvariant);
  const string Heroes="AbsoluteZero|Bunker|CaptainCosmic|Fanatic|Haka|Legacy|Ra|Tachyon|Tempest|TheArgentAdept|TheWraith|Unity";
@@ -61,7 +81,9 @@ public sealed class RenderedDisplayRules {
    if(Token.Matches(s).Any(m=>!tokens.ContainsKey(m.Value)))return null;
    return Token.Replace(s,m=>zh?tokens[m.Value].Zh:tokens[m.Value].En);
   }
-  foreach(var g in c.Cards.GroupBy(e=>e.Card,StringComparer.Ordinal)){
+  foreach(var g in c.Cards.SelectMany(e=>e.Source.Contains("{BR}",StringComparison.Ordinal)
+    ?new[]{"\r\n","\n","\\r\\n"}.Select(br=>new CardEntry{Card=e.Card,Source=e.Source.Replace("{BR}",br),Target=e.Target.Replace("{BR}",br)})
+    :new[]{e}).GroupBy(e=>e.Card,StringComparer.Ordinal)){
    var pairs=new Dictionary<string,HashSet<string>>(StringComparer.Ordinal);
    var namePatterns=new List<(Regex Pattern,string[] Names)>();
    incapSources[g.Key]=new(StringComparer.Ordinal);
@@ -81,7 +103,7 @@ public sealed class RenderedDisplayRules {
       offset=token.Index+token.Length;
      }
      pattern+=Regex.Escape(e.Target.Substring(offset));
-     namePatterns.Add((new Regex(@"(?<prefix>\A|\r\n|\n|\r|\\r\\n|\\n|\\r|<style=PowerBody>|<style=ReactionBody>|"+Regex.Escape(Setup)+@")"+pattern+@"(?=\r|\n|\\r|\\n|</style>|\z)",RegexOptions.CultureInvariant),translatedNames.ToArray()));
+     namePatterns.Add((new Regex(LineStart+pattern+LineEnd,RegexOptions.CultureInvariant),translatedNames.ToArray()));
     }
     if(e.Source.StartsWith(Bullet,StringComparison.Ordinal) && e.Source.EndsWith("</indent>",StringComparison.Ordinal)){
      foreach(var candidate in new[]{Expand(e.Source.Substring(Bullet.Length,e.Source.Length-Bullet.Length-9),false),Expand(e.Target.Substring(Bullet.Length,e.Target.Length-Bullet.Length-9),false)})
@@ -94,8 +116,7 @@ public sealed class RenderedDisplayRules {
     }
    }
    parameterNames[g.Key]=namePatterns.ToArray();
-   rules[g.Key]=pairs.Where(p=>p.Value.Count==1).OrderByDescending(p=>p.Key.Length).Select(p=>(new Regex(
-    @"(?<prefix>\A|\r\n|\n|\r|\\r\\n|\\n|\\r|<style=PowerBody>|<style=ReactionBody>|"+Regex.Escape(Setup)+@")"+HeroSpriteLinePattern(p.Key)+@"(?=\r|\n|\\r|\\n|</style>|\z)",RegexOptions.CultureInvariant),p.Value.Single())).ToArray();
+   rules[g.Key]=pairs.Where(p=>p.Value.Count==1).OrderByDescending(p=>p.Key.Length).Select(p=>RenderedRule(p.Key,p.Value.Single())).ToArray();
   }
  }
  static readonly Dictionary<string,string> Damage=new(StringComparer.OrdinalIgnoreCase){

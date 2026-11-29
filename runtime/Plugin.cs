@@ -10,11 +10,10 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.TextCore.LowLevel;
 using Handelabra.Sentinels2.View;
-using Handelabra.Sentinels2.Engine.Controller;
 using UObj=UnityEngine.Object;
 namespace SotM2Chinese;
 
-[BepInPlugin("sotm2.zh.prototype", "SotM2 Chinese Localization", "0.1.48")]
+[BepInPlugin("sotm2.zh.prototype", "SotM2 Chinese Localization", "0.1.49")]
 public sealed class Plugin:BasePlugin {
  internal static Plugin Instance=null!;
  internal static Catalog Texts=new();
@@ -36,15 +35,12 @@ public sealed class Plugin:BasePlugin {
 #endif
   if(File.Exists(surfacePath)){Surface=new SurfaceProbe(surfacePath);Diagnostics.Info("SURFACE_PROBE_ENABLED configured-pilot bounded-capture");}
   UiSources=new HashSet<string>(Texts.Ui.Select(e=>e.Source),StringComparer.Ordinal);
-  Diagnostics.Info("PROTOTYPE_LOADED 0.1.48 build=26880829 mode="+(Chinese?"Chinese":"Probe"));
-  Log.LogMessage("SotM2 Chinese Localization 0.1.48; game build 26880829");
-  // Resolve types/methods without patching the game model or rule engine.
-  var method=typeof(TextHelper).GetMethods().Single(m=>m.Name=="ReplaceTemplatesAndInsertSpecifics"&&m.GetParameters().Length==8);
-  Diagnostics.Info("DISPLAY_METHOD_RESOLVED "+method);
+  Diagnostics.Info("PROTOTYPE_LOADED 0.1.49 build=26880829 mode="+(Chinese?"Chinese":"Probe"));
+  Log.LogMessage("SotM2 Chinese Localization 0.1.49; game build 26880829");
   AddComponent<ProbeBehaviour>();
   if(Chinese) {
    var harmony=new Harmony("sotm2.zh.prototype");
-   harmony.Patch(method,prefix:new HarmonyMethod(typeof(Plugin),nameof(CardPrefix)));
+   Diagnostics.Info("CARD_DISPLAY_POLICY native-input-untouched rendered-text-only no-engine-replacement-calls");
    try {
     var logo=typeof(CardView).GetMethods(BindingFlags.Instance|BindingFlags.Public|BindingFlags.NonPublic)
      .Single(m=>m.Name=="GetLogoImageSpriteName" && m.GetParameters().Length==2);
@@ -54,7 +50,7 @@ public sealed class Plugin:BasePlugin {
     harmony.Patch(loadImage,prefix:new HarmonyMethod(typeof(Plugin),nameof(DeckBackImageLoading)));
     var sprite=typeof(UnityEngine.UI.Image).GetProperty("sprite")!.GetSetMethod()!;
     harmony.Patch(sprite,prefix:new HarmonyMethod(typeof(Plugin),nameof(LogoSpriteInput)));
-    HeroArtwork.Report("hooks","HERO_ART_HOOK_INSTALLED version=0.1.48 build=26880829 assets=36 lazy-load");
+    HeroArtwork.Report("hooks","HERO_ART_HOOK_INSTALLED version=0.1.49 build=26880829 assets=36 lazy-load");
     Diagnostics.Info("VILLAIN_LOGO_HOOK_INSTALLED exact-name + bound-LogoImage; VILLAIN_DECKBACK_HOOK_INSTALLED LoadCardImage + bound-MainImage + small-deckback + atlas-dimensions; HERO_ART_HOOK_INSTALLED bound-MainImage + static-base-front/full-deckback/thumbnail + native-dimensions");
    }catch(Exception e){Log.LogWarning("VILLAIN_LOGO_HOOK_FALLBACK original artwork retained: "+e);}
    // This build writes card titles through the virtual text property setter.
@@ -109,17 +105,6 @@ public sealed class Plugin:BasePlugin {
   catch(Exception e){Once("canvas-logo-error","VILLAIN_LOGO_CANVAS_ERROR "+e);}
   finally {inCanvas=false;}
  }
- internal static readonly Dictionary<string,string> LastCardState=new(StringComparer.Ordinal);
- [System.Diagnostics.Conditional("SOTM_DIAGNOSTICS")]
- internal static void CardState(string card,string source,string state) {
-  string key=card+"|"+source;
-  if(LastCardState.Count>=100 && !LastCardState.ContainsKey(key))return;
-  if(!LastCardState.TryGetValue(key,out var previous) || previous!=state) {
-   LastCardState[key]=state;
-   if(cardStateLogs++<200)Diagnostics.Info("CARD_DISPLAY_STATE card="+card+" state="+state+" previous="+(previous??"none"));
-  }
- }
- private static int cardStateLogs;
  [ThreadStatic] private static bool inRender;
  public static void EnvironmentTitleStringInput(TMP_Text __instance,ref string __0){
   if(!Chinese || __instance==null || string.IsNullOrEmpty(__0))return;
@@ -182,40 +167,7 @@ public sealed class Plugin:BasePlugin {
  internal static void Once(string key,string message) {
   if(Events.Count<500 && Events.Add(key)) Diagnostics.Info(message);
  }
- // Argument replacement affects only this display call. The stored English model is never changed.
- public static void CardPrefix(CardController __0,GameTextController __1,ref string __2) {
-  if(!Chinese || string.IsNullOrEmpty(__2))return;
-  if(__0==null || __1==null) {
-   var input=__2;
-   if(Texts.Cards.Any(e=>e.Source==input)) Once("card-input|"+__2,"CARD_INPUT_NOT_READY hasCard="+(__0!=null)+" hasGameText="+(__1!=null)+" source="+Clip(__2));
-   return;
-  }
-  try {
-   var card=__0.Card.CardDefinition.Identifier;
-   if(!Texts.Cards.Any(e=>e.Card==card)) return;
-   Once("card-hook|"+card,"CARD_HOOK_SEEN card="+card);
-   if(!FontSupport.EnsureReady()) {CardState(card,__2,"English-font-not-ready");return;}
-   var source=__2;
-   var translated=Texts.CardBlock(card,source);
-   if(translated==null) { CardState(card,source,"English-not-in-catalog");Once("unmatched|"+card+source,"CARD_TEXT_UNMATCHED card="+card+" source="+Clip(source)); return; }
-   var model=__1.GameText;
-   if(model==null) { CardState(card,source,"English-no-game-text-model");Once("model-missing|"+card,"CARD_FALLBACK card="+card+" reason=no-GameText-model"); return; }
-   string? effectiveEnglish=null,effectiveChinese=null;
-   bool neutral=Catalog.ReplacementNeutral(source,translated,text=> {
-    string value=model.PerformReplacementsOnGameText(text);
-    if(text==source) effectiveEnglish=value; else effectiveChinese=value;
-    return value;
-   });
-   if(!neutral) {
-    CardState(card,source,"English-effective-rule-change");
-    Once("dynamic|"+card+source,"DYNAMIC_FALLBACK card="+card+" reason=effective-text-change source="+Clip(source)+" after="+Clip(effectiveEnglish)+" candidateAfter="+Clip(effectiveChinese));
-    return;
-   }
-   __2=translated;
-   CardState(card,source,"Chinese");
-   Once("card|"+card+source,"CARD_TRANSLATED card="+card+" guard=effective-replacement-neutral source="+Clip(source));
-  } catch(Exception e) { Once("card-error", "CARD_FALLBACK "+e); }
- }
+
 }
 
 public sealed class ProbeBehaviour:MonoBehaviour {
