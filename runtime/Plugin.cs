@@ -14,7 +14,7 @@ using Handelabra.Sentinels2.Engine.Controller;
 using UObj=UnityEngine.Object;
 namespace SotM2Chinese;
 
-[BepInPlugin("sotm2.zh.prototype", "SotM2 Chinese Localization", "0.1.45")]
+[BepInPlugin("sotm2.zh.prototype", "SotM2 Chinese Localization", "0.1.46")]
 public sealed class Plugin:BasePlugin {
  internal static Plugin Instance=null!;
  internal static Catalog Texts=new();
@@ -36,8 +36,8 @@ public sealed class Plugin:BasePlugin {
 #endif
   if(File.Exists(surfacePath)){Surface=new SurfaceProbe(surfacePath);Diagnostics.Info("SURFACE_PROBE_ENABLED configured-pilot bounded-capture");}
   UiSources=new HashSet<string>(Texts.Ui.Select(e=>e.Source),StringComparer.Ordinal);
-  Diagnostics.Info("PROTOTYPE_LOADED 0.1.45-rc.1 build=26880829 mode="+(Chinese?"Chinese":"Probe"));
-  Log.LogMessage("SotM2 Chinese Localization 0.1.45-rc.1; game build 26880829");
+  Diagnostics.Info("PROTOTYPE_LOADED 0.1.46 build=26880829 mode="+(Chinese?"Chinese":"Probe"));
+  Log.LogMessage("SotM2 Chinese Localization 0.1.46; game build 26880829");
   // Resolve types/methods without patching the game model or rule engine.
   var method=typeof(TextHelper).GetMethods().Single(m=>m.Name=="ReplaceTemplatesAndInsertSpecifics"&&m.GetParameters().Length==8);
   Diagnostics.Info("DISPLAY_METHOD_RESOLVED "+method);
@@ -54,7 +54,8 @@ public sealed class Plugin:BasePlugin {
     harmony.Patch(loadImage,prefix:new HarmonyMethod(typeof(Plugin),nameof(DeckBackImageLoading)));
     var sprite=typeof(UnityEngine.UI.Image).GetProperty("sprite")!.GetSetMethod()!;
     harmony.Patch(sprite,prefix:new HarmonyMethod(typeof(Plugin),nameof(LogoSpriteInput)));
-    Diagnostics.Info("VILLAIN_LOGO_HOOK_INSTALLED exact-name + bound-LogoImage; VILLAIN_DECKBACK_HOOK_INSTALLED LoadCardImage + bound-MainImage + small-deckback + atlas-dimensions");
+    HeroArtwork.Report("hooks","HERO_ART_HOOK_INSTALLED version=0.1.46 build=26880829 assets=36 lazy-load");
+    Diagnostics.Info("VILLAIN_LOGO_HOOK_INSTALLED exact-name + bound-LogoImage; VILLAIN_DECKBACK_HOOK_INSTALLED LoadCardImage + bound-MainImage + small-deckback + atlas-dimensions; HERO_ART_HOOK_INSTALLED bound-MainImage + static-base-front/full-deckback/thumbnail + native-dimensions");
    }catch(Exception e){Log.LogWarning("VILLAIN_LOGO_HOOK_FALLBACK original artwork retained: "+e);}
    // This build writes card titles through the virtual text property setter.
    // SetText(string) and SetText(string,bool) share one native address: patch it once.
@@ -93,10 +94,10 @@ public sealed class Plugin:BasePlugin {
   try {VillainLogos.Expect(__instance,__result);}catch(Exception e){Once("logo-name-error","VILLAIN_LOGO_NAME_ERROR "+e);}
  }
  public static void DeckBackImageLoading(CardView __instance,UnityEngine.UI.Image __0,string __1){
-  try {VillainDeckBacks.Expect(__instance,__0,__1);}catch(Exception e){Once("deckback-name-error","VILLAIN_DECKBACK_NAME_ERROR "+e);}
+  try {VillainDeckBacks.Expect(__instance,__0,__1);HeroArtwork.ExpectImage(__instance,__0,__1);}catch(Exception e){Once("deckback-name-error","VILLAIN_DECKBACK_NAME_ERROR "+e);}
  }
  public static void LogoSpriteInput(UnityEngine.UI.Image __instance,ref Sprite __0){
-  try {VillainLogos.BeforeSprite(__instance,ref __0);VillainDeckBacks.BeforeSprite(__instance,ref __0);}catch(Exception e){Once("logo-sprite-error","VILLAIN_LOGO_SPRITE_ERROR "+e);}
+  try {VillainLogos.BeforeSprite(__instance,ref __0);VillainDeckBacks.BeforeSprite(__instance,ref __0);HeroArtwork.BeforeSprite(__instance,ref __0);}catch(Exception e){Once("logo-sprite-error","VILLAIN_LOGO_SPRITE_ERROR "+e);}
  }
  [ThreadStatic] private static bool inCanvas;
  public static void BeforeCanvasRender(){
@@ -104,7 +105,7 @@ public sealed class Plugin:BasePlugin {
   inCanvas=true;
   try {Surface?.RefreshTrackedBackViews();}
   catch(Exception e){Once("canvas-title-error","ENVIRONMENT_TITLE_CANVAS_ERROR "+e);}
-  try {VillainLogos.Refresh();VillainDeckBacks.Refresh();}
+  try {VillainLogos.Refresh();VillainDeckBacks.Refresh();HeroArtwork.Refresh();}
   catch(Exception e){Once("canvas-logo-error","VILLAIN_LOGO_CANVAS_ERROR "+e);}
   finally {inCanvas=false;}
  }
@@ -249,7 +250,7 @@ public sealed class ProbeBehaviour:MonoBehaviour {
    Plugin.Once("scan","UI_SCAN_OK activeTMP="+active+" legacyUI="+Resources.FindObjectsOfTypeAll<UnityEngine.UI.Text>().Length);
    if(active>0) Plugin.Once("active-ui","ACTIVE_UI_FOUND count="+active);
    Plugin.Surface?.UpdateBackViews();
-   try {VillainLogos.Refresh();VillainDeckBacks.Refresh();}catch(Exception e){Plugin.Once("logo-update-error","VILLAIN_LOGO_UPDATE_ERROR "+e);}
+   try {VillainLogos.Refresh();VillainDeckBacks.Refresh();HeroArtwork.Refresh();}catch(Exception e){Plugin.Once("logo-update-error","VILLAIN_LOGO_UPDATE_ERROR "+e);}
    FontSupport.KeepFontAlive();
   } catch(Exception ex) { Plugin.Ready=false; Plugin.Once("update-error", "UPDATE_ERROR "+ex); stopped=true; }
  }

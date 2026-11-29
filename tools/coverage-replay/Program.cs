@@ -36,7 +36,9 @@ foreach(var c in contexts){
  bool logoOnly=c.TryGetProperty("matchLayer",out var logoLayer) && logoLayer.GetString()=="villain-logo";
  bool deckOnly=c.TryGetProperty("matchLayer",out var deckLayer) && deckLayer.GetString()=="villain-deckback";
  var deckMatch=deckOnly && VillainDeckBackRules.CanReplace(Str(c,"expectedSprite"),Str(c,"source"),c.GetProperty("boundMain").GetBoolean(),c.GetProperty("deckBack").GetBoolean(),c.GetProperty("fullCard").GetBoolean(),c.GetProperty("width").GetSingle(),c.GetProperty("height").GetSingle());
- var actual=deckOnly?(deckMatch?"SotM2ZH."+Str(c,"source"):null):logoOnly?(VillainLogoRules.CanReplace(Str(c,"expectedSprite"),Str(c,"source"),c.GetProperty("boundLogo").GetBoolean())?"SotM2ZH."+Str(c,"source"):null)
+ bool heroOnly=c.TryGetProperty("matchLayer",out var heroLayer) && heroLayer.GetString()=="hero-art";
+ var heroMatch=heroOnly?HeroArtRules.Resolve(Str(c,"expectedSprite"),Str(c,"source"),c.GetProperty("logo").GetBoolean(),c.GetProperty("bound").GetBoolean(),c.GetProperty("deckBack").GetBoolean(),c.GetProperty("fullCard").GetBoolean(),c.GetProperty("width").GetSingle(),c.GetProperty("height").GetSingle()):null;
+ var actual=heroOnly?heroMatch:deckOnly?(deckMatch?"SotM2ZH."+Str(c,"source"):null):logoOnly?(VillainLogoRules.CanReplace(Str(c,"expectedSprite"),Str(c,"source"),c.GetProperty("boundLogo").GetBoolean())?"SotM2ZH."+Str(c,"source"):null)
   :dynamicOnly?Dynamic(c,Str(c,"source")):Match(c,Str(c,"source"));
  if(dynamicOnly && Match(c,Str(c,"source"))!=Str(c,"integratedExpected"))
   throw new InvalidDataException("Integrated catalog contract failed: "+Str(c,"path")+" / "+Str(c,"source"));

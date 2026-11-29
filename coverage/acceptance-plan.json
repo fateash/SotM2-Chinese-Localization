@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "0.1.44-rc.1",
+  "version": "0.1.46",
   "policy": "按功能与代表场景验收；所有离线组合仍必须通过，未知拼接与独立特殊结算另列。",
   "groups": [
     {
@@ -1352,12 +1352,104 @@
         ],
         "correctionOrder": "其他五款比例；恢复鸦母乌鸦后校准整体；六小牌背"
       }
+    },
+    {
+      "id": "hero-art",
+      "kind": "live-functional",
+      "purpose": "12位基础英雄静态正面、卡背与缩略图；rc.5用户整批验收通过",
+      "families": [
+        "hero-art"
+      ],
+      "inventoryKeys": [],
+      "representativeCases": [
+        {
+          "family": "hero-art",
+          "id": "front-Legacy-native"
+        },
+        {
+          "family": "hero-art",
+          "id": "deckback-Legacy-native"
+        },
+        {
+          "family": "hero-art",
+          "id": "thumbnail-Unity-native"
+        },
+        {
+          "family": "hero-art",
+          "id": "front-Tachyon-engine-clone"
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "all-static-fronts",
+          "check": "12位基础英雄的静态角色卡正面；大图与局内卡牌入口分别记录",
+          "passCriteria": "冻结中文字标清晰且遮挡正确；人物、比例、正文和生命值正常。动态立绘单独记录，不计入本轮静态替换。",
+          "status": "accepted",
+          "previousScenarioId": "all-logos",
+          "artReview": "2026-11-29 初审通过；不等同运行验收",
+          "evidence": {
+            "version": "0.1.46-rc.5",
+            "source": "2026-11-29用户整批验收确认、104238证据包及四张截图",
+            "humanConfirmation": "验收通过，可以开始着手后续的合并以及制作发布包了",
+            "visualResult": "截图直接显示传承侠／快子／银音秘师选择页正面、传承侠大图和缩略图、银音秘师大卡背；整批通过来自用户确认。",
+            "interactionResult": "按用户本轮整批验收确认登记；不补造每个角色、切换、读档或3/4/5布局的操作记录。",
+            "confirmationKind": "maintainer-batch-acceptance",
+            "closureRef": "coverage/acceptance-closeout-0.1.46.json"
+          }
+        },
+        {
+          "id": "all-deckbacks",
+          "check": "12张大卡背与12张独立缩略图",
+          "passCriteria": "名字正确；大图小图不串用；与字标一致",
+          "status": "accepted",
+          "priorConfirmation": "用户已确认卡背和缩略图正常、rc.3 测试通过；本场景保留为 rc.4 回归。",
+          "evidence": {
+            "version": "0.1.46-rc.5",
+            "source": "2026-11-29用户整批验收确认、104238证据包及四张截图",
+            "humanConfirmation": "验收通过，可以开始着手后续的合并以及制作发布包了",
+            "visualResult": "截图直接显示传承侠／快子／银音秘师选择页正面、传承侠大图和缩略图、银音秘师大卡背；整批通过来自用户确认。",
+            "interactionResult": "按用户本轮整批验收确认登记；不补造每个角色、切换、读档或3/4/5布局的操作记录。",
+            "confirmationKind": "maintainer-batch-acceptance",
+            "closureRef": "coverage/acceptance-closeout-0.1.46.json"
+          }
+        },
+        {
+          "id": "reuse",
+          "check": "快速切换角色、翻面、放大关闭、撤销及3/4/5英雄布局",
+          "passCriteria": "不串图、不残留、不闪回英文",
+          "status": "accepted",
+          "evidence": {
+            "version": "0.1.46-rc.5",
+            "source": "2026-11-29用户整批验收确认、104238证据包及四张截图",
+            "humanConfirmation": "验收通过，可以开始着手后续的合并以及制作发布包了",
+            "visualResult": "截图直接显示传承侠／快子／银音秘师选择页正面、传承侠大图和缩略图、银音秘师大卡背；整批通过来自用户确认。",
+            "interactionResult": "按用户本轮整批验收确认登记；不补造每个角色、切换、读档或3/4/5布局的操作记录。",
+            "confirmationKind": "maintainer-batch-acceptance",
+            "closureRef": "coverage/acceptance-closeout-0.1.46.json"
+          }
+        },
+        {
+          "id": "reload",
+          "check": "保存读档、回主菜单、再次开局与重启",
+          "passCriteria": "图片持续可见，反派图与文本、生命值、点击正常",
+          "status": "accepted",
+          "evidence": {
+            "version": "0.1.46-rc.5",
+            "source": "2026-11-29用户整批验收确认、104238证据包及四张截图",
+            "humanConfirmation": "验收通过，可以开始着手后续的合并以及制作发布包了",
+            "visualResult": "截图直接显示传承侠／快子／银音秘师选择页正面、传承侠大图和缩略图、银音秘师大卡背；整批通过来自用户确认。",
+            "interactionResult": "按用户本轮整批验收确认登记；不补造每个角色、切换、读档或3/4/5布局的操作记录。",
+            "confirmationKind": "maintainer-batch-acceptance",
+            "closureRef": "coverage/acceptance-closeout-0.1.46.json"
+          }
+        }
+      ]
     }
   ],
   "closeout": {
-    "version": "0.1.44-rc.1",
-    "date": "2026-11-28",
-    "record": "coverage/acceptance-closeout-0.1.44.json",
-    "priorRecord": "coverage/acceptance-closeout-0.1.42.json"
+    "version": "0.1.46-rc.5",
+    "date": "2026-11-29",
+    "record": "coverage/acceptance-closeout-0.1.46.json",
+    "priorRecord": "coverage/acceptance-closeout-0.1.44.json"
   }
 }

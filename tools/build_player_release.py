@@ -7,12 +7,12 @@ import shutil
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = '0.1.45-rc.1'
+VERSION = '0.1.46'
 INSTALLER_REVISION = 2
 PLUGIN = 'BepInEx/plugins/SotM2ChinesePrototype/'
 PROJECT = ('SotM2ChinesePrototype.dll', 'sample-texts.json', 'display-rules.json',
            'NotoSansCJKsc-Regular.otf', 'NotoSansCJKsc-Bold.otf', 'OFL.txt',
-           'villain-logos.bytes', 'villain-deckbacks.bytes')
+           'villain-logos.bytes', 'villain-deckbacks.bytes', 'hero-art.zip')
 
 def sha(p):
     return hashlib.sha256(p.read_bytes()).hexdigest()
@@ -22,12 +22,16 @@ def player_dll(path):
     if b'player-no-diagnostics' not in data or b'internal-diagnostics' in data:
         raise ValueError('PlayerRelease=true build required')
     for marker in ('SURFACE_PROBE ', 'ENV_TITLE_ARGUMENT_DIAGNOSTIC ', 'ENV_TITLE_SNAPSHOT_DIAGNOSTIC ',
-                   'ENV_BACK_SNAPSHOT_DIAGNOSTIC ', 'CARD_TRANSLATED ', 'TITLE_INPUT_PROBE '):
+                   'ENV_BACK_SNAPSHOT_DIAGNOSTIC ', 'CARD_TRANSLATED ', 'TITLE_INPUT_PROBE ',
+                   'HERO_ART_SEEN ', 'HERO_ART_APPLIED ', 'HERO_ART_REJECTED '):
         if marker.encode('utf-16le') in data:
             raise ValueError('Diagnostic marker in player assembly: ' + marker)
 
-def build(dll, accepted, runtime, licenses, out, commit):
+def build(dll, accepted, runtime, licenses, out, commit, hero_art):
     player_dll(dll)
+    artwork = json.loads((ROOT/'release/hero-art-lock.json').read_text())
+    if sha(hero_art) != artwork['sha256']:
+        raise ValueError('Hero artwork differs from accepted rc.5 payload')
     content = json.loads((ROOT/'release/content-lock.json').read_text())
     for name, expected in content['files'].items():
         if sha(accepted/name) != expected:
@@ -38,7 +42,8 @@ def build(dll, accepted, runtime, licenses, out, commit):
     package = out / ('SotM2-Chinese-Player-' + VERSION)
     package.mkdir(parents=True, exist_ok=False)
     payload = package/'payload'
-    sources = {PLUGIN+n: accepted/n for n in PROJECT if n not in ('SotM2ChinesePrototype.dll','display-rules.json')}
+    sources = {PLUGIN+n: accepted/n for n in PROJECT if n not in ('SotM2ChinesePrototype.dll','display-rules.json','hero-art.zip')}
+    sources[PLUGIN+'hero-art.zip'] = hero_art
     sources[PLUGIN+'SotM2ChinesePrototype.dll'] = dll
     sources[PLUGIN+'display-rules.json'] = ROOT/'probe/dynamic-pilot.json'
     for rel, expected in lock['files'].items():
@@ -75,7 +80,7 @@ def build(dll, accepted, runtime, licenses, out, commit):
     if set(files)!=expected: raise ValueError('Player payload is not the exact allowlist')
     manifest=dict(product='SotM2ChinesePlayer',version=VERSION,flavor='player-no-diagnostics',buildId='26880829',
                   sourceCommit=commit,installerRevision=INSTALLER_REVISION,installerSha256=sha(package/'Manage.ps1'),acceptedBaseline='07f51d2251d1f147d57dfa686a95c648a5a88bc7',
-                  gameFiles=lock['gameFiles'],dependencies=list(lock['files']),files=files,correspondingSource=lock['correspondingSource'])
+                  acceptedArtwork=artwork,gameFiles=lock['gameFiles'],dependencies=list(lock['files']),files=files,correspondingSource=lock['correspondingSource'])
     (package/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
     archive=out/(package.name+'.zip')
     with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED) as z:
@@ -94,6 +99,6 @@ def build(dll, accepted, runtime, licenses, out, commit):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser()
-    for arg in ('dll','accepted-payload','runtime','licenses','out'):p.add_argument('--'+arg,type=Path,required=True)
+    for arg in ('dll','accepted-payload','runtime','licenses','out','hero-art'):p.add_argument('--'+arg,type=Path,required=True)
     p.add_argument('--source-commit',required=True)
-    a=p.parse_args();print(build(a.dll,a.accepted_payload,a.runtime,a.licenses,a.out,a.source_commit))
+    a=p.parse_args();print(build(a.dll,a.accepted_payload,a.runtime,a.licenses,a.out,a.source_commit,a.hero_art))

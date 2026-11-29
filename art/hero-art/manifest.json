@@ -1,0 +1,1253 @@
+{
+  "version": "0.1.46",
+  "entries": [
+    {
+      "owner": "Legacy",
+      "name": "传承侠",
+      "sprite": "LegacyDeckBack",
+      "kind": "deckback",
+      "file": "deckback/LegacyDeckBack.zh-CN.png",
+      "width": 1505,
+      "height": 2048,
+      "sourceSha256": "6ad681d4751d3a77c0ddffa7751c5e38a35c44fdc920fdad77a840cd307d678a",
+      "masterSha256": "1eabeb0d6401a412c3bf2884eb87d1b33fbdffca031cdf77bc34dc38a995af4a",
+      "artReview": "composite-v0.3-supplied-for-integration",
+      "liveStatus": "user-batch-accepted-rc.5",
+      "sourceEvidence": {
+        "hero": "Legacy",
+        "kind": "deckback",
+        "sprite": "LegacyDeckBack",
+        "bundle": "Sentinels2_Data\\StreamingAssets\\aa\\StandaloneWindows64\\corefullcards_assets_all_70b66f359eada31d6345dbbc18166589.bundle",
+        "atlas": "Legacy",
+        "texturePathID": 1776266163665739446,
+        "rect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 1505.0,
+          "height": 2048.0
+        },
+        "settingsRaw": 3073,
+        "size": [
+          1505,
+          2048
+        ]
+      },
+      "acceptanceRef": "coverage/acceptance-closeout-0.1.46.json",
+      "runtimeEncoding": "BC1-native-4x4-edge-padding",
+      "encodingReview": "2026-11-29 rc.5压缩版用户验收通过；仅截图与日志明确记录的场景构成直接观察。"
+    },
+    {
+      "owner": "Legacy",
+      "name": "传承侠",
+      "sprite": "LegacyDeckBack",
+      "kind": "thumbnail",
+      "file": "thumbnail/LegacyDeckBack.zh-CN.png",
+      "width": 600,
+      "height": 600,
+      "sourceSha256": "93aa70be1d967a6814ccb3ee2b21afbc04b61de98ce355b94c8d07f859e6bac1",
+      "masterSha256": "1eabeb0d6401a412c3bf2884eb87d1b33fbdffca031cdf77bc34dc38a995af4a",
+      "artReview": "composite-v0.3-supplied-for-integration",
+      "liveStatus": "user-batch-accepted-rc.5",
+      "sourceEvidence": {
+        "hero": "Legacy",
+        "kind": "thumbnail",
+        "sprite": "LegacyDeckBack",
+        "bundle": "Sentinels2_Data\\StreamingAssets\\aa\\StandaloneWindows64\\coresmallcards_assets_all_7e771c265713d397aa1d7ec590ba0eae.bundle",
+        "atlas": "Legacy",
+        "texturePathID": -5130954549835487340,
+        "rect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 600.0,
+          "height": 600.0
+        },
+        "settingsRaw": 3137,
+        "size": [
+          600,
+          600
+        ]
+      },
+      "acceptanceRef": "coverage/acceptance-closeout-0.1.46.json",
+      "runtimeEncoding": "RGB24-lossless"
+    },
+    {
+      "owner": "Tachyon",
+      "name": "快子",
+      "sprite": "TachyonDeckBack",
+      "kind": "deckback",
+      "file": "deckback/TachyonDeckBack.zh-CN.png",
+      "width": 1505,
+      "height": 2048,
+      "sourceSha256": "3d4e945f088f9532215bf3fb82a1793e478d2eb07fd1f2a42194c5f94fc233ff",
+      "masterSha256": "ff000d98c5783478b5988995245b46c5d7fb51beeae96e77fedae3acc2b1e640",
+      "artReview": "composite-v0.3-supplied-for-integration",
+      "liveStatus": "user-batch-accepted-rc.5",
+      "sourceEvidence": {
+        "hero": "Tachyon",
+        "kind": "deckback",
+        "sprite": "TachyonDeckBack",
+        "bundle": "Sentinels2_Data\\StreamingAssets\\aa\\StandaloneWindows64\\corefullcards_assets_all_70b66f359eada31d6345dbbc18166589.bundle",
+        "atlas": "Tachyon",
+        "texturePathID": 1025807484482351652,
+        "rect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 1505.0,
+          "height": 2048.0
+        },
+        "settingsRaw": 3073,
+        "size": [
+          1505,
+          2048
+        ]
+      },
+      "acceptanceRef": "coverage/acceptance-closeout-0.1.46.json",
+      "runtimeEncoding": "BC1-native-4x4-edge-padding",
+      "encodingReview": "2026-11-29 rc.5压缩版用户验收通过；仅截图与日志明确记录的场景构成直接观察。"
+    },
+    {
+      "owner": "Tachyon",
+      "name": "快子",
+      "sprite": "TachyonDeckBack",
+      "kind": "thumbnail",
+      "file": "thumbnail/TachyonDeckBack.zh-CN.png",
+      "width": 600,
+      "height": 600,
+      "sourceSha256": "aeefccb7b5406dd7db97215a3757ab442f99c87c7ac945e7eb818a90386f0638",
+      "masterSha256": "ff000d98c5783478b5988995245b46c5d7fb51beeae96e77fedae3acc2b1e640",
+      "artReview": "composite-v0.3-supplied-for-integration",
+      "liveStatus": "user-batch-accepted-rc.5",
+      "sourceEvidence": {
+        "hero": "Tachyon",
+        "kind": "thumbnail",
+        "sprite": "TachyonDeckBack",
+        "bundle": "Sentinels2_Data\\StreamingAssets\\aa\\StandaloneWindows64\\coresmallcards_assets_all_7e771c265713d397aa1d7ec590ba0eae.bundle",
+        "atlas": "Tachyon",
+        "texturePathID": -465455455417142124,
+        "rect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 600.0,
+          "height": 600.0
+        },
+        "settingsRaw": 3137,
+        "size": [
+          600,
+          600
+        ]
+      },
+      "acceptanceRef": "coverage/acceptance-closeout-0.1.46.json",
+      "runtimeEncoding": "RGB24-lossless"
+    },
+    {
+      "owner": "TheArgentAdept",
+      "name": "银音秘师",
+      "sprite": "TheArgentAdeptDeckBack",
+      "kind": "deckback",
+      "file": "deckback/TheArgentAdeptDeckBack.zh-CN.png",
+      "width": 1505,
+      "height": 2048,
+      "sourceSha256": "8d4a6c52034335a09ee2d96bce36ed584add12dfc4d8e2fce3462c918900d96d",
+      "masterSha256": "b82dc64884ac78967309d8ce5eff768c24f87a4d10b3b2cb57a4247b99d2f9d6",
+      "artReview": "composite-v0.3-supplied-for-integration",
+      "liveStatus": "user-batch-accepted-rc.5",
+      "sourceEvidence": {
+        "hero": "TheArgentAdept",
+        "kind": "deckback",
+        "sprite": "TheArgentAdeptDeckBack",
+        "bundle": "Sentinels2_Data\\StreamingAssets\\aa\\StandaloneWindows64\\corefullcards_assets_all_70b66f359eada31d6345dbbc18166589.bundle",
+        "atlas": "TheArgentAdept",
+        "texturePathID": 6799335205165425918,
+        "rect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 1505.0,
+          "height": 2048.0
+        },
+        "settingsRaw": 3073,
+        "size": [
+          1505,
+          2048
+        ]
+      },
+      "acceptanceRef": "coverage/acceptance-closeout-0.1.46.json",
+      "runtimeEncoding": "BC1-native-4x4-edge-padding",
+      "encodingReview": "2026-11-29 rc.5压缩版用户验收通过；仅截图与日志明确记录的场景构成直接观察。"
+    },
+    {
+      "owner": "TheArgentAdept",
+      "name": "银音秘师",
+      "sprite": "TheArgentAdeptDeckBack",
+      "kind": "thumbnail",
+      "file": "thumbnail/TheArgentAdeptDeckBack.zh-CN.png",
+      "width": 512,
+      "height": 512,
+      "sourceSha256": "a5c08c4250a8602ff6eff29500ff823e789c3b39564464c441db6ba13ca48d5f",
+      "masterSha256": "b82dc64884ac78967309d8ce5eff768c24f87a4d10b3b2cb57a4247b99d2f9d6",
+      "artReview": "composite-v0.3-supplied-for-integration",
+      "liveStatus": "user-batch-accepted-rc.5",
+      "sourceEvidence": {
+        "hero": "TheArgentAdept",
+        "kind": "thumbnail",
+        "sprite": "TheArgentAdeptDeckBack",
+        "bundle": "Sentinels2_Data\\StreamingAssets\\aa\\StandaloneWindows64\\coresmallcards_assets_all_7e771c265713d397aa1d7ec590ba0eae.bundle",
+        "atlas": "TheArgentAdept",
+        "texturePathID": 3274159897566458490,
+        "rect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 512.0,
+          "height": 512.0
+        },
+        "settingsRaw": 3137,
+        "size": [
+          512,
+          512
+        ]
+      },
+      "acceptanceRef": "coverage/acceptance-closeout-0.1.46.json",
+      "runtimeEncoding": "RGB24-lossless"
+    },
+    {
+      "owner": "Bunker",
+      "name": "堡垒",
+      "sprite": "BunkerDeckBack",
+      "kind": "deckback",
+      "file": "deckback/BunkerDeckBack.zh-CN.png",
+      "width": 1505,
+      "height": 2048,
+      "sourceSha256": "9c930bb6537731fd30eab3e31cc5ef0dfecc5762ed87e2c5dd51de2e395bff41",
+      "masterSha256": "dd89291c890a0c6fd1d9d0a2d76d110b08b938dd698ca046f2a4230de9335ea6",
+      "artReview": "composite-v0.3-supplied-for-integration",
+      "liveStatus": "user-batch-accepted-rc.5",
+      "sourceEvidence": {
+        "hero": "Bunker",
+        "kind": "deckback",
+        "sprite": "BunkerDeckBack",
+        "bundle": "Sentinels2_Data\\StreamingAssets\\aa\\StandaloneWindows64\\corefullcards_assets_all_70b66f359eada31d6345dbbc18166589.bundle",
+        "atlas": "Bunker",
+        "texturePathID": -8833650133320185139,
+        "rect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 1505.0,
+          "height": 2048.0
+        },
+        "settingsRaw": 3073,
+        "size": [
+          1505,
+          2048
+        ]
+      },
+      "acceptanceRef": "coverage/acceptance-closeout-0.1.46.json",
+      "runtimeEncoding": "BC1-native-4x4-edge-padding",
+      "encodingReview": "2026-11-29 rc.5压缩版用户验收通过；仅截图与日志明确记录的场景构成直接观察。"
+    },
+    {
+      "owner": "Bunker",
+      "name": "堡垒",
+      "sprite": "BunkerDeckBack",
+      "kind": "thumbnail",
+      "file": "thumbnail/BunkerDeckBack.zh-CN.png",
+      "width": 600,
+      "height": 600,
+      "sourceSha256": "57328da2e607fd2703fec0955a432f32338c795e20f4618a66aaa8a330ded100",
+      "masterSha256": "dd89291c890a0c6fd1d9d0a2d76d110b08b938dd698ca046f2a4230de9335ea6",
+      "artReview": "composite-v0.3-supplied-for-integration",
+      "liveStatus": "user-batch-accepted-rc.5",
+      "sourceEvidence": {
+        "hero": "Bunker",
+        "kind": "thumbnail",
+        "sprite": "BunkerDeckBack",
+        "bundle": "Sentinels2_Data\\StreamingAssets\\aa\\StandaloneWindows64\\coresmallcards_assets_all_7e771c265713d397aa1d7ec590ba0eae.bundle",
+        "atlas": "Bunker",
+        "texturePathID": 2430342395688550417,
+        "rect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 600.0,
+          "height": 600.0
+        },
+        "settingsRaw": 3137,
+        "size": [
+          600,
+          600
+        ]
+      },
+      "acceptanceRef": "coverage/acceptance-closeout-0.1.46.json",
+      "runtimeEncoding": "RGB24-lossless"
+    },
+    {
+      "owner": "TheWraith",
+      "name": "幽魂",
+      "sprite": "TheWraithDeckBack",
+      "kind": "deckback",
+      "file": "deckback/TheWraithDeckBack.zh-CN.png",
+      "width": 1505,
+      "height": 2048,
+      "sourceSha256": "903b0faa152602b18ae5d2ebb6f4339d42ec007e217a6560882a142b0eb4802d",
+      "masterSha256": "a8b0ee57732aa6ae189e0dd605458c4c350aaed2166af82ce21fe1c20379d08b",
+      "artReview": "composite-v0.3-supplied-for-integration",
+      "liveStatus": "user-batch-accepted-rc.5",
+      "sourceEvidence": {
+        "hero": "TheWraith",
+        "kind": "deckback",
+        "sprite": "TheWraithDeckBack",
+        "bundle": "Sentinels2_Data\\StreamingAssets\\aa\\StandaloneWindows64\\corefullcards_assets_all_70b66f359eada31d6345dbbc18166589.bundle",
+        "atlas": "TheWraith",
+        "texturePathID": 7521315480952775977,
+        "rect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 1505.0,
+          "height": 2048.0
+        },
+        "settingsRaw": 3073,
+        "size": [
+          1505,
+          2048
+        ]
+      },
+      "acceptanceRef": "coverage/acceptance-closeout-0.1.46.json",
+      "runtimeEncoding": "BC1-native-4x4-edge-padding",
+      "encodingReview": "2026-11-29 rc.5压缩版用户验收通过；仅截图与日志明确记录的场景构成直接观察。"
+    },
+    {
+      "owner": "TheWraith",
+      "name": "幽魂",
+      "sprite": "TheWraithDeckBack",
+      "kind": "thumbnail",
+      "file": "thumbnail/TheWraithDeckBack.zh-CN.png",
+      "width": 600,
+      "height": 600,
+      "sourceSha256": "70479b9a2d1de528859762cff026d611612028415265be3a9bf92c23e2b6eafb",
+      "masterSha256": "a8b0ee57732aa6ae189e0dd605458c4c350aaed2166af82ce21fe1c20379d08b",
+      "artReview": "composite-v0.3-supplied-for-integration",
+      "liveStatus": "user-batch-accepted-rc.5",
+      "sourceEvidence": {
+        "hero": "TheWraith",
+        "kind": "thumbnail",
+        "sprite": "TheWraithDeckBack",
+        "bundle": "Sentinels2_Data\\StreamingAssets\\aa\\StandaloneWindows64\\coresmallcards_assets_all_7e771c265713d397aa1d7ec590ba0eae.bundle",
+        "atlas": "TheWraith",
+        "texturePathID": 1366478207121252046,
+        "rect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 600.0,
+          "height": 600.0
+        },
+        "settingsRaw": 3137,
+        "size": [
+          600,
+          600
+        ]
+      },
+      "acceptanceRef": "coverage/acceptance-closeout-0.1.46.json",
+      "runtimeEncoding": "RGB24-lossless"
+    },
+    {
+      "owner": "AbsoluteZero",
+      "name": "绝对零度",
+      "sprite": "AbsoluteZeroDeckBack",
+      "kind": "deckback",
+      "file": "deckback/AbsoluteZeroDeckBack.zh-CN.png",
+      "width": 1505,
+      "height": 2048,
+      "sourceSha256": "0a295c6e81cebbf74e264f77f2d9a0488092d3e6c504d14dd29e43cc464958e7",
+      "masterSha256": "167aea44d02354fed007eff44b051d721210a1c764d906572b3e1b45366d1aaa",
+      "artReview": "composite-v0.3-supplied-for-integration",
+      "liveStatus": "user-batch-accepted-rc.5",
+      "sourceEvidence": {
+        "hero": "AbsoluteZero",
+        "kind": "deckback",
+        "sprite": "AbsoluteZeroDeckBack",
+        "bundle": "Sentinels2_Data\\StreamingAssets\\aa\\StandaloneWindows64\\corefullcards_assets_all_70b66f359eada31d6345dbbc18166589.bundle",
+        "atlas": "AbsoluteZero",
+        "texturePathID": 8311155152743825547,
+        "rect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 1505.0,
+          "height": 2048.0
+        },
+        "settingsRaw": 3073,
+        "size": [
+          1505,
+          2048
+        ]
+      },
+      "acceptanceRef": "coverage/acceptance-closeout-0.1.46.json",
+      "runtimeEncoding": "BC1-native-4x4-edge-padding",
+      "encodingReview": "2026-11-29 rc.5压缩版用户验收通过；仅截图与日志明确记录的场景构成直接观察。"
+    },
+    {
+      "owner": "AbsoluteZero",
+      "name": "绝对零度",
+      "sprite": "AbsoluteZeroDeckBack",
+      "kind": "thumbnail",
+      "file": "thumbnail/AbsoluteZeroDeckBack.zh-CN.png",
+      "width": 600,
+      "height": 600,
+      "sourceSha256": "6fb05ca9bdea75f185c72c8209066d3e3028c380853ccd28db6efd9cdc0309fe",
+      "masterSha256": "167aea44d02354fed007eff44b051d721210a1c764d906572b3e1b45366d1aaa",
+      "artReview": "composite-v0.3-supplied-for-integration",
+      "liveStatus": "user-batch-accepted-rc.5",
+      "sourceEvidence": {
+        "hero": "AbsoluteZero",
+        "kind": "thumbnail",
+        "sprite": "AbsoluteZeroDeckBack",
+        "bundle": "Sentinels2_Data\\StreamingAssets\\aa\\StandaloneWindows64\\coresmallcards_assets_all_7e771c265713d397aa1d7ec590ba0eae.bundle",
+        "atlas": "AbsoluteZero",
+        "texturePathID": -3329997470414972711,
+        "rect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 600.0,
+          "height": 600.0
+        },
+        "settingsRaw": 3137,
+        "size": [
+          600,
+          600
+        ]
+      },
+      "acceptanceRef": "coverage/acceptance-closeout-0.1.46.json",
+      "runtimeEncoding": "RGB24-lossless"
+    },
+    {
+      "owner": "Ra",
+      "name": "拉神",
+      "sprite": "RaDeckBack",
+      "kind": "deckback",
+      "file": "deckback/RaDeckBack.zh-CN.png",
+      "width": 1505,
+      "height": 2048,
+      "sourceSha256": "32b138859ac115fccdf42c58d121b7b85fc8f1e829607b59c9787b10688cb7cc",
+      "masterSha256": "e67e1d4ebb2c76b134885bba9fc5d187d6715f5655043e8d43ec6b8bf75c7c1c",
+      "artReview": "composite-v0.3-supplied-for-integration",
+      "liveStatus": "user-batch-accepted-rc.5",
+      "sourceEvidence": {
+        "hero": "Ra",
+        "kind": "deckback",
+        "sprite": "RaDeckBack",
+        "bundle": "Sentinels2_Data\\StreamingAssets\\aa\\StandaloneWindows64\\corefullcards_assets_all_70b66f359eada31d6345dbbc18166589.bundle",
+        "atlas": "Ra",
+        "texturePathID": 738490964948372151,
+        "rect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 1505.0,
+          "height": 2048.0
+        },
+        "settingsRaw": 3073,
+        "size": [
+          1505,
+          2048
+        ]
+      },
+      "acceptanceRef": "coverage/acceptance-closeout-0.1.46.json",
+      "runtimeEncoding": "BC1-native-4x4-edge-padding",
+      "encodingReview": "2026-11-29 rc.5压缩版用户验收通过；仅截图与日志明确记录的场景构成直接观察。"
+    },
+    {
+      "owner": "Ra",
+      "name": "拉神",
+      "sprite": "RaDeckBack",
+      "kind": "thumbnail",
+      "file": "thumbnail/RaDeckBack.zh-CN.png",
+      "width": 600,
+      "height": 600,
+      "sourceSha256": "afcf21af539012adf63ed09d7bcaa4acf294fb35a2b10f9e8373f90f099c75f4",
+      "masterSha256": "e67e1d4ebb2c76b134885bba9fc5d187d6715f5655043e8d43ec6b8bf75c7c1c",
+      "artReview": "composite-v0.3-supplied-for-integration",
+      "liveStatus": "user-batch-accepted-rc.5",
+      "sourceEvidence": {
+        "hero": "Ra",
+        "kind": "thumbnail",
+        "sprite": "RaDeckBack",
+        "bundle": "Sentinels2_Data\\StreamingAssets\\aa\\StandaloneWindows64\\coresmallcards_assets_all_7e771c265713d397aa1d7ec590ba0eae.bundle",
+        "atlas": "Ra",
+        "texturePathID": 8290960534376390174,
+        "rect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 600.0,
+          "height": 600.0
+        },
+        "settingsRaw": 3137,
+        "size": [
+          600,
+          600
+        ]
+      },
+      "acceptanceRef": "coverage/acceptance-closeout-0.1.46.json",
+      "runtimeEncoding": "RGB24-lossless"
+    },
+    {
+      "owner": "Haka",
+      "name": "哈卡",
+      "sprite": "HakaDeckBack",
+      "kind": "deckback",
+      "file": "deckback/HakaDeckBack.zh-CN.png",
+      "width": 1505,
+      "height": 2048,
+      "sourceSha256": "901c3b93a16a1816b8d7c5ba6c26ab0f225a79f8002f4d669494ece1563a3394",
+      "masterSha256": "7a13759b97b7cf91d026ea809fd7c8fe6343e28fb0bbe9f114c10a1a7aef2551",
+      "artReview": "composite-v0.3-supplied-for-integration",
+      "liveStatus": "user-batch-accepted-rc.5",
+      "sourceEvidence": {
+        "hero": "Haka",
+        "kind": "deckback",
+        "sprite": "HakaDeckBack",
+        "bundle": "Sentinels2_Data\\StreamingAssets\\aa\\StandaloneWindows64\\corefullcards_assets_all_70b66f359eada31d6345dbbc18166589.bundle",
+        "atlas": "Haka",
+        "texturePathID": -1916239197971423738,
+        "rect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 1505.0,
+          "height": 2048.0
+        },
+        "settingsRaw": 3073,
+        "size": [
+          1505,
+          2048
+        ]
+      },
+      "acceptanceRef": "coverage/acceptance-closeout-0.1.46.json",
+      "runtimeEncoding": "BC1-native-4x4-edge-padding",
+      "encodingReview": "2026-11-29 rc.5压缩版用户验收通过；仅截图与日志明确记录的场景构成直接观察。"
+    },
+    {
+      "owner": "Haka",
+      "name": "哈卡",
+      "sprite": "HakaDeckBack",
+      "kind": "thumbnail",
+      "file": "thumbnail/HakaDeckBack.zh-CN.png",
+      "width": 600,
+      "height": 600,
+      "sourceSha256": "32c56407822842791c02f6030861ee45939b8c1355013000d1955cfd07e21047",
+      "masterSha256": "7a13759b97b7cf91d026ea809fd7c8fe6343e28fb0bbe9f114c10a1a7aef2551",
+      "artReview": "composite-v0.3-supplied-for-integration",
+      "liveStatus": "user-batch-accepted-rc.5",
+      "sourceEvidence": {
+        "hero": "Haka",
+        "kind": "thumbnail",
+        "sprite": "HakaDeckBack",
+        "bundle": "Sentinels2_Data\\StreamingAssets\\aa\\StandaloneWindows64\\coresmallcards_assets_all_7e771c265713d397aa1d7ec590ba0eae.bundle",
+        "atlas": "Haka",
+        "texturePathID": 2549120043085469372,
+        "rect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 600.0,
+          "height": 600.0
+        },
+        "settingsRaw": 3137,
+        "size": [
+          600,
+          600
+        ]
+      },
+      "acceptanceRef": "coverage/acceptance-closeout-0.1.46.json",
+      "runtimeEncoding": "RGB24-lossless"
+    },
+    {
+      "owner": "Fanatic",
+      "name": "狂信",
+      "sprite": "FanaticDeckBack",
+      "kind": "deckback",
+      "file": "deckback/FanaticDeckBack.zh-CN.png",
+      "width": 1505,
+      "height": 2048,
+      "sourceSha256": "416c947ba87ee3d24d8114ddd18d561db128bda2c308013b258c2e48dee3ecf0",
+      "masterSha256": "e9ab437e722ec73c53aae20a9cef29c589238470aa13dab2339b40180e584a1d",
+      "artReview": "composite-v0.3-supplied-for-integration",
+      "liveStatus": "user-batch-accepted-rc.5",
+      "sourceEvidence": {
+        "hero": "Fanatic",
+        "kind": "deckback",
+        "sprite": "FanaticDeckBack",
+        "bundle": "Sentinels2_Data\\StreamingAssets\\aa\\StandaloneWindows64\\corefullcards_assets_all_70b66f359eada31d6345dbbc18166589.bundle",
+        "atlas": "Fanatic",
+        "texturePathID": 7152896707637804898,
+        "rect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 1505.0,
+          "height": 2048.0
+        },
+        "settingsRaw": 3073,
+        "size": [
+          1505,
+          2048
+        ]
+      },
+      "acceptanceRef": "coverage/acceptance-closeout-0.1.46.json",
+      "runtimeEncoding": "BC1-native-4x4-edge-padding",
+      "encodingReview": "2026-11-29 rc.5压缩版用户验收通过；仅截图与日志明确记录的场景构成直接观察。"
+    },
+    {
+      "owner": "Fanatic",
+      "name": "狂信",
+      "sprite": "FanaticDeckBack",
+      "kind": "thumbnail",
+      "file": "thumbnail/FanaticDeckBack.zh-CN.png",
+      "width": 600,
+      "height": 600,
+      "sourceSha256": "4016878c843e7f0a405db037311cfa3912a561942363c92b52d7eaf9019ab9bf",
+      "masterSha256": "e9ab437e722ec73c53aae20a9cef29c589238470aa13dab2339b40180e584a1d",
+      "artReview": "composite-v0.3-supplied-for-integration",
+      "liveStatus": "user-batch-accepted-rc.5",
+      "sourceEvidence": {
+        "hero": "Fanatic",
+        "kind": "thumbnail",
+        "sprite": "FanaticDeckBack",
+        "bundle": "Sentinels2_Data\\StreamingAssets\\aa\\StandaloneWindows64\\coresmallcards_assets_all_7e771c265713d397aa1d7ec590ba0eae.bundle",
+        "atlas": "Fanatic",
+        "texturePathID": 4747217879421311673,
+        "rect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 600.0,
+          "height": 600.0
+        },
+        "settingsRaw": 3137,
+        "size": [
+          600,
+          600
+        ]
+      },
+      "acceptanceRef": "coverage/acceptance-closeout-0.1.46.json",
+      "runtimeEncoding": "RGB24-lossless"
+    },
+    {
+      "owner": "Unity",
+      "name": "优妮蒂",
+      "sprite": "UnityDeckBack",
+      "kind": "deckback",
+      "file": "deckback/UnityDeckBack.zh-CN.png",
+      "width": 1505,
+      "height": 2048,
+      "sourceSha256": "f729c1707e53bad10480f10f3865833d387b4444398b1b678254631aaaecb66d",
+      "masterSha256": "84e481480bbb18fc9d94b1508fa0d6be44ba56e48e89d5c721143ba57ed2c4e5",
+      "artReview": "composite-v0.3-supplied-for-integration",
+      "liveStatus": "user-batch-accepted-rc.5",
+      "sourceEvidence": {
+        "hero": "Unity",
+        "kind": "deckback",
+        "sprite": "UnityDeckBack",
+        "bundle": "Sentinels2_Data\\StreamingAssets\\aa\\StandaloneWindows64\\corefullcards_assets_all_70b66f359eada31d6345dbbc18166589.bundle",
+        "atlas": "Unity",
+        "texturePathID": -1429475449680412927,
+        "rect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 1505.0,
+          "height": 2048.0
+        },
+        "settingsRaw": 3073,
+        "size": [
+          1505,
+          2048
+        ]
+      },
+      "acceptanceRef": "coverage/acceptance-closeout-0.1.46.json",
+      "runtimeEncoding": "BC1-native-4x4-edge-padding",
+      "encodingReview": "2026-11-29 rc.5压缩版用户验收通过；仅截图与日志明确记录的场景构成直接观察。"
+    },
+    {
+      "owner": "Unity",
+      "name": "优妮蒂",
+      "sprite": "UnityDeckBack",
+      "kind": "thumbnail",
+      "file": "thumbnail/UnityDeckBack.zh-CN.png",
+      "width": 512,
+      "height": 512,
+      "sourceSha256": "b6c939a2b3c844004a64084b63f586ea87dac77e46c5550bb12fca64eeb1e540",
+      "masterSha256": "84e481480bbb18fc9d94b1508fa0d6be44ba56e48e89d5c721143ba57ed2c4e5",
+      "artReview": "composite-v0.3-supplied-for-integration",
+      "liveStatus": "user-batch-accepted-rc.5",
+      "sourceEvidence": {
+        "hero": "Unity",
+        "kind": "thumbnail",
+        "sprite": "UnityDeckBack",
+        "bundle": "Sentinels2_Data\\StreamingAssets\\aa\\StandaloneWindows64\\coresmallcards_assets_all_7e771c265713d397aa1d7ec590ba0eae.bundle",
+        "atlas": "Unity",
+        "texturePathID": -7957940167178984940,
+        "rect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 512.0,
+          "height": 512.0
+        },
+        "settingsRaw": 3137,
+        "size": [
+          512,
+          512
+        ]
+      },
+      "acceptanceRef": "coverage/acceptance-closeout-0.1.46.json",
+      "runtimeEncoding": "RGB24-lossless"
+    },
+    {
+      "owner": "Tempest",
+      "name": "风暴",
+      "sprite": "TempestDeckBack",
+      "kind": "deckback",
+      "file": "deckback/TempestDeckBack.zh-CN.png",
+      "width": 1505,
+      "height": 2048,
+      "sourceSha256": "22c42abbcb799f321be000b90d42f234ea6c2bb74abb87c01e61c4b413605ae6",
+      "masterSha256": "7add1151d36ef1daf148dece2975e5beed324d73b4f0bbcc7b19717827191ddb",
+      "artReview": "composite-v0.3-supplied-for-integration",
+      "liveStatus": "user-batch-accepted-rc.5",
+      "sourceEvidence": {
+        "hero": "Tempest",
+        "kind": "deckback",
+        "sprite": "TempestDeckBack",
+        "bundle": "Sentinels2_Data\\StreamingAssets\\aa\\StandaloneWindows64\\corefullcards_assets_all_70b66f359eada31d6345dbbc18166589.bundle",
+        "atlas": "Tempest",
+        "texturePathID": -7815462540085411642,
+        "rect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 1505.0,
+          "height": 2048.0
+        },
+        "settingsRaw": 3073,
+        "size": [
+          1505,
+          2048
+        ]
+      },
+      "acceptanceRef": "coverage/acceptance-closeout-0.1.46.json",
+      "runtimeEncoding": "BC1-native-4x4-edge-padding",
+      "encodingReview": "2026-11-29 rc.5压缩版用户验收通过；仅截图与日志明确记录的场景构成直接观察。"
+    },
+    {
+      "owner": "Tempest",
+      "name": "风暴",
+      "sprite": "TempestDeckBack",
+      "kind": "thumbnail",
+      "file": "thumbnail/TempestDeckBack.zh-CN.png",
+      "width": 600,
+      "height": 600,
+      "sourceSha256": "9fbcf7f4d88dbc524a3d02d17986af15164f92e5f33c6b5a9b788d329762bf5d",
+      "masterSha256": "7add1151d36ef1daf148dece2975e5beed324d73b4f0bbcc7b19717827191ddb",
+      "artReview": "composite-v0.3-supplied-for-integration",
+      "liveStatus": "user-batch-accepted-rc.5",
+      "sourceEvidence": {
+        "hero": "Tempest",
+        "kind": "thumbnail",
+        "sprite": "TempestDeckBack",
+        "bundle": "Sentinels2_Data\\StreamingAssets\\aa\\StandaloneWindows64\\coresmallcards_assets_all_7e771c265713d397aa1d7ec590ba0eae.bundle",
+        "atlas": "Tempest",
+        "texturePathID": -8038546523736635050,
+        "rect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 600.0,
+          "height": 600.0
+        },
+        "settingsRaw": 3137,
+        "size": [
+          600,
+          600
+        ]
+      },
+      "acceptanceRef": "coverage/acceptance-closeout-0.1.46.json",
+      "runtimeEncoding": "RGB24-lossless"
+    },
+    {
+      "owner": "CaptainCosmic",
+      "name": "宇宙队长",
+      "sprite": "CaptainCosmicDeckBack",
+      "kind": "deckback",
+      "file": "deckback/CaptainCosmicDeckBack.zh-CN.png",
+      "width": 1505,
+      "height": 2048,
+      "sourceSha256": "3dbd11f59900503c8e6f47dbc3604163fc81f94dc8ebc7911a034ab4be87a2f5",
+      "masterSha256": "d2b494464b349d39e5b13663725a5313d95c7294e8eb2d32b78999fb301013d9",
+      "artReview": "composite-v0.3-supplied-for-integration",
+      "liveStatus": "user-batch-accepted-rc.5",
+      "sourceEvidence": {
+        "hero": "CaptainCosmic",
+        "kind": "deckback",
+        "sprite": "CaptainCosmicDeckBack",
+        "bundle": "Sentinels2_Data\\StreamingAssets\\aa\\StandaloneWindows64\\corefullcards_assets_all_70b66f359eada31d6345dbbc18166589.bundle",
+        "atlas": "CaptainCosmic",
+        "texturePathID": -7623654434492022930,
+        "rect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 1505.0,
+          "height": 2048.0
+        },
+        "settingsRaw": 3073,
+        "size": [
+          1505,
+          2048
+        ]
+      },
+      "acceptanceRef": "coverage/acceptance-closeout-0.1.46.json",
+      "runtimeEncoding": "BC1-native-4x4-edge-padding",
+      "encodingReview": "2026-11-29 rc.5压缩版用户验收通过；仅截图与日志明确记录的场景构成直接观察。"
+    },
+    {
+      "owner": "CaptainCosmic",
+      "name": "宇宙队长",
+      "sprite": "CaptainCosmicDeckBack",
+      "kind": "thumbnail",
+      "file": "thumbnail/CaptainCosmicDeckBack.zh-CN.png",
+      "width": 600,
+      "height": 600,
+      "sourceSha256": "e30002042301bfd981c851fa3ad14e685a300d9a31900535d887c17e3cf05d77",
+      "masterSha256": "d2b494464b349d39e5b13663725a5313d95c7294e8eb2d32b78999fb301013d9",
+      "artReview": "composite-v0.3-supplied-for-integration",
+      "liveStatus": "user-batch-accepted-rc.5",
+      "sourceEvidence": {
+        "hero": "CaptainCosmic",
+        "kind": "thumbnail",
+        "sprite": "CaptainCosmicDeckBack",
+        "bundle": "Sentinels2_Data\\StreamingAssets\\aa\\StandaloneWindows64\\coresmallcards_assets_all_7e771c265713d397aa1d7ec590ba0eae.bundle",
+        "atlas": "CaptainCosmic",
+        "texturePathID": -679911974370845105,
+        "rect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 600.0,
+          "height": 600.0
+        },
+        "settingsRaw": 3137,
+        "size": [
+          600,
+          600
+        ]
+      },
+      "acceptanceRef": "coverage/acceptance-closeout-0.1.46.json",
+      "runtimeEncoding": "RGB24-lossless"
+    },
+    {
+      "owner": "Legacy",
+      "name": "传承侠",
+      "sprite": "LegacyCharacter",
+      "kind": "front",
+      "file": "front/LegacyCharacter.zh-CN.png",
+      "width": 1200,
+      "height": 2030,
+      "sourceSha256": "7247662f1af1ebde82bdc7e9e3c1fc78c1a39c5203f60bfe9e7fe0ad3c038273",
+      "masterSha256": "1eabeb0d6401a412c3bf2884eb87d1b33fbdffca031cdf77bc34dc38a995af4a",
+      "artReview": "front-v0.1-user-initial-review-passed",
+      "liveStatus": "user-batch-accepted-rc.5",
+      "acceptanceRef": "coverage/acceptance-closeout-0.1.46.json",
+      "sourceEvidence": {
+        "hero": "Legacy",
+        "sprite": "LegacyCharacter",
+        "bundle": "Sentinels2_Data\\StreamingAssets\\aa\\StandaloneWindows64\\corefullcards_assets_all_70b66f359eada31d6345dbbc18166589.bundle",
+        "bundleSha256": "4dde3dec227b78d7270da9e89ad45d9ae739f402504c971f726dec05788e9dea",
+        "rect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 1200.0,
+          "height": 2030.0
+        },
+        "textureRect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 1200.0,
+          "height": 2030.0
+        },
+        "texturePathId": 1776164307998281984,
+        "atlasPathId": 1776364714264711979
+      },
+      "runtimeEncoding": "RGB24-lossless"
+    },
+    {
+      "owner": "Tachyon",
+      "name": "快子",
+      "sprite": "TachyonCharacter",
+      "kind": "front",
+      "file": "front/TachyonCharacter.zh-CN.png",
+      "width": 1200,
+      "height": 2030,
+      "sourceSha256": "803ba2280f3166ec095037cf802c27ccfb4204c194774c82a5d39283d6fbc07f",
+      "masterSha256": "ff000d98c5783478b5988995245b46c5d7fb51beeae96e77fedae3acc2b1e640",
+      "artReview": "front-v0.1-user-initial-review-passed",
+      "liveStatus": "user-batch-accepted-rc.5",
+      "acceptanceRef": "coverage/acceptance-closeout-0.1.46.json",
+      "sourceEvidence": {
+        "hero": "Tachyon",
+        "sprite": "TachyonCharacter",
+        "bundle": "Sentinels2_Data\\StreamingAssets\\aa\\StandaloneWindows64\\corefullcards_assets_all_70b66f359eada31d6345dbbc18166589.bundle",
+        "bundleSha256": "4dde3dec227b78d7270da9e89ad45d9ae739f402504c971f726dec05788e9dea",
+        "rect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 1200.0,
+          "height": 2030.0
+        },
+        "textureRect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 1200.0,
+          "height": 2030.0
+        },
+        "texturePathId": 1025820031488271247,
+        "atlasPathId": 1025907173895946395
+      },
+      "runtimeEncoding": "RGB24-lossless"
+    },
+    {
+      "owner": "TheArgentAdept",
+      "name": "银音秘师",
+      "sprite": "TheArgentAdeptCharacter",
+      "kind": "front",
+      "file": "front/TheArgentAdeptCharacter.zh-CN.png",
+      "width": 1200,
+      "height": 2030,
+      "sourceSha256": "5d2bd3d78925f495c8d87a9d58c60d28c1470ad0e0e8b7e8fc7927d65a1dd608",
+      "masterSha256": "b82dc64884ac78967309d8ce5eff768c24f87a4d10b3b2cb57a4247b99d2f9d6",
+      "artReview": "front-v0.1-user-initial-review-passed",
+      "liveStatus": "user-batch-accepted-rc.5",
+      "acceptanceRef": "coverage/acceptance-closeout-0.1.46.json",
+      "sourceEvidence": {
+        "hero": "TheArgentAdept",
+        "sprite": "TheArgentAdeptCharacter",
+        "bundle": "Sentinels2_Data\\StreamingAssets\\aa\\StandaloneWindows64\\corefullcards_assets_all_70b66f359eada31d6345dbbc18166589.bundle",
+        "bundleSha256": "4dde3dec227b78d7270da9e89ad45d9ae739f402504c971f726dec05788e9dea",
+        "rect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 1200.0,
+          "height": 2030.0
+        },
+        "textureRect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 1200.0,
+          "height": 2030.0
+        },
+        "texturePathId": 6799450228486240551,
+        "atlasPathId": 6799419682114631686
+      },
+      "runtimeEncoding": "RGB24-lossless"
+    },
+    {
+      "owner": "Bunker",
+      "name": "堡垒",
+      "sprite": "BunkerCharacter",
+      "kind": "front",
+      "file": "front/BunkerCharacter.zh-CN.png",
+      "width": 1200,
+      "height": 2030,
+      "sourceSha256": "5c2201116201d8db42e7bee65a2d9e6ad487769baa8dd20aa243dc50d2fe75a4",
+      "masterSha256": "dd89291c890a0c6fd1d9d0a2d76d110b08b938dd698ca046f2a4230de9335ea6",
+      "artReview": "front-v0.1-user-initial-review-passed",
+      "liveStatus": "user-batch-accepted-rc.5",
+      "acceptanceRef": "coverage/acceptance-closeout-0.1.46.json",
+      "sourceEvidence": {
+        "hero": "Bunker",
+        "sprite": "BunkerCharacter",
+        "bundle": "Sentinels2_Data\\StreamingAssets\\aa\\StandaloneWindows64\\corefullcards_assets_all_70b66f359eada31d6345dbbc18166589.bundle",
+        "bundleSha256": "4dde3dec227b78d7270da9e89ad45d9ae739f402504c971f726dec05788e9dea",
+        "rect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 1200.0,
+          "height": 2030.0
+        },
+        "textureRect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 1200.0,
+          "height": 2030.0
+        },
+        "texturePathId": -8833583494861874274,
+        "atlasPathId": -8833594632343585621
+      },
+      "runtimeEncoding": "RGB24-lossless"
+    },
+    {
+      "owner": "TheWraith",
+      "name": "幽魂",
+      "sprite": "TheWraithCharacter",
+      "kind": "front",
+      "file": "front/TheWraithCharacter.zh-CN.png",
+      "width": 1200,
+      "height": 2030,
+      "sourceSha256": "f4cdf3b8a29f0c36c0aec993cec4bd31b7c92279fb95eb4d4eff7403128972a2",
+      "masterSha256": "a8b0ee57732aa6ae189e0dd605458c4c350aaed2166af82ce21fe1c20379d08b",
+      "artReview": "front-v0.1-user-initial-review-passed",
+      "liveStatus": "user-batch-accepted-rc.5",
+      "acceptanceRef": "coverage/acceptance-closeout-0.1.46.json",
+      "sourceEvidence": {
+        "hero": "TheWraith",
+        "sprite": "TheWraithCharacter",
+        "bundle": "Sentinels2_Data\\StreamingAssets\\aa\\StandaloneWindows64\\corefullcards_assets_all_70b66f359eada31d6345dbbc18166589.bundle",
+        "bundleSha256": "4dde3dec227b78d7270da9e89ad45d9ae739f402504c971f726dec05788e9dea",
+        "rect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 1200.0,
+          "height": 2030.0
+        },
+        "textureRect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 1200.0,
+          "height": 2030.0
+        },
+        "texturePathId": 7521446890229155985,
+        "atlasPathId": 7521391783767345953
+      },
+      "runtimeEncoding": "RGB24-lossless"
+    },
+    {
+      "owner": "AbsoluteZero",
+      "name": "绝对零度",
+      "sprite": "AbsoluteZeroCharacter",
+      "kind": "front",
+      "file": "front/AbsoluteZeroCharacter.zh-CN.png",
+      "width": 1200,
+      "height": 2030,
+      "sourceSha256": "40a89886b1abd92acb6aef5778c3ac907e9e7f0454cc0d38eba403e17fc50e51",
+      "masterSha256": "167aea44d02354fed007eff44b051d721210a1c764d906572b3e1b45366d1aaa",
+      "artReview": "front-v0.1-user-initial-review-passed",
+      "liveStatus": "user-batch-accepted-rc.5",
+      "acceptanceRef": "coverage/acceptance-closeout-0.1.46.json",
+      "sourceEvidence": {
+        "hero": "AbsoluteZero",
+        "sprite": "AbsoluteZeroCharacter",
+        "bundle": "Sentinels2_Data\\StreamingAssets\\aa\\StandaloneWindows64\\corefullcards_assets_all_70b66f359eada31d6345dbbc18166589.bundle",
+        "bundleSha256": "4dde3dec227b78d7270da9e89ad45d9ae739f402504c971f726dec05788e9dea",
+        "rect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 1200.0,
+          "height": 2030.0
+        },
+        "textureRect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 1200.0,
+          "height": 2030.0
+        },
+        "texturePathId": 8311378100514750911,
+        "atlasPathId": 8311372151573088059
+      },
+      "runtimeEncoding": "RGB24-lossless"
+    },
+    {
+      "owner": "Ra",
+      "name": "拉神",
+      "sprite": "RaCharacter",
+      "kind": "front",
+      "file": "front/RaCharacter.zh-CN.png",
+      "width": 1200,
+      "height": 2030,
+      "sourceSha256": "544832f2ea5d2ad707341e6c5ee972bb40cf2cdd12f2bf92c5cdcf175715ef56",
+      "masterSha256": "e67e1d4ebb2c76b134885bba9fc5d187d6715f5655043e8d43ec6b8bf75c7c1c",
+      "artReview": "front-v0.1-user-initial-review-passed",
+      "liveStatus": "user-batch-accepted-rc.5",
+      "acceptanceRef": "coverage/acceptance-closeout-0.1.46.json",
+      "sourceEvidence": {
+        "hero": "Ra",
+        "sprite": "RaCharacter",
+        "bundle": "Sentinels2_Data\\StreamingAssets\\aa\\StandaloneWindows64\\corefullcards_assets_all_70b66f359eada31d6345dbbc18166589.bundle",
+        "bundleSha256": "4dde3dec227b78d7270da9e89ad45d9ae739f402504c971f726dec05788e9dea",
+        "rect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 1200.0,
+          "height": 2030.0
+        },
+        "textureRect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 1200.0,
+          "height": 2030.0
+        },
+        "texturePathId": 738356041516494648,
+        "atlasPathId": 738556054515399728
+      },
+      "runtimeEncoding": "RGB24-lossless"
+    },
+    {
+      "owner": "Haka",
+      "name": "哈卡",
+      "sprite": "HakaCharacter",
+      "kind": "front",
+      "file": "front/HakaCharacter.zh-CN.png",
+      "width": 1200,
+      "height": 2030,
+      "sourceSha256": "6a196c43defd68a87d3c1b7f022f01694315985837ebf9c1fb20ef8d9f862612",
+      "masterSha256": "7a13759b97b7cf91d026ea809fd7c8fe6343e28fb0bbe9f114c10a1a7aef2551",
+      "artReview": "front-v0.1-user-initial-review-passed",
+      "liveStatus": "user-batch-accepted-rc.5",
+      "acceptanceRef": "coverage/acceptance-closeout-0.1.46.json",
+      "sourceEvidence": {
+        "hero": "Haka",
+        "sprite": "HakaCharacter",
+        "bundle": "Sentinels2_Data\\StreamingAssets\\aa\\StandaloneWindows64\\corefullcards_assets_all_70b66f359eada31d6345dbbc18166589.bundle",
+        "bundleSha256": "4dde3dec227b78d7270da9e89ad45d9ae739f402504c971f726dec05788e9dea",
+        "rect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 1200.0,
+          "height": 2030.0
+        },
+        "textureRect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 1200.0,
+          "height": 2030.0
+        },
+        "texturePathId": -1916171237523140532,
+        "atlasPathId": -1916240700220121156
+      },
+      "runtimeEncoding": "RGB24-lossless"
+    },
+    {
+      "owner": "Fanatic",
+      "name": "狂信",
+      "sprite": "FanaticCharacter",
+      "kind": "front",
+      "file": "front/FanaticCharacter.zh-CN.png",
+      "width": 1200,
+      "height": 2030,
+      "sourceSha256": "df97c4237935c3cfbefaf1991d8eac4333bd7e3b2a571007dc4a9c59d146d05f",
+      "masterSha256": "e9ab437e722ec73c53aae20a9cef29c589238470aa13dab2339b40180e584a1d",
+      "artReview": "front-v0.1-user-initial-review-passed",
+      "liveStatus": "user-batch-accepted-rc.5",
+      "acceptanceRef": "coverage/acceptance-closeout-0.1.46.json",
+      "sourceEvidence": {
+        "hero": "Fanatic",
+        "sprite": "FanaticCharacter",
+        "bundle": "Sentinels2_Data\\StreamingAssets\\aa\\StandaloneWindows64\\corefullcards_assets_all_70b66f359eada31d6345dbbc18166589.bundle",
+        "bundleSha256": "4dde3dec227b78d7270da9e89ad45d9ae739f402504c971f726dec05788e9dea",
+        "rect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 1200.0,
+          "height": 2030.0
+        },
+        "textureRect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 1200.0,
+          "height": 2030.0
+        },
+        "texturePathId": 7152901682497426237,
+        "atlasPathId": 7152942209904574857
+      },
+      "runtimeEncoding": "RGB24-lossless"
+    },
+    {
+      "owner": "Unity",
+      "name": "优妮蒂",
+      "sprite": "UnityCharacter",
+      "kind": "front",
+      "file": "front/UnityCharacter.zh-CN.png",
+      "width": 1200,
+      "height": 2030,
+      "sourceSha256": "d16a8f64f24793137a4d9f8f04bda1813c51f55a33d4076b61a1abd9a919ff08",
+      "masterSha256": "84e481480bbb18fc9d94b1508fa0d6be44ba56e48e89d5c721143ba57ed2c4e5",
+      "artReview": "front-v0.1-user-initial-review-passed",
+      "liveStatus": "user-batch-accepted-rc.5",
+      "acceptanceRef": "coverage/acceptance-closeout-0.1.46.json",
+      "sourceEvidence": {
+        "hero": "Unity",
+        "sprite": "UnityCharacter",
+        "bundle": "Sentinels2_Data\\StreamingAssets\\aa\\StandaloneWindows64\\corefullcards_assets_all_70b66f359eada31d6345dbbc18166589.bundle",
+        "bundleSha256": "4dde3dec227b78d7270da9e89ad45d9ae739f402504c971f726dec05788e9dea",
+        "rect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 1200.0,
+          "height": 2030.0
+        },
+        "textureRect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 1200.0,
+          "height": 2030.0
+        },
+        "texturePathId": -1429609441996425583,
+        "atlasPathId": -1429361316501736489
+      },
+      "runtimeEncoding": "RGB24-lossless"
+    },
+    {
+      "owner": "Tempest",
+      "name": "风暴",
+      "sprite": "TempestCharacter",
+      "kind": "front",
+      "file": "front/TempestCharacter.zh-CN.png",
+      "width": 1200,
+      "height": 2030,
+      "sourceSha256": "b7418a32d5e22448f185e923f832270cb44cd8c518821e56136bed4aa89bfae8",
+      "masterSha256": "7add1151d36ef1daf148dece2975e5beed324d73b4f0bbcc7b19717827191ddb",
+      "artReview": "front-v0.1-user-initial-review-passed",
+      "liveStatus": "user-batch-accepted-rc.5",
+      "acceptanceRef": "coverage/acceptance-closeout-0.1.46.json",
+      "sourceEvidence": {
+        "hero": "Tempest",
+        "sprite": "TempestCharacter",
+        "bundle": "Sentinels2_Data\\StreamingAssets\\aa\\StandaloneWindows64\\corefullcards_assets_all_70b66f359eada31d6345dbbc18166589.bundle",
+        "bundleSha256": "4dde3dec227b78d7270da9e89ad45d9ae739f402504c971f726dec05788e9dea",
+        "rect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 1200.0,
+          "height": 2030.0
+        },
+        "textureRect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 1200.0,
+          "height": 2030.0
+        },
+        "texturePathId": -7815680777959661045,
+        "atlasPathId": -7815633871441768268
+      },
+      "runtimeEncoding": "RGB24-lossless"
+    },
+    {
+      "owner": "CaptainCosmic",
+      "name": "宇宙队长",
+      "sprite": "CaptainCosmicCharacter",
+      "kind": "front",
+      "file": "front/CaptainCosmicCharacter.zh-CN.png",
+      "width": 1200,
+      "height": 2030,
+      "sourceSha256": "1255622cb9af8e0eb6e6d8439849c3577db6f542eedeb7ed0159419af8b4d1bd",
+      "masterSha256": "d2b494464b349d39e5b13663725a5313d95c7294e8eb2d32b78999fb301013d9",
+      "artReview": "front-v0.1-user-initial-review-passed",
+      "liveStatus": "user-batch-accepted-rc.5",
+      "acceptanceRef": "coverage/acceptance-closeout-0.1.46.json",
+      "sourceEvidence": {
+        "hero": "CaptainCosmic",
+        "sprite": "CaptainCosmicCharacter",
+        "bundle": "Sentinels2_Data\\StreamingAssets\\aa\\StandaloneWindows64\\corefullcards_assets_all_70b66f359eada31d6345dbbc18166589.bundle",
+        "bundleSha256": "4dde3dec227b78d7270da9e89ad45d9ae739f402504c971f726dec05788e9dea",
+        "rect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 1200.0,
+          "height": 2030.0
+        },
+        "textureRect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 1200.0,
+          "height": 2030.0
+        },
+        "texturePathId": -7623685134818359525,
+        "atlasPathId": -7623525380704632079
+      },
+      "runtimeEncoding": "RGB24-lossless"
+    }
+  ]
+}

@@ -24,11 +24,11 @@ class PlayerInstallerTests(unittest.TestCase):
         self.put(self.game,'BepInEx/plugins/OtherMod/Other.dll',b'other mod')
         shutil.copy2(ROOT/'release/Manage.ps1',self.kit/'Manage.ps1')
         self.files={self.plugin+'SotM2ChinesePrototype.dll':b'new plugin',self.plugin+'display-rules.json':b'new rules',
-            self.plugin+'sample-texts.json':b'new text','BepInEx/config/sotm2.zh.prototype.cfg':b'[Prototype]\nEnableChinese = true\n',
+            self.plugin+'sample-texts.json':b'new text',self.plugin+'hero-art.zip':b'accepted hero art','BepInEx/config/sotm2.zh.prototype.cfg':b'[Prototype]\nEnableChinese = true\n',
             'BepInEx/core/base.dll':b'loader','dotnet/coreclr.dll':b'coreclr','winhttp.dll':b'doorstop',
             'BepInEx/config/BepInEx.cfg':b'[IL2CPP]\nUpdateInteropAssemblies = false\nPreloadIL2CPPInteropAssemblies = true\n'}
         for n,b in self.files.items():self.put(self.kit/'payload',n,b)
-        self.manifest=dict(product='SotM2ChinesePlayer',version='0.1.45-rc.1',flavor='player-no-diagnostics',
+        self.manifest=dict(product='SotM2ChinesePlayer',version='0.1.46',flavor='player-no-diagnostics',
             dependencies=['BepInEx/core/base.dll','dotnet/coreclr.dll','winhttp.dll'],
             files={n:sha(self.kit/'payload'/n) for n in self.files},gameFiles={'GameAssembly.dll':sha(self.game/'GameAssembly.dll')})
         self.save_manifest()
@@ -48,7 +48,7 @@ class PlayerInstallerTests(unittest.TestCase):
         self.run_action('Uninstall');self.assertFalse((self.game/(self.plugin+'SotM2ChinesePrototype.dll')).exists())
         self.assertEqual((self.game/'BepInEx/core/base.dll').read_bytes(),b'loader');self.assert_preserved()
     def test_migrate_internal_duplicate_and_rollback(self):
-        old={self.plugin+'SotM2ChinesePrototype.dll':b'old plugin',self.plugin+'surface-probe.json':b'old probe',
+        old={self.plugin+'SotM2ChinesePrototype.dll':b'old plugin',self.plugin+'surface-probe.json':b'old probe',self.plugin+'hero-art.zip':b'old hero art',
              'BepInEx/plugins/old/SotM2ChinesePrototype-copy.dll':b'duplicate',
              'BepInEx/cache/chainloader_typeloader.dat':b'old scan cache'}
         for n,b in old.items():self.put(self.game,n,b)
