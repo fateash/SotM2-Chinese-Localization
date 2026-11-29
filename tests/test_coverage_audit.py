@@ -30,6 +30,20 @@ class CoverageAuditTests(unittest.TestCase):
                 self.assertEqual(session['pluginVersion'], '0.1.46')
                 self.assertEqual('loaded-version-or-mode-unverified' in session['issues'], expected_issue)
 
+    def test_nemesis_component_evidence_is_optional_and_not_inferred(self):
+        with tempfile.TemporaryDirectory() as d:
+            path=Path(d)/'fixture.log'
+            row=dict(objectName='TooltipLabel',path='Synthetic/TooltipLabel',cardId='',source='Any time fixture',inCardView=False,inputSource='TextString',truncated=False,markerCandidate=False)
+            path.write_text('SURFACE_PROBE '+json.dumps(row))
+            old=audit.intake([path])['samples'][0]
+            self.assertNotIn('nemesisTooltip',old)
+            path.write_text('SURFACE_PROBE '+json.dumps(row|{'nemesisTooltip':True}))
+            bound=audit.intake([path])['samples'][0]
+            self.assertTrue(bound['nemesisTooltip'])
+            self.assertNotEqual(old['id'],bound['id'])
+            path.write_text('SURFACE_PROBE '+json.dumps(row|{'nemesisTooltip':'true'}))
+            with self.assertRaises(ValueError):audit.intake([path])
+
     def setUp(self):
         self.snapshot = audit.read(ROOT / 'coverage/evidence/latest.json')
         self.contracts = audit.read(ROOT / 'coverage/contracts.json')
@@ -285,7 +299,13 @@ class CaptureWaiverTests(unittest.TestCase):
         self.assertEqual(len(accepted), len(self.waivers['entries']))
         self.assertEqual(self.sessions, before)
         self.assertTrue(all(s['captureLimitReached'] and not s['exhaustive'] for s in self.sessions))
-        self.assertEqual(len(audit.capture_closure_errors(accepted)), 0)
+        # Merge authorization is distinct from human acceptance. The current
+        # fixture includes both historical closeout and merge-only decisions.
+        closed = [r for r in accepted if 'closureApproval' in r]
+        merge_only = [r for r in accepted if 'closureApproval' not in r]
+        self.assertEqual(audit.capture_closure_errors(closed), [])
+        self.assertEqual(set(audit.capture_closure_errors(accepted)),
+                         {'waived-capture-limit:' + r['sha256'] for r in merge_only})
 
     def test_no_waiver_still_blocks_capture_limit(self):
         errors, accepted = audit.session_gate_issues(self.sessions)

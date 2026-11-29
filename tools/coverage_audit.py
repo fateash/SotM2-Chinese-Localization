@@ -30,6 +30,8 @@ def identity(row):
         fields.append('bound-button-label')
     if row.get('effectTooltip'):
         fields.append('bound-effect-tooltip')
+    if row.get('nemesisTooltip'):
+        fields.append('bound-nemesis-tooltip')
     if row.get('deckNameTitle'):
         fields.append('bound-card-title')
     return digest(json.dumps(fields,
@@ -101,6 +103,10 @@ def intake(paths, existing=None):
                 if type(raw['buttonLabel']) is not bool:
                     raise ValueError('Invalid button label identity')
                 row['buttonLabel'] = raw['buttonLabel']
+            if 'nemesisTooltip' in raw:
+                if type(raw['nemesisTooltip']) is not bool:
+                    raise ValueError('Invalid nemesis tooltip identity')
+                row['nemesisTooltip'] = raw['nemesisTooltip']
             if 'effectTooltip' in raw:
                 if type(raw['effectTooltip']) is not bool:
                     raise ValueError('Invalid effect tooltip identity')

@@ -540,4 +540,127 @@ foreach(var bad in new[]{new DisplayEntry{ObjectName="Body Label",Card="SmokeBom
 Check(SurfaceProbeRules.CanObserve("Flavor Text Label",true,false),"card flavor diagnostic captured");
 Check(!SurfaceProbeRules.CanObserve("Flavor Text Label",true,true),"flavor input field excluded");
 Check(!SurfaceProbeRules.CanObserve("Flavor Text Label",false,false),"unbound flavor label excluded");
+
+// 0.1.49: exercise the full card catalog with native-expanded English input.
+// This catches dependencies on the removed pre-engine CardPrefix, not just new samples.
+var native049=new RenderedDisplayRules(catalog,pilot.DeckNames,pilot.Templates);
+var token049=new Dictionary<string,(string En,string Zh)>();
+foreach(var t in catalog.Display.Where(t=>t.ObjectName=="Title Label" && t.Card.EndsWith("Character") && pilot.DeckNames.ContainsKey(t.Source)))
+ token049["{"+t.Card[..^9]+"}"]=(t.Source,pilot.DeckNames[t.Source]);
+foreach(var phase049 in new[]{"Start","Play","Power","Draw","End","Incapacitated"}){
+ var phaseEn049="<nobr><b>"+phase049.ToUpperInvariant()+" PHASE</b></nobr>";
+ token049["{"+phase049+"}"]=(phaseEn049,catalog.DisplayRules.Apply("Body Label","",phaseEn049)??phaseEn049);
+}
+token049["{Flip}"]=("<sprite name=\"Flip\" color=#FFFFFF>","<sprite name=\"Flip\" color=#FFFFFF>");
+foreach(var a049 in new[]{("Perform","演奏"),("Accompany","伴奏"),("Fabricate","制造"),("Exterminate","灭绝")}){
+ var en049="<nobr><sprite name=\""+a049.Item1+"\" color=#FFFFFF> <style=BoldItalic>"+a049.Item1.ToUpperInvariant()+"</style></nobr>";
+ token049["{"+a049.Item1+"Ability}"]=(en049,en049.Replace(">"+a049.Item1.ToUpperInvariant()+"<",">"+a049.Item2+"<"));
+}
+var h049="<sprite name=\"H\" color=#000000>";
+token049["{H}"]=(h049,h049);
+foreach(var n049 in new[]{1,2})foreach(var sign049 in new[]{"-","+"})
+ token049["{H "+sign049+" "+n049+"}"]=(h049+(sign049=="-"?" minus ":" plus ")+n049,h049+(sign049=="-"?"减":"加")+n049);
+string Expand049(string input049,bool zh049,string br049)=>System.Text.RegularExpressions.Regex.Replace(input049,@"\{[^{}]+\}",m049=>m049.Value=="{BR}"?br049:zh049?token049[m049.Value].Zh:token049[m049.Value].En);
+foreach(var entry049 in catalog.Cards)foreach(var br049 in entry049.Source.Contains("{BR}")?new[]{"\r\n","\n"}:new[]{"\r\n"}){
+ var en049=Expand049(entry049.Source,false,br049);
+ var zh049=Expand049(entry049.Target,true,br049);
+ zh049=catalog.DisplayRules.Apply("Body Label",entry049.Card,zh049)??zh049;
+ if(entry049.Card=="OmnitronCharacter" && zh049.StartsWith("全能智创生命值为0且为场上唯一装置牌时，英雄才能获胜。"))zh049="\n"+zh049;
+ var path049="Full Card Canvas/Full Card Panel/Card Parent/CardView "+entry049.Card+"-0 FullCardFront/Body Box/Body Label";
+ var actual049=native049.Apply(path049,"Body Label",entry049.Card,true,false,en049)??en049;
+ Check(actual049==zh049,"native-complete catalog "+entry049.Card+" / "+en049+" ACTUAL="+actual049+" EXPECTED="+zh049);
+}
+
+
+// Each active X definition gets changing native previews; zero must not be cached.
+foreach(var entry049 in catalog.Cards.Where(e049=>e049.Source.Contains("where X"))){
+ var en049=Expand049(entry049.Source,false,"\r\n");
+ var zh049=Expand049(entry049.Target,true,"\r\n");
+ int dot049=en049.IndexOf('.',en049.IndexOf("where X",StringComparison.Ordinal));
+ int stop049=zh049.IndexOf('。',zh049.IndexOf("X为",StringComparison.Ordinal));
+ foreach(var value049 in new[]{" (0)"," (9)"," (0)"})foreach(var blank049 in new[]{false,true}){
+  string open049=blank049?"<s>":"",close049=blank049?"</s>":"";
+  var original049=open049+en049.Insert(dot049,value049)+"\r\n"+close049;
+  var expected049=open049+zh049.Insert(stop049,value049)+"\r\n"+close049;
+  expected049=catalog.DisplayRules.Apply("Body Label",entry049.Card,expected049)??expected049;
+  var actual049=native049.Apply("Full Card Canvas/Full Card Panel/Card Parent/CardView "+entry049.Card+"-0 FullCardFront/Body Box/Body Label","Body Label",entry049.Card,true,false,original049);
+  Check(actual049==expected049,"native current value "+entry049.Card+value049+" blank="+blank049);
+  Check(native049.Apply("Full Card Canvas/Full Card Panel/Card Parent/CardView "+entry049.Card+"-0 FullCardFront/Body Box/Body Label","Body Label",entry049.Card,true,false,actual049!)==null,"idempotent current value "+entry049.Card);
+ }
+}
+
+
+// 0.1.50: source-wide native annotation/H coverage. All mutations are explicit synthetic input.
+var selectors050=new[]{("second highest HP","生命值第二高"),("second lowest HP","生命值第二低"),("highest HP","生命值最高"),("lowest HP","生命值最低"),("most Ongoing cards in play","场上持续牌最多"),("most cards in play","场上卡牌最多"),("fewest cards in hand","手牌最少")};
+var selectorRegex050=new System.Text.RegularExpressions.Regex(string.Join("|",selectors050.Select(p=>System.Text.RegularExpressions.Regex.Escape(p.Item1))));
+string H050(string s,int h)=>System.Text.RegularExpressions.Regex.Replace(s,@"\{H(?: (?<op>[+-]) (?<n>[12]))?\}",m=>"<b>*"+(h+(m.Groups["op"].Success?(m.Groups["op"].Value=="-"?-1:1)*int.Parse(m.Groups["n"].Value):0))+"*</b>");
+string Native050(string s,int h,bool zh)=>Expand049(H050(s,h),zh,"\r\n");
+string Finish050(string s,string card)=>RenderedDisplayRules.EmphasizeCardHeadings(catalog.DisplayRules.Apply("Body Label",card,s)??s);
+int hRules050=0,selectorRules050=0;
+foreach(var e in catalog.Cards){
+ bool hasH=e.Source.Contains("{H"),hasSelector=selectorRegex050.IsMatch(e.Source);
+ if(!hasH&&!hasSelector)continue;
+ if(hasH)hRules050++;if(hasSelector)selectorRules050++;
+ foreach(int h in new[]{3,4,5})foreach(var decoration in hasSelector?new[]{("", ""),(" <b>(Legacy/Fanatic)</b>"," <b>(传承侠/狂信)</b>"),(" <b>(Akash'Bhuta, Legacy/Fanatic)</b>"," <b>(阿卡什怖妲, 传承侠/狂信)</b>"),(" (Living Rockslide)"," (活体岩崩)"),(" <b>(5 tied)</b>"," <b>(并列：5)</b>"),
+ (" <b>(<nobr>none</nobr>)</b>"," <b>(<nobr>无</nobr>)</b>"),
+ (" <b>(Ra, Tachyon, 3 tied)</b>"," <b>(拉神, 快子, 并列：3)</b>"),
+ (" (<b>Legacy/<nobr>3 tied</nobr></b>)"," (<b>传承侠/<nobr>并列：3</nobr></b>)")}:new[]{("","")}){
+  string en=Native050(e.Source,h,false),zh=Native050(e.Target,h,true);
+  // Explicit anchor correspondence is audited against every catalog row.
+  foreach(var pair in selectors050){
+   int n=selectorRegex050.Matches(en).Count(m=>m.Value==pair.Item1);
+   if(n>0){Check(System.Text.RegularExpressions.Regex.Matches(zh,System.Text.RegularExpressions.Regex.Escape(pair.Item2)).Count==n,"selector alignment "+e.Card+" "+pair.Item1);}
+  }
+  en=selectorRegex050.Replace(en,m=>m.Value+decoration.Item1);
+  // One union replacement prevents 'highest' being applied inside 'second highest'.
+  var zhRx=new System.Text.RegularExpressions.Regex(string.Join("|",selectors050.Select(p=>System.Text.RegularExpressions.Regex.Escape(p.Item2))));
+  zh=zhRx.Replace(zh,m=>m.Value+decoration.Item2);
+  if(en.Contains("where X")){
+   int dot=en.IndexOf('.',en.IndexOf("where X"));en=en.Insert(dot," <b>(7)</b>");
+   int dotZh=zh.IndexOf('。',zh.IndexOf("X为"));zh=zh.Insert(dotZh," <b>(7)</b>");
+  }
+  zh=Finish050(zh,e.Card);
+  foreach(bool blank in new[]{false,true}){
+   var input=(blank?"<s>":"")+en+(blank?"</s>":"");var expected=(blank?"<s>":"")+zh+(blank?"</s>":"");
+   var got=native049.Apply("Full Card Canvas/Full Card Panel/Card Parent/CardView "+e.Card+"-0 FullCardFront/Body Box/Body Label","Body Label",e.Card,true,false,input)??input;
+   if(got!=expected)Console.WriteLine("EXPECTED="+expected+" ACTUAL="+got);
+   Check(got==expected,"composed native annotations "+e.Card+" H="+h+" "+decoration.Item1+" blank="+blank);
+   Check(native049.Apply("Full Card Canvas/Full Card Panel/Card Parent/CardView "+e.Card+"-0 FullCardFront/Body Box/Body Label","Body Label",e.Card,true,false,got)==null,"native annotation idempotence "+e.Card);
+  }
+ }
+}
+Console.WriteLine("NATIVE_SLOT_INVENTORY H="+hRules050+" comparator="+selectorRules050);
+// Multiple different candidates in one body; H values bind to their own clause.
+const string voss050="Grand Warlord Voss deals the Hero target with the highest HP <b>(Legacy)</b> <b>*4*</b> energy damage. Grand Warlord Voss deals the Hero target with the lowest HP <b>(The Argent Adept)</b> <b>*3*</b> fire damage.";
+Check(native049.Apply("Card","Body Label","GrandWarlordVossCharacter",true,false,voss050)=="大军阀沃斯对生命值最高 <b>(传承侠)</b>的英雄目标造成<b>*4*</b>点能量伤害。大军阀沃斯对生命值最低 <b>(银音秘师)</b>的英雄目标造成<b>*3*</b>点火焰伤害。","distinct candidates and H slots");
+var ankylosaurus050=catalog.Display.Where(e=>e.Card=="CorneredAnkylosaurus"&&e.ObjectName=="Flavor Text Label").ToArray();
+Check(ankylosaurus050.Length==12,"ankylosaurus exact source and corrected flavor variants");
+var broken050=ankylosaurus050.First(e=>e.Source.Contains("<b>cannot<b>"));
+Check(Catalog.AuthoredFlavorSource(broken050).Contains("<b>cannot</b>"),"ankylosaurus reviewed tag repair");
+foreach(var bad in new[]{new DisplayEntry{ObjectName="Body Label",Card="CorneredAnkylosaurus",Source=broken050.Source},new DisplayEntry{ObjectName="Flavor Text Label",Card="OtherCard",Source=broken050.Source},new DisplayEntry{ObjectName="Flavor Text Label",Card="CorneredAnkylosaurus",Source=broken050.Source+"!"}})Check(Catalog.AuthoredFlavorSource(bad)==bad.Source,"no broad flavor markup waiver");
+// 0.1.51: observed empty and mixed list annotations, plus explicit structural negatives.
+const string slots051="This card deals the non-Villain target with the lowest HP {a} 2 melee damage.";
+foreach(var pair in new[]{
+ ("<b>(<nobr>none</nobr>)</b>","<b>(<nobr>无</nobr>)</b>"),
+ ("(none)","(无)"),
+ ("(<b>none</b>)","(<b>无</b>)"),
+ ("<b>(Citizen Blood, 3 tied)</b>","<b>(鲜血公民, 并列：3)</b>"),
+ ("<b>(Ra, Tachyon, 3 tied)</b>","<b>(拉神, 快子, 并列：3)</b>"),
+ ("<b>(<nobr>Ra, Tachyon, 3 tied</nobr>)</b>","<b>(<nobr>拉神, 快子, 并列：3</nobr>)</b>"),
+ ("<b>(Legacy/<nobr>3 tied</nobr>, Fanatic)</b>","<b>(传承侠/<nobr>并列：3</nobr>, 狂信)</b>")}){
+ var source=slots051.Replace("{a}",pair.Item1);
+ var actual=native049.Apply("Card","Body Label","InterposingStalagmites",true,false,source);
+ var expected="此牌对生命值最低 "+pair.Item2+"的非反派目标造成2点近战伤害。";
+ if(actual!=expected)Console.WriteLine("051EXPECTED="+expected+" ACTUAL="+actual);
+ Check(actual==expected,"empty/mixed annotation grammar "+pair.Item1);
+}
+foreach(var bad in new[]{
+ "<b>(<nobr>none)</b>","<b>(none</nobr>)</b>","<b>(<nobr><nobr>none</nobr></nobr>)</b>",
+ "<b>(<color=red>none</color>)</b>","<b>(Ra, unknown, 3 tied)</b>","<b>(Ra, 3 untied)</b>",
+ "<b>(Ra, 3 tied EXTRA)</b>","<b>(Ra, )</b>","<b>(, 3 tied)</b>","<b>(Ra//3 tied)</b>",
+ "<b>(<nobr>Ra, 3 tied)</b>","<b>(Ra</nobr>, 3 tied)</b>","<b>(Ra, 1234567 tied)</b>",
+ "<b>(Ra, <i>3 tied</i>)</b>","<b>(<nobr></nobr>)</b>","<b>(<nobr>unknown</nobr>)</b>"}){
+ var source=slots051.Replace("{a}",bad);
+ Check(native049.Apply("Card","Body Label","InterposingStalagmites",true,false,source)==null,"reject malformed or unknown annotation "+bad);
+}
 Console.WriteLine("FINAL_RUNTIME_CHECKS "+count);

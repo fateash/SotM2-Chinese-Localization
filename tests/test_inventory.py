@@ -37,7 +37,7 @@ class InventoryTests(unittest.TestCase):
   self.assertNotIn('暂存译文',str(out))
  def test_malformed_source_held(self):
   rows=[e for e in self.data['entries'] if e.get('holdReason')=='source-markup-needs-review']
-  self.assertEqual(len(rows),3);self.assertTrue(all(e['route']=='inventory' for e in rows))
+  self.assertEqual(len(rows),2);self.assertTrue(all(e['route']=='inventory' for e in rows))
  def test_smoke_authored_markup_exception_is_scoped(self):
   rows=i.snapshot(ROOT/'inventory-translations',self.data)
   out,report=i.build(self.data,rows)
@@ -51,6 +51,20 @@ class InventoryTests(unittest.TestCase):
    bad=copy.deepcopy(entry);bad[field]=value
    with self.subTest(field=field),self.assertRaises(c.Invalid):i.validation_source(bad)
   with self.assertRaises(c.Invalid):c.validate_text(i.SMOKE_SOURCE,rows[i.SMOKE_KEY]['translation'],'display')
+
+ def test_ankylosaurus_authored_markup_exception_is_scoped(self):
+  rows=i.snapshot(ROOT/'inventory-translations',self.data)
+  out,report=i.build(self.data,rows)
+  q=[e for e in out['Display'] if e['Card']=='CorneredAnkylosaurus' and e['ObjectName']=='Flavor Text Label']
+  self.assertEqual(len(q),12)
+  self.assertTrue(any('<b>cannot<b>' in e['Source'] for e in q))
+  self.assertTrue(all('<b>绝不会熄灭</b>' in e['Target'] for e in q))
+  self.assertFalse(any(e['key']==i.ANKY_KEY for e in report['skipped']))
+  entry=next(e for e in self.data['entries'] if e['key']==i.ANKY_KEY)
+  for field,value in [('card','OtherCard'),('objectName','Body Label'),('original',i.ANKY_SOURCE+'!'),('authoredMarkupRepair','generic')]:
+   bad=copy.deepcopy(entry);bad[field]=value
+   with self.subTest(field=field),self.assertRaises(c.Invalid):i.validation_source(bad)
+  with self.assertRaises(c.Invalid):c.validate_text(i.ANKY_SOURCE,rows[i.ANKY_KEY]['translation'],'display')
 
  def test_path_escape_rejected(self):
   self.data['entries'][0]['file']='../escape.json'

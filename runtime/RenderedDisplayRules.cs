@@ -8,19 +8,119 @@ public sealed class RenderedDisplayRules {
  readonly Dictionary<string,(Regex Pattern,string[] Names)[]> parameterNames=new(StringComparer.Ordinal);
  readonly Dictionary<string,HashSet<string>> incapSources=new(StringComparer.Ordinal);
  readonly Dictionary<string,string> names=new(StringComparer.Ordinal);
- readonly Dictionary<string,(Regex Pattern,string Target)[]> rules=new(StringComparer.Ordinal);
+ readonly Dictionary<string,BodyRule[]> rules=new(StringComparer.Ordinal);
  readonly Dictionary<string,string> grantedHeroPowers=new(StringComparer.Ordinal);
  static readonly Regex Token=new(@"\{[^{}]+\}",RegexOptions.CultureInvariant);
  const string HeroSprite="<sprite name=\"H\" color=#000000>";
  const string HeroSpritePattern="<sprite name=\"H\" color=#(?:000000|FFFFFF)>";
- // Match only a complete catalog-authored line. Retain each H sprite's original color.
- static string HeroSpriteLinePattern(string source){
-  int i=0;return Regex.Replace(Regex.Escape(source),Regex.Escape(Regex.Escape(HeroSprite)),_=>"(?<h"+(i++)+">"+HeroSpritePattern+")");
- }
- static string PreserveHeroSprites(Match match,string target){
-  int i=0;return Regex.Replace(target,Regex.Escape(HeroSprite),_=>{
-   var sprite=match.Groups["h"+(i++)];return sprite.Success?sprite.Value:HeroSprite;
+ // Only catalog-authored whole lines inside a bound card body are eligible.
+ // Strikethrough is native state decoration; retain it on both languages.
+ const string LineStart=@"(?<prefix>(?:\A|\r\n|\n|\r|\\r\\n|\\n|\\r|<style=PowerBody>|<style=ReactionBody>|<b><i>Setup</i></b>: )(?:<s>)?)";
+ const string LineEnd=@"(?=\r|\n|\\r|\\n|</style>|</s>|\z)";
+ // Each capture belongs to a reviewed complete card line. Never infer a rule or evaluate H/X.
+ sealed record BodyRule(Regex Pattern,string Target,int HCount,int AnnotationCount);
+ const string Number=@"[+−-]?[0-9]{1,6}";
+ const string StarNumber=@"(?:<b>\*"+Number+@"\*</b>|\*"+Number+@"\*)";
+ const string NumericPreview=@"(?:\("+Number+@"\)|\(<b>"+Number+@"</b>\)|<b>\("+Number+@"\)</b>)";
+ // Native previews can wrap an empty candidate (or a list item) in nobr.
+ // Only the known tags are lexed here; balanced structure is checked below.
+ const string AnnotationText=@"(?:[^<>\r\n()]|</?nobr>){1,1024}";
+ const string Annotation=@"(?:<b>\("+AnnotationText+@"\)</b>|\(<b>"+AnnotationText+@"</b>\)|\("+AnnotationText+@"\))";
+ static readonly Regex HExpression=new(HeroSpritePattern+@"(?:(?: (?:minus|plus) |[减加])[12])?",RegexOptions.CultureInvariant);
+ static readonly (string En,string Zh)[] Comparisons={
+  ("second highest HP","生命值第二高"),("second lowest HP","生命值第二低"),
+  ("highest HP","生命值最高"),("lowest HP","生命值最低"),
+  ("most Ongoing cards in play","场上持续牌最多"),("most cards in play","场上卡牌最多"),
+  ("fewest cards in hand","手牌最少")
+ };
+ static string Slot(string kind,int i)=>"\uE000"+kind+i+"\uE001";
+ static string HKey(string value)=>value.Contains("minus",StringComparison.Ordinal)||value.Contains('减')?"-"+value[^1]
+  :value.Contains("plus",StringComparison.Ordinal)||value.Contains('加')?"+"+value[^1]:"H";
+ static BodyRule RenderedRule(string source,string target){
+  var fields=new Dictionary<string,string>();var hSlots=new Dictionary<string,Queue<int>>();int hn=0,an=0;
+  source=HExpression.Replace(source,m=>{
+   int n=hn++;string key=HKey(m.Value);if(!hSlots.ContainsKey(key))hSlots[key]=new();hSlots[key].Enqueue(n);
+   string literal=Regex.Escape(m.Value).Replace(Regex.Escape("#000000"),"#(?:000000|FFFFFF)");
+   fields[Slot("h",n)]="(?<h"+n+">"+literal+"|"+StarNumber+")";return Slot("h",n);
   });
+  target=HExpression.Replace(target,m=>hSlots.TryGetValue(HKey(m.Value),out var q)&&q.Count>0?Slot("h",q.Dequeue()):m.Value);
+  // Pair each comparator occurrence with its translated anchor; include all occurrences,
+  // e.g. highest and lowest on the same character face. Insertion cannot change the authored numbers.
+  var cmp=new Regex(string.Join("|",Comparisons.Select(p=>Regex.Escape(p.En))),RegexOptions.CultureInvariant);
+  var insertions=new List<(int At,string Marker)>();var consumed=new Dictionary<string,int>();
+  source=cmp.Replace(source,m=>{
+   string zh=Comparisons.First(p=>p.En==m.Value).Zh;int from=consumed.TryGetValue(zh,out var prior)?prior:0;
+   int pos=target.IndexOf(zh,from,StringComparison.Ordinal);if(pos<0)return m.Value;
+   consumed[zh]=pos+zh.Length;int n=an++;string marker=Slot("a",n);
+   fields[marker]="(?<a"+n+"> "+Annotation+")?";insertions.Add((pos+zh.Length,marker));return m.Value+marker;
+  });
+  foreach(var item in insertions.OrderByDescending(x=>x.At))target=target.Insert(item.At,item.Marker);
+  int where=source.IndexOf("where X",StringComparison.Ordinal),end=where<0?-1:source.IndexOf('.',where);
+  int zhX=target.IndexOf("X为",StringComparison.Ordinal),zhEnd=zhX<0?-1:target.IndexOf('。',zhX);
+  if(end>=0 && zhEnd>=0){string marker=Slot("x",0);fields[marker]="(?<live> "+NumericPreview+")?";source=source.Insert(end,marker);target=target.Insert(zhEnd,marker);}
+  string pattern=Regex.Escape(source);foreach(var f in fields)pattern=pattern.Replace(Regex.Escape(f.Key),f.Value);
+  // A prior display pass may already have localized an inline phase while this line
+  // was still unknown. Accept those exact phase tokens without changing rule text.
+  foreach(var phase in new[]{("START","开始"),("PLAY","出牌"),("POWER","异能"),("DRAW","抽牌"),("END","结束"),("INCAPACITATED","失能")}){
+   string en="<nobr><b>"+phase.Item1+" PHASE</b></nobr>",zh="<nobr><b>"+phase.Item2+"阶段</b></nobr>";
+   pattern=pattern.Replace(Regex.Escape(en),"(?:"+Regex.Escape(en)+"|"+Regex.Escape(zh)+")");
+  }
+  return new(new Regex(LineStart+pattern+LineEnd,RegexOptions.CultureInvariant,TimeSpan.FromMilliseconds(100)),target,hn,an);
+ }
+ string? TranslateAnnotation(string value){
+  if(value.Length==0)return "";
+  var m=Regex.Match(value,@"\A (?<open><b>)?\((?<inner><b>)?(?<text>"+AnnotationText+@")(?<innerClose></b>)?\)(?<close></b>)?\z",RegexOptions.CultureInvariant);
+  if(!m.Success || m.Groups["open"].Success!=m.Groups["close"].Success || m.Groups["inner"].Success!=m.Groups["innerClose"].Success || m.Groups["open"].Success&&m.Groups["inner"].Success)return null;
+  string text=m.Groups["text"].Value;
+  string? translated=TranslateCandidates(text);
+  if(translated==null)return null;
+  return value.Substring(0,m.Groups["text"].Index)+translated+value.Substring(m.Groups["text"].Index+text.Length);
+ }
+ string? TranslateCandidates(string text,int depth=0){
+  if(text.Length==0 || text.Length>1024 || depth>16)return null;
+  // A single balanced wrapper may surround an atom or the entire list.
+  // Nested / mismatched wrappers and any other markup fail closed.
+  if(text.StartsWith("<nobr>",StringComparison.Ordinal) && text.EndsWith("</nobr>",StringComparison.Ordinal)
+     && text.IndexOf("<nobr>",6,StringComparison.Ordinal)<0 && text.IndexOf("</nobr>",StringComparison.Ordinal)==text.Length-7){
+   var inner=TranslateCandidates(text.Substring(6,text.Length-13),depth+1);
+   return inner==null?null:"<nobr>"+inner+"</nobr>";
+  }
+  if(text=="none")return "无";
+  var tied=Regex.Match(text,@"\A(?<n>[0-9]{1,6}) tied\z",RegexOptions.CultureInvariant);
+  if(tied.Success)return "并列："+tied.Groups["n"].Value;
+  if(names.TryGetValue(text,out var name))return name;
+  if(names.Values.Contains(text,StringComparer.Ordinal))return text;
+  if(Regex.IsMatch(text,@"\A"+Number+@"\z"))return text;
+  // Longest exact known names first. Separators are preserved, including comma groups
+  // with slash alternatives; an unknown name leaves the complete authored line untouched.
+  foreach(var separator in new[]{", ","/"," and "}){
+   if(!text.Contains(separator,StringComparison.Ordinal))continue;
+   // Split only outside a nobr span, preserving the native comma/slash grouping.
+   var parts=new List<string>();int start=0;bool wrapped=false,invalid=false;
+   for(int i=0;i<text.Length;){
+    if(text.AsSpan(i).StartsWith("<nobr>")){if(wrapped){invalid=true;break;}wrapped=true;i+=6;continue;}
+    if(text.AsSpan(i).StartsWith("</nobr>")){if(!wrapped){invalid=true;break;}wrapped=false;i+=7;continue;}
+    if(text[i]=='<' || text[i]=='>'){invalid=true;break;}
+    if(!wrapped && text.AsSpan(i).StartsWith(separator)){parts.Add(text.Substring(start,i-start));i+=separator.Length;start=i;}
+    else i++;
+   }
+   if(invalid || wrapped)return null;
+   if(parts.Count==0)continue;
+   parts.Add(text.Substring(start));
+   var translated=parts.Select(p=>TranslateCandidates(p,depth+1)).ToArray();
+   if(translated.All(x=>x!=null))return string.Join(separator,translated);
+  }
+  return null;
+ }
+ string ReplaceBody(Match m,BodyRule rule){
+  string value=rule.Target;
+  for(int i=0;i<rule.AnnotationCount;i++){
+   string? a=TranslateAnnotation(m.Groups["a"+i].Value);if(a==null)return m.Value;
+   value=value.Replace(Slot("a",i),a);
+  }
+  for(int i=0;i<rule.HCount;i++)value=value.Replace(Slot("h",i),m.Groups["h"+i].Value.Replace(" minus ","减").Replace(" plus ","加"));
+  value=value.Replace(Slot("x",0),m.Groups["live"].Value);
+  return m.Groups["prefix"].Value+value;
  }
  static readonly Regex PowerPath=new(@"/Power Container/[0-9]{1,6}/UsePower-[A-Za-z0-9_]+-(?<card>[A-Za-z0-9_]+)/Label\z",RegexOptions.CultureInvariant);
  const string Heroes="AbsoluteZero|Bunker|CaptainCosmic|Fanatic|Haka|Legacy|Ra|Tachyon|Tempest|TheArgentAdept|TheWraith|Unity";
@@ -61,7 +161,9 @@ public sealed class RenderedDisplayRules {
    if(Token.Matches(s).Any(m=>!tokens.ContainsKey(m.Value)))return null;
    return Token.Replace(s,m=>zh?tokens[m.Value].Zh:tokens[m.Value].En);
   }
-  foreach(var g in c.Cards.GroupBy(e=>e.Card,StringComparer.Ordinal)){
+  foreach(var g in c.Cards.SelectMany(e=>e.Source.Contains("{BR}",StringComparison.Ordinal)
+    ?new[]{"\r\n","\n","\\r\\n"}.Select(br=>new CardEntry{Card=e.Card,Source=e.Source.Replace("{BR}",br),Target=e.Target.Replace("{BR}",br)})
+    :new[]{e}).GroupBy(e=>e.Card,StringComparer.Ordinal)){
    var pairs=new Dictionary<string,HashSet<string>>(StringComparer.Ordinal);
    var namePatterns=new List<(Regex Pattern,string[] Names)>();
    incapSources[g.Key]=new(StringComparer.Ordinal);
@@ -81,7 +183,7 @@ public sealed class RenderedDisplayRules {
       offset=token.Index+token.Length;
      }
      pattern+=Regex.Escape(e.Target.Substring(offset));
-     namePatterns.Add((new Regex(@"(?<prefix>\A|\r\n|\n|\r|\\r\\n|\\n|\\r|<style=PowerBody>|<style=ReactionBody>|"+Regex.Escape(Setup)+@")"+pattern+@"(?=\r|\n|\\r|\\n|</style>|\z)",RegexOptions.CultureInvariant),translatedNames.ToArray()));
+     namePatterns.Add((new Regex(LineStart+pattern+LineEnd,RegexOptions.CultureInvariant),translatedNames.ToArray()));
     }
     if(e.Source.StartsWith(Bullet,StringComparison.Ordinal) && e.Source.EndsWith("</indent>",StringComparison.Ordinal)){
      foreach(var candidate in new[]{Expand(e.Source.Substring(Bullet.Length,e.Source.Length-Bullet.Length-9),false),Expand(e.Target.Substring(Bullet.Length,e.Target.Length-Bullet.Length-9),false)})
@@ -94,8 +196,7 @@ public sealed class RenderedDisplayRules {
     }
    }
    parameterNames[g.Key]=namePatterns.ToArray();
-   rules[g.Key]=pairs.Where(p=>p.Value.Count==1).OrderByDescending(p=>p.Key.Length).Select(p=>(new Regex(
-    @"(?<prefix>\A|\r\n|\n|\r|\\r\\n|\\n|\\r|<style=PowerBody>|<style=ReactionBody>|"+Regex.Escape(Setup)+@")"+HeroSpriteLinePattern(p.Key)+@"(?=\r|\n|\\r|\\n|</style>|\z)",RegexOptions.CultureInvariant),p.Value.Single())).ToArray();
+   rules[g.Key]=pairs.Where(p=>p.Value.Count==1).OrderByDescending(p=>p.Key.Length).Select(p=>RenderedRule(p.Key,p.Value.Single())).ToArray();
   }
  }
  static readonly Dictionary<string,string> Damage=new(StringComparer.OrdinalIgnoreCase){
@@ -162,7 +263,18 @@ public sealed class RenderedDisplayRules {
   return prefix.Success?"<b>"+Name(prefix.Groups["name"].Value)+":</b> ":Name(s);
  }
  string Name(string s)=>names.TryGetValue(s,out var t)?t:s;
- public string? Apply(string path,string obj,string card,bool inCard,bool button,string source,string? previous=null,bool effectTooltip=false,bool buttonLabel=false){
+ string? NemesisName(string s){
+  string plain=Regex.Replace(s,@"\A<b>(.*)</b>\z","$1");
+  var values=names.Where(p=>string.Equals(p.Key,plain,StringComparison.OrdinalIgnoreCase)).Select(p=>p.Value).Distinct().ToArray();
+  return values.Length==1?values[0]:null;
+ }
+ string? NemesisTooltip(string source){
+  var m=Regex.Match(source,@"\AAny time (?<a>(?:<b>)?[^<>\r\n]{1,200}(?:</b>)?) and (?<b>(?:<b>)?[^<>\r\n]{1,200}(?:</b>)?) deal damage to one another, that damage is increased by \+1\.?\z",RegexOptions.IgnoreCase|RegexOptions.CultureInvariant);
+  if(!m.Success)return null;
+  string? a=NemesisName(m.Groups["a"].Value),b=NemesisName(m.Groups["b"].Value);
+  return a==null||b==null?null:a+"与"+b+"相互造成伤害时，该伤害+1。";
+ }
+ public string? Apply(string path,string obj,string card,bool inCard,bool button,string source,string? previous=null,bool effectTooltip=false,bool buttonLabel=false,bool nemesisTooltip=false){
   string result=previous??source;
   // Historical cardButtonCandidate is not proof of an actual Button; use the new explicit identity.
   var stable=button ? namedDynamic?.ApplyStableButton(obj,buttonLabel,source) : null;
@@ -171,6 +283,7 @@ public sealed class RenderedDisplayRules {
    var damageType=DynamicDisplayRules.ApplyDamageTypeButton(path,source);
    if(damageType!=null)return damageType;
   }
+  if(nemesisTooltip)return NemesisTooltip(source)??previous;
   if(effectTooltip)return EffectTooltip(source)??previous;
   if(inCard && button && obj=="Label"){
    var granted=GrantedHeroPowerPath.Match(path);
@@ -189,7 +302,7 @@ public sealed class RenderedDisplayRules {
    if(obj=="Label" && incap.Success){
     string hero=incap.Groups["hero"].Value+"Character";
     if(incapSources.TryGetValue(hero,out var allowed) && allowed.Contains(source)){
-     foreach(var e in rules[hero])result=e.Pattern.Replace(result,m=>m.Groups["prefix"].Value+PreserveHeroSprites(m,e.Target));
+     foreach(var e in rules[hero])result=e.Pattern.Replace(result,m=>ReplaceBody(m,e));
      result=catalog.DisplayRules.Apply("Body Label",hero,result)??result;
     }
    }
@@ -207,7 +320,7 @@ public sealed class RenderedDisplayRules {
     (obj is "Body Label" or "Setup Label" or "Advanced Label" || IsPowerButton(path,card,inCard,button))){
    // Apply on the unmodified input before phase labels change template expansion text.
    result=source;
-   foreach(var e in entries)result=e.Pattern.Replace(result,m=>m.Groups["prefix"].Value+PreserveHeroSprites(m,e.Target));
+   foreach(var e in entries)result=e.Pattern.Replace(result,m=>ReplaceBody(m,e));
    foreach(var e in parameterNames[card])result=e.Pattern.Replace(result,m=>{
     string value=m.Value;for(int i=e.Names.Length-1;i>=0;i--){var field=m.Groups["n"+i];int start=field.Index-m.Index;value=value.Substring(0,start)+e.Names[i]+value.Substring(start+field.Length);}return value;
    });
