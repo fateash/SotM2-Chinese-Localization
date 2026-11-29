@@ -299,7 +299,13 @@ class CaptureWaiverTests(unittest.TestCase):
         self.assertEqual(len(accepted), len(self.waivers['entries']))
         self.assertEqual(self.sessions, before)
         self.assertTrue(all(s['captureLimitReached'] and not s['exhaustive'] for s in self.sessions))
-        self.assertEqual(len(audit.capture_closure_errors(accepted)), 0)
+        # Merge authorization is distinct from human acceptance. The current
+        # fixture includes both historical closeout and merge-only decisions.
+        closed = [r for r in accepted if 'closureApproval' in r]
+        merge_only = [r for r in accepted if 'closureApproval' not in r]
+        self.assertEqual(audit.capture_closure_errors(closed), [])
+        self.assertEqual(set(audit.capture_closure_errors(accepted)),
+                         {'waived-capture-limit:' + r['sha256'] for r in merge_only})
 
     def test_no_waiver_still_blocks_capture_limit(self):
         errors, accepted = audit.session_gate_issues(self.sessions)
