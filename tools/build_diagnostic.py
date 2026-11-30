@@ -7,8 +7,8 @@ import shutil
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = '0.1.51-diag.1'
-PLAYER_SHA256 = '9390b7d188be03974bff1ee3886099219bde5033a520769c48d5584ea830102d'
+VERSION = '0.1.51-diag.2'
+PLAYER_SHA256 = '0ea6d081382523165f0d026031fee8b9f710d0f81f2483c0c0b43b9764ef91c7'
 PLUGIN = 'BepInEx/plugins/SotM2ChinesePrototype/'
 
 def sha(data):
@@ -16,17 +16,17 @@ def sha(data):
 
 def build(player_zip, dll, catalog, out, commit):
     if sha(player_zip.read_bytes()) != PLAYER_SHA256:
-        raise ValueError('Expected the exact published 0.1.48 player ZIP')
+        raise ValueError('Expected the exact published 0.1.51 player ZIP')
     binary = dll.read_bytes()
     if b'internal-diagnostics' not in binary or b'player-no-diagnostics' in binary:
         raise ValueError('An independently built diagnostic DLL is required')
-    for marker in ('SURFACE_PROBE ', 'SURFACE_PROBE_ENABLED', 'PROTOTYPE_LOADED 0.1.51'):
+    for marker in ('SURFACE_PROBE ', 'SURFACE_PROBE_ENABLED', 'NATIVE_TEXT ', '0.1.51-diag.2', 'PROTOTYPE_LOADED 0.1.51'):
         if marker.encode('utf-16le') not in binary:
             raise ValueError('Diagnostic marker missing: ' + marker)
     package = out / ('SotM2-Chinese-Diagnostic-' + VERSION)
     payload = package / 'payload'
     with zipfile.ZipFile(player_zip) as z:
-        prefix = 'SotM2-Chinese-Player-0.1.48/'
+        prefix = 'SotM2-Chinese-Player-0.1.51/'
         baseline = json.loads(z.read(prefix + 'manifest.json'))
         for name, expected in baseline['files'].items():
             if sha(z.read(prefix + 'payload/' + name)) != expected:
@@ -49,15 +49,15 @@ def build(player_zip, dll, catalog, out, commit):
         (payload / 'surface-probe.json').write_bytes(config)
         (payload / 'SotM2ChinesePrototype.dll').write_bytes(binary)
         (payload / 'sotm2.zh.prototype.cfg').write_bytes(z.read(prefix + 'payload/BepInEx/config/sotm2.zh.prototype.cfg'))
-    for name in ('Manage-Names.ps1', 'Diagnostic-Logging.ps1'):
+    for name in ('Manage-Names.ps1', 'Diagnostic-Logging.ps1', 'Native-Text-Evidence.ps1'):
         shutil.copy2(ROOT / 'probe' / name, package / ('Manage.ps1' if name == 'Manage-Names.ps1' else name))
-    shutil.copy2(ROOT / 'docs/DIAGNOSTIC-0.1.51.md', package / '使用说明.md')
+    shutil.copy2(ROOT / 'docs/DIAGNOSTIC-0.1.51-diag.2.md', package / '使用说明.md')
     names = sorted(p.name for p in payload.iterdir() if p.suffix != '.cfg')
     required = ('BepInEx/core/BepInEx.Unity.IL2CPP.dll', 'BepInEx/core/Il2CppInterop.Runtime.dll',
                 'BepInEx/interop/Sentinels2.dll', 'BepInEx/interop/Sentinels2Engine.dll', 'BepInEx/interop/Unity.TextMeshPro.dll')
     manifest = dict(version=VERSION, pluginVersion='0.1.51', buildId=baseline['buildId'],
         flavor='internal-diagnostics', diagnosticLogging=True, liveStatus='pending-user-test',
-        sourceCommit=commit, baseline='v0.1.48', baselineZipSha256=PLAYER_SHA256,
+        sourceCommit=commit, baseline='v0.1.51', baselineZipSha256=PLAYER_SHA256,
         baselineSourceCommit=baseline['sourceCommit'], gameFiles=baseline['gameFiles'],
         runtimeFiles={n: baseline['files'][n] for n in required},
         pluginFiles={n: sha((payload / n).read_bytes()) for n in names},
@@ -66,6 +66,7 @@ def build(player_zip, dll, catalog, out, commit):
         installationMode='clean-project-payload-existing-player-runtime',
         heroArtKeys=sorted(r['kind'] + '/' + r['sprite'] for r in json.loads((ROOT / 'art/hero-art/manifest.json').read_text())['entries']),
         installerSha256=sha((package / 'Manage.ps1').read_bytes()),
+        nativeTextHelperSha256=sha((package / 'Native-Text-Evidence.ps1').read_bytes()),
         loggingHelperSha256=sha((package / 'Diagnostic-Logging.ps1').read_bytes()))
     (package / 'manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')
     for filename, action in [('01-Clean-And-Install.cmd', 'CleanInstall'), ('02-Verify-Clean-State.cmd', 'Verify'),

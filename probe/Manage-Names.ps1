@@ -95,6 +95,14 @@ if($Action -eq 'Collect'){
   WriteJson (Join-Path $out 'diagnostic-session.json') $captureReport
   if(!$captureReport.diagnosticStartupObserved){Write-Warning 'Diagnostic startup marker not found. Launch the game with this kit, reproduce, then collect before another launch.'}
  }
+ if($manifest.PSObject.Properties.Name -contains 'nativeTextHelperSha256'){
+  $helper=Join-Path $PSScriptRoot 'Native-Text-Evidence.ps1'
+  try {
+   if((Digest $helper) -ne $manifest.nativeTextHelperSha256){throw 'Native report helper hash mismatch.'}
+   . $helper
+   Export-NativeTextEvidence (Join-Path $out 'LogOutput.log') (Join-Path $out 'native-text-links.json')
+  } catch {Write-Warning ('Native text index unavailable. Raw log retained: '+$_.Exception.Message)}
+ }
  if($manifest.PSObject.Properties.Name -contains 'heroArtKeys'){
   $logLines=@(Get-Content -LiteralPath (Join-Path $out 'LogOutput.log'))
   $applied=@($logLines | ForEach-Object {if($_ -match 'HERO_ART_APPLIED key=([^ ]+)'){$Matches[1]}} | Sort-Object -Unique)

@@ -40,6 +40,9 @@ public sealed class Plugin:BasePlugin {
   AddComponent<ProbeBehaviour>();
   if(Chinese) {
    var harmony=new Harmony("sotm2.zh.prototype");
+#if SOTM_DIAGNOSTICS
+   NativeTextProbe.Install(harmony);
+#endif
    Diagnostics.Info("CARD_DISPLAY_POLICY native-input-untouched rendered-text-only no-engine-replacement-calls");
    try {
     var logo=typeof(CardView).GetMethods(BindingFlags.Instance|BindingFlags.Public|BindingFlags.NonPublic)
@@ -119,9 +122,16 @@ public sealed class Plugin:BasePlugin {
  public static void BeforeTextRender(TMP_Text __instance) {
   if(!Chinese || inRender || __instance==null)return;
   inRender=true;
+#if SOTM_DIAGNOSTICS
+  string? observedSource=null, appliedText=null;
+  string outcome="unchanged";
+#endif
   try {
    if(!TryReadStringLabel(__instance,out var source)){Surface?.ObserveBlockedTitle(__instance);return;}
    if(__instance.GetComponentInParent<TMP_InputField>()!=null)return;
+#if SOTM_DIAGNOSTICS
+   observedSource=source;
+#endif
    bool approvedDeckName=false;
    var marker=Surface?.ObserveAndApply(__instance,source,out approvedDeckName);
    var translated=UiSources.Contains(source)?Texts.UiText(__instance.gameObject.name,source):null;
@@ -138,15 +148,33 @@ public sealed class Plugin:BasePlugin {
    // Numeric / formatted buffers are excluded before reading the backing string.
    if(translated==null && !DisplayScope.ContainsHan(source))return;
    if(__instance.GetComponentInParent<TMP_InputField>()!=null)return;
-   if(!FontSupport.EnsureReady())return;
+   if(!FontSupport.EnsureReady()){
+#if SOTM_DIAGNOSTICS
+    outcome="font-pending";
+#endif
+    return;
+   }
    FontSupport.AttachFallback(__instance,translated??source);
    Surface?.ApplySectionLayout(__instance,translated??source);
    if(translated==null)return;
    __instance.text=translated;
+#if SOTM_DIAGNOSTICS
+   appliedText=translated;
+   outcome="setter-completed";
+#endif
    if(marker!=null && translated==marker)Once("surface-applied|"+__instance.gameObject.name+source,"SURFACE_DISPLAY_APPLIED object="+__instance.gameObject.name+" source="+Clip(source));
    Once("render-ui|"+__instance.gameObject.name+source,"UI_TRANSLATED_BEFORE_RENDER object="+__instance.gameObject.name+" source="+Clip(source));
-  } catch(Exception e) {Once("render-error","UI_RENDER_FALLBACK "+e);}
-  finally {inRender=false;}
+  } catch(Exception e) {
+#if SOTM_DIAGNOSTICS
+   outcome="render-error";
+#endif
+   Once("render-error","UI_RENDER_FALLBACK "+e);
+  } finally {
+#if SOTM_DIAGNOSTICS
+   NativeTextProbe.Render(__instance,observedSource,appliedText,outcome);
+#endif
+   inRender=false;
+  }
  }
  // TMP get_text is NOT a pure read in this pinned game build: it clears the
  // backing-string dirty flag without updating m_text. Do not call it, including
