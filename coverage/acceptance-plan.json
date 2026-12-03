@@ -1726,6 +1726,98 @@
           "status": "pending"
         }
       ]
+    },
+    {
+      "id": "card-builder-input",
+      "purpose": "新构建卡牌StringBuilder输入与正反面规则复验",
+      "families": [
+        "card-builder-input"
+      ],
+      "inventoryKeys": [],
+      "representativeCases": [
+        {
+          "family": "card-builder-input",
+          "id": "builder-0"
+        }
+      ],
+      "kind": "live-functional",
+      "scenarios": [
+        {
+          "id": "characters",
+          "check": "英雄异能、失能面；反派正反面、设置和进阶规则",
+          "passCriteria": "正文与已审译文一致；原有数字、图标保留；无文字缺失或新增异常",
+          "status": "pending"
+        },
+        {
+          "id": "cards",
+          "check": "英雄／反派／环境普通卡小图、大图和翻面",
+          "passCriteria": "正文与已审译文一致；原有数字、图标保留；无文字缺失或新增异常",
+          "status": "pending"
+        },
+        {
+          "id": "refresh",
+          "check": "三／四／五英雄布局；撤销、读档、正文动态参数刷新；生命值与计数不受影响",
+          "passCriteria": "正文与已审译文一致；原有数字、图标保留；无文字缺失或新增异常",
+          "status": "pending"
+        },
+        {
+          "id": "direct-owner-input",
+          "check": "撤除revision3的UpdateBodyText参数转换挂钩后复验正文原生生成；记录失败历史",
+          "passCriteria": "无(il2cpp -> managed) UpdateBodyText Memmove异常；正文正常生成",
+          "status": "pending"
+        },
+        {
+          "id": "native-tmp-entry",
+          "check": "revision4固定构建TMP正文入口、普通卡及角色正反面",
+          "passCriteria": "入口校验通过；原始规则正常生成；正文翻译应用且中文画面正确；无新增异常",
+          "status": "pending"
+        },
+        {
+          "id": "revision4-hand-small-observed",
+          "check": "本轮用户实际查看的手牌小图正文",
+          "passCriteria": "该批手牌小图正文显示中文；不扩展到大图或全部卡牌",
+          "status": "accepted",
+          "evidence": {
+            "version": "0.1.52-cardtext-diag.4",
+            "source": "用户本轮文字确认与195344日志",
+            "humanConfirmation": "手牌中的小图中文；但放大卡牌正文是英文",
+            "visualResult": "仅本轮所见手牌小图确认中文，大图明确未通过",
+            "interactionResult": "用户打开大图后确认其正文英文；不宣称卡牌效果或其他交互验收通过"
+          }
+        },
+        {
+          "id": "inactive-full-card-ancestor",
+          "check": "激活前写入正文的大图与角色正反面",
+          "passCriteria": "includeInactive组件查找后正文中文；原有手牌小图保持中文，字形数字及图标不变",
+          "status": "pending"
+        },
+        {
+          "id": "revision5-full-card-observed",
+          "check": "本轮用户实际放大的卡牌正文",
+          "passCriteria": "放大后正文显示中文；不推定全部卡牌及角色正反面均通过",
+          "status": "accepted",
+          "evidence": {
+            "version": "0.1.52-cardtext-diag.5",
+            "source": "用户文字确认与SotM2-Startup-Evidence-20261203-200113-a0f0c0.zip",
+            "humanConfirmation": "现在卡牌正文放大后能显示中文了",
+            "visualResult": "用户实际查看的放大卡牌正文已中文",
+            "interactionResult": "用户放大卡牌后确认正文中文；其他操作效果未作新增验收"
+          }
+        },
+        {
+          "id": "revision5-character-front-back-observed",
+          "check": "用户本轮实际查看的角色卡正反面",
+          "passCriteria": "正反面规则均显示中文；不外推全部角色与全部布局",
+          "status": "accepted",
+          "evidence": {
+            "version": "0.1.52-cardtext-diag.5",
+            "source": "用户文字确认；200113证据包含TempestCharacter正反面正文",
+            "humanConfirmation": "角色卡正反面现在也都显示中文了",
+            "visualResult": "本轮查看的角色卡正反面正文中文",
+            "interactionResult": "用户翻面查看后确认；读档、撤销等未新增验收"
+          }
+        }
+      ]
     }
   ],
   "closeout": {

@@ -26,7 +26,7 @@ string? BaseMatch(JsonElement x,string source)=>x.TryGetProperty("catalogId",out
 string? Match(JsonElement x,string source){
  var previous=probe.ApplyEnvironmentDeckTitle(Str(x,"objectName"),source,x.TryGetProperty("environmentDeckTitle",out var env) && env.GetBoolean())??BaseMatch(x,source);
  if(x.TryGetProperty("catalogId",out _))return previous;
- return completion.Apply(Str(x,"path"),Str(x,"objectName"),Str(x,"cardId"),x.GetProperty("inCardView").GetBoolean(),(x.TryGetProperty("cardButtonCandidate",out var b) && b.GetBoolean()) || (x.TryGetProperty("buttonLabel",out var bl) && bl.GetBoolean()),source,previous,x.TryGetProperty("effectTooltip",out var et) && et.GetBoolean(),x.TryGetProperty("buttonLabel",out var label) && label.GetBoolean(),x.TryGetProperty("nemesisTooltip",out var nemesis) && nemesis.GetBoolean())??previous;
+ return completion.Apply(Str(x,"path"),Str(x,"objectName"),Str(x,"cardId"),x.GetProperty("inCardView").GetBoolean(),(x.TryGetProperty("cardButtonCandidate",out var b) && b.GetBoolean()) || (x.TryGetProperty("buttonLabel",out var bl) && bl.GetBoolean()),source,previous,x.TryGetProperty("effectTooltip",out var et) && et.GetBoolean(),x.TryGetProperty("buttonLabel",out var label) && label.GetBoolean(),x.TryGetProperty("nemesisTooltip",out var nemesis) && nemesis.GetBoolean(),x.TryGetProperty("boundFullBody",out var full) && full.GetBoolean())??previous;
 }
 var contexts=contracts.RootElement.GetProperty("families").EnumerateArray()
  .SelectMany(f=>f.GetProperty("contexts").EnumerateArray())
@@ -43,7 +43,7 @@ foreach(var c in contexts){
  if(dynamicOnly && Match(c,Str(c,"source"))!=Str(c,"integratedExpected"))
   throw new InvalidDataException("Integrated catalog contract failed: "+Str(c,"path")+" / "+Str(c,"source"));
  var expected=c.GetProperty("expected").ValueKind==JsonValueKind.Null?null:Str(c,"expected");
- if(actual!=expected)throw new InvalidDataException("Coverage contract failed: "+Str(c,"path")+" / "+Str(c,"source"));
+ if(actual!=expected)throw new InvalidDataException("Coverage contract failed: "+Str(c,"path")+" / "+Str(c,"source")+"\nEXPECTED: "+expected+"\nACTUAL: "+actual);
  if(c.TryGetProperty("expectedInlineFonts",out var fonts) && !RenderedDisplayRules.RequiredInlineFonts(actual??Str(c,"source")).SequenceEqual(fonts.EnumerateArray().Select(x=>x.GetString()!)))
   throw new InvalidDataException("Inline font contract failed: "+Str(c,"source"));
  if(c.TryGetProperty("titleRole",out var role) && SurfaceProbeRules.IsEnvironmentTitleRole(Str(c,"objectName"),Str(role,"parent"),role.GetProperty("isDeckBack").GetBoolean(),role.GetProperty("isBoundTitle").GetBoolean())!=role.GetProperty("expected").GetBoolean())
@@ -58,7 +58,7 @@ foreach(var c in contexts){
 var provenOutputs=new HashSet<(string Path,string Card,string Name,bool InCard,string Text)>();
 var currentSourceOutputs=new Dictionary<(string Path,string Card,string Name,bool InCard,string Text),List<object>>();
 foreach(var x in snapshot.RootElement.GetProperty("samples").EnumerateArray()){
- if(x.GetProperty("truncated").GetBoolean() || (Str(x,"inputSource")!="TextString" && Str(x,"inputSource")!="TextInputBox"))continue;
+ if(x.GetProperty("truncated").GetBoolean() || (Str(x,"inputSource")!="TextString" && Str(x,"inputSource")!="TextInputBox" && Str(x,"inputSource")!="StringBuilderArgument"))continue;
  // Preserve proof of pre-completion output in historical sessions; origin is not full localization.
  var current=Match(x,Str(x,"source"));
  foreach(var output in new[]{current,BaseMatch(x,Str(x,"source"))})
@@ -75,7 +75,7 @@ object Classify(JsonElement x){
  string source=Str(x,"source"),reason="unresolved-full-string";string? target=null;
  bool elsewhere=false;
  if(x.GetProperty("truncated").GetBoolean())reason="truncated-evidence";
- else if(Str(x,"inputSource")!="TextString" && Str(x,"inputSource")!="TextInputBox")reason="protected-input-buffer";
+ else if(Str(x,"inputSource")!="TextString" && Str(x,"inputSource")!="TextInputBox" && Str(x,"inputSource")!="StringBuilderArgument")reason="protected-input-buffer";
  else if(Regex.IsMatch(source,@"\A\s*[+-]?\d+(?:\.\d+)?\s*\z"))reason="protected-number";
  else if(Regex.IsMatch(source,@"\A<size=75%>[+-]</size><space=-0\.1em>[0-9]{1,6}\z"))reason="protected-number-markup";
  else {

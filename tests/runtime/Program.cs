@@ -1,6 +1,42 @@
 using SotM2Chinese;
 int count=0;
 void Check(bool ok,string name){if(!ok)throw new Exception(name);Console.WriteLine("PASS "+name);count++;}
+foreach(var role in new[]{"Body Label","Setup Label","Advanced Label","Advanced Heading Label","Keywords Label"}){
+ Check(CardTextInputRules.CanTranslate(role,true,false,true,100,5,90),"builder bound role "+role);
+ Check(!CardTextInputRules.CanTranslate(role,false,false,true,100,5,90),"builder impostor rejected "+role);
+ Check(!CardTextInputRules.CanTranslate(role,true,true,true,100,5,90),"builder input field rejected "+role);
+ Check(!CardTextInputRules.CanTranslate(role,true,false,false,100,5,90),"builder missing card rejected "+role);
+}
+foreach(var role in new[]{"Hit Points Label","HP Label","Count Label","Label","Title Label","Body label"})
+ Check(!CardTextInputRules.CanTranslate(role,true,false,true,10,0,10),"builder other purpose rejected "+role);
+foreach(var bounds in new[]{(-1,0,1),(10,-1,1),(10,11,1),(10,0,0),(10,0,-1),(10,5,6),(int.MaxValue,int.MaxValue,1),(40000,0,32769)})
+ Check(!CardTextInputRules.CanTranslate("Body Label",true,false,true,bounds.Item1,bounds.Item2,bounds.Item3),"builder invalid bounds "+bounds);
+Check(CardTextInputRules.CanTranslate("Body Label",true,false,true,32768,0,32768),"builder exact size limit");
+Check(CardTextInputRules.CanTranslate("Body Label",true,false,true,int.MaxValue,int.MaxValue-2,2),"builder upper range no overflow");
+{
+ int invoked=0,failures=0;NativeTextSlice? received=null;
+ NativeTextCall call=(self,arg,start,length,method)=>{invoked++;Check(self==11 && method==55,"native transport preserves receiver and method pointer");received=new(arg,start,length);};
+ NativeTextDispatch.Invoke(call,11,22,3,4,55,(self,arg,start,length)=>new(66,0,7),e=>failures++);
+ Check(invoked==1 && received==new NativeTextSlice(66,0,7) && failures==0,"native transport replacement exactly once");
+ NativeTextDispatch.Invoke(call,11,22,3,4,55,(self,arg,start,length)=>throw new InvalidOperationException("translation"),e=>failures++);
+ Check(invoked==2 && received==new NativeTextSlice(22,3,4) && failures==1,"native transport conversion failure preserves all input values");
+ NativeTextDispatch.Invoke(call,11,22,3,4,55,(self,arg,start,length)=>throw new InvalidOperationException("translation"),e=>throw new InvalidOperationException("logging"));
+ Check(invoked==3 && received==new NativeTextSlice(22,3,4),"native transport logger failure still calls original once");
+ int nativeAttempts=0;var originalException=new InvalidOperationException("native original");Exception? propagated=null;
+ try{NativeTextDispatch.Invoke((self,arg,start,length,method)=>{nativeAttempts++;throw originalException;},11,22,3,4,55,(self,arg,start,length)=>new(arg,start,length),e=>failures++);}catch(Exception e){propagated=e;}
+ Check(nativeAttempts==1 && ReferenceEquals(propagated,originalException),"native transport never retries or suppresses original failure");
+ NativeTextDispatch.Invoke(call,11,0,-1,0,55,(self,arg,start,length)=>new(arg,start,length),e=>failures++);
+ Check(received==new NativeTextSlice(0,-1,0),"native transport preserves unmodified null/empty arguments");
+}
+unsafe {
+ var expectedSelf=unchecked((nint)0x1122334455667788L);var expectedArg=unchecked((nint)0x2233445566778899L);var expectedMethod=unchecked((nint)0x33445566778899aaL);
+ bool transported=false;
+ NativeTextCall callback=(self,arg,start,length,method)=>{transported=self==expectedSelf && arg==expectedArg && start==-1 && length==12345 && method==expectedMethod;};
+ var entry=(delegate* unmanaged[Cdecl]<nint,nint,int,int,nint,void>)System.Runtime.InteropServices.Marshal.GetFunctionPointerForDelegate(callback);
+ entry(expectedSelf,expectedArg,-1,12345,expectedMethod);GC.KeepAlive(callback);
+ Check(transported,"native callback roundtrip preserves pointer widths, signed int and trailing method pointer on test host ABI");
+ Check(typeof(NativeTextCall).GetMethod("Invoke")!.GetParameters().Select(p=>p.ParameterType).SequenceEqual(new[]{typeof(nint),typeof(nint),typeof(int),typeof(int),typeof(nint)}),"native callback signature has no byref or nullable value-type conversion");
+}
 var rules=new DisplayRules(new[]{
  new DisplayEntry{ObjectName="Body Label",Card="LegacyCharacter",Mode="style",Style="PowerTitle",Source="Galvanize",Target="测试标题"},
  new DisplayEntry{ObjectName="Body Label",Mode="style",Style="StartPhase",Source="START PHASE",Target="开始阶段"},

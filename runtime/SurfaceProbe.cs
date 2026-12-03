@@ -174,10 +174,10 @@ internal sealed class SurfaceProbe {
   if(text.fontSize!=28)text.fontSize=28;
   if(text.alignment!=TextAlignmentOptions.TopLeft)text.alignment=TextAlignmentOptions.TopLeft;
  }
- internal string? Complete(TMP_Text text,string source,string? previous){
-  var view=text.GetComponentInParent<CardView>();
+ internal string? Complete(TMP_Text text,string source,string? previous,CardView? boundView=null){
+  var view=boundView??text.GetComponentInParent<CardView>();
   string card=view?.Card?.Card?.CardDefinition.Identifier??"";
-  return completion.Apply(PathOf(text),text.gameObject.name,card,view!=null,text.GetComponentInParent<UnityEngine.UI.Button>()!=null,source,previous,IsEffectTooltip(text),IsButtonLabel(text),IsNemesisTooltip(text));
+  return completion.Apply(PathOf(text),text.gameObject.name,card,view!=null,text.GetComponentInParent<UnityEngine.UI.Button>()!=null,source,previous,IsEffectTooltip(text),IsButtonLabel(text),IsNemesisTooltip(text),view!=null && view.IsFullCard && !view.IsDeckBack && view.BodyLabel==text);
  }
  static bool IsButtonLabel(TMP_Text text)=>DynamicDisplayRules.IsButtonLabelName(text.gameObject.name)
   && text.GetComponentInParent<UnityEngine.UI.Button>()!=null && text.GetComponentInParent<TMP_InputField>()==null;
@@ -202,12 +202,12 @@ internal sealed class SurfaceProbe {
   while(node!=null && parts.Count<32){parts.Add(node.name);node=node.parent;}
   if(node!=null)return "";parts.Reverse();return string.Join("/",parts);
  }
- internal string? ObserveAndApply(TMP_Text text,string source,out bool approvedDeckName){
+ internal string? ObserveAndApply(TMP_Text text,string source,out bool approvedDeckName,string? inputSourceOverride=null,CardView? boundView=null){
   approvedDeckName=false;
   if(stopped)return null;
   try {
    string name=text.gameObject.name;
-   var view=text.GetComponentInParent<CardView>();
+   var view=boundView??text.GetComponentInParent<CardView>();
    bool inCard=view!=null;
    bool environmentDeckTitle=IsEnvironmentDeckTitle(text);
    bool deckNameTitle=inCard && name=="Title Label" && (view!.TitleLabel==text || environmentDeckTitle) && rules.IsDeckName(source);
@@ -241,7 +241,8 @@ internal sealed class SurfaceProbe {
      counts[name]=n+1;
      Plugin.Instance.Log.LogInfo("SURFACE_PROBE "+JsonSerializer.Serialize(new{
       objectName=name,path,cardId=card,inCardView=inCard,cardButtonCandidate=cardButton,deckNameTitle,effectTooltip,nemesisTooltip,buttonLabel,environmentDeckTitle,source=clipped,truncated=source.Length>3072,
-      inputSource=text.m_inputSource.ToString(),markerCandidate=target!=null,
+      inputSource=inputSourceOverride??text.m_inputSource.ToString(),markerCandidate=target!=null,
+      boundFullBody=view!=null && view.IsFullCard && !view.IsDeckBack && view.BodyLabel==text,
       confirmation=path==DynamicDisplayRules.FinishPath?DynamicDisplayRules.ParseConfirmation(clipped):null,
       status="observed-not-live-accepted"}));
     }

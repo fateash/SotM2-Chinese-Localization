@@ -5,10 +5,11 @@ import json
 from pathlib import Path
 import shutil
 import zipfile
+from check_build_compatibility import check as check_compatibility
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = '0.1.52'
-INSTALLER_REVISION = 3
+VERSION = '0.1.53'
+INSTALLER_REVISION = 4
 PLUGIN = 'BepInEx/plugins/SotM2ChinesePrototype/'
 PROJECT = ('SotM2ChinesePrototype.dll', 'sample-texts.json', 'display-rules.json',
            'NotoSansCJKsc-Regular.otf', 'NotoSansCJKsc-Bold.otf', 'OFL.txt',
@@ -23,12 +24,13 @@ def player_dll(path):
         raise ValueError('PlayerRelease=true build required')
     for marker in ('SURFACE_PROBE ', 'ENV_TITLE_ARGUMENT_DIAGNOSTIC ', 'ENV_TITLE_SNAPSHOT_DIAGNOSTIC ',
                    'ENV_BACK_SNAPSHOT_DIAGNOSTIC ', 'CARD_TRANSLATED ', 'TITLE_INPUT_PROBE ',
-                   'HERO_ART_SEEN ', 'HERO_ART_APPLIED ', 'HERO_ART_REJECTED '):
+                   'CARD_BUILDER_NATIVE_ENTER ', 'CARD_BUILDER_ROUTE ', 'CARD_BUILDER_TEXT_APPLIED ', 'HERO_ART_SEEN ', 'HERO_ART_APPLIED ', 'HERO_ART_REJECTED '):
         if marker.encode('utf-16le') in data:
             raise ValueError('Diagnostic marker in player assembly: ' + marker)
 
-def build(dll, accepted, runtime, licenses, out, commit, hero_art):
+def build(dll, accepted, runtime, licenses, out, commit, hero_art, game_assembly):
     player_dll(dll)
+    check_compatibility(ROOT, runtime, game_assembly)
     artwork = json.loads((ROOT/'release/hero-art-lock.json').read_text())
     if sha(hero_art) != artwork['sha256']:
         raise ValueError('Hero artwork differs from accepted rc.5 payload')
@@ -69,7 +71,7 @@ def build(dll, accepted, runtime, licenses, out, commit, hero_art):
     (package/'licenses/THIRD-PARTY-NOTICES.md').write_text(
         'Third-party runtime dependencies are pinned by SHA256 in manifest.json.\n'
         'BepInEx b782da4 and Il2CppInterop 81a6f78 use the Unity 6000.6 adaptation and follow-up fix supplied with the accepted runtime.\n'
-        'Complete supplied modified source, original patches and interop generators accompany this package in SotM2-Runtime-Sources-27076461.zip.\n'
+        'Complete supplied modified source, original patches and interop generators accompany this package in SotM2-Runtime-Sources-27076461-0.1.53.zip.\n'
         'Upstream projects: https://github.com/BepInEx/BepInEx ; https://github.com/BepInEx/Il2CppInterop ; '
         'https://github.com/itsRevela/Moon-Sweeper-Mahjong ; https://github.com/NeighTools/UnityDoorstop ; '
         'https://github.com/BepInEx/Dobby ; https://github.com/dotnet/runtime ; https://github.com/notofonts/noto-cjk .\n'
@@ -81,7 +83,7 @@ def build(dll, accepted, runtime, licenses, out, commit, hero_art):
     if set(files)!=expected: raise ValueError('Player payload is not the exact allowlist')
     manifest=dict(product='SotM2ChinesePlayer',version=VERSION,flavor='player-no-diagnostics',buildId=lock['buildId'],
                   sourceCommit=commit,installerRevision=INSTALLER_REVISION,installerSha256=sha(package/'Manage.ps1'),acceptedBaseline=content['acceptedCommit'],
-                  acceptedArtwork=artwork,gameFiles=lock['gameFiles'],dependencies=list(lock['files']),previousInterop=lock['previousInterop'],retiredInterop=lock['retiredInterop'],files=files,correspondingSource=lock['correspondingSource'])
+                  acceptedArtwork=artwork,gameFiles=lock['gameFiles'],dependencies=list(lock['files']),previousCore=lock['previousCore'],previousInterop=lock['previousInterop'],retiredInterop=lock['retiredInterop'],files=files,correspondingSource=lock['correspondingSource'])
     (package/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
     archive=out/(package.name+'.zip')
     with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED) as z:
@@ -100,6 +102,6 @@ def build(dll, accepted, runtime, licenses, out, commit, hero_art):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser()
-    for arg in ('dll','accepted-payload','runtime','licenses','out','hero-art'):p.add_argument('--'+arg,type=Path,required=True)
+    for arg in ('dll','accepted-payload','runtime','licenses','out','hero-art','game-assembly'):p.add_argument('--'+arg,type=Path,required=True)
     p.add_argument('--source-commit',required=True)
-    a=p.parse_args();print(build(a.dll,a.accepted_payload,a.runtime,a.licenses,a.out,a.source_commit,a.hero_art))
+    a=p.parse_args();print(build(a.dll,a.accepted_payload,a.runtime,a.licenses,a.out,a.source_commit,a.hero_art,a.game_assembly))

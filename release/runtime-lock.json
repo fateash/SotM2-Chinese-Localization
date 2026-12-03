@@ -1,6 +1,6 @@
 {
   "buildId": "27076461",
-  "source": "Build 27076461 regenerated with pinned DummyGenerator 1743 and accepted Il2CppInterop 1.5.4-sotm2.2; Windows live validation pending",
+  "source": "Build 27076461; pinned interop; loader build guard and field-hook RVA updated; card display paths confirmed by user on Windows with diagnostic revision 5.",
   "gameFiles": {
     "GameAssembly.dll": "6e68b891563a3445f8b9f13b55619cb02bbb7fa56ffd31052fba2d3b8481c4e8",
     "Sentinels2_Data/il2cpp_data/Metadata/global-metadata.dat": "107e74c3a9a232d142c4f99f6ee4df74d65d13f7c0ec1b64e7246954b34d1c82"
@@ -17,7 +17,7 @@
     "BepInEx/core/BepInEx.Core.dll": "f55036883ae535d1f57d69613705df054c4c7daa9b62195eac967bcdb2056990",
     "BepInEx/core/BepInEx.Preloader.Core.dll": "a7d12c90c9e63af90649a6f66ca8ab23c04fc0322665a12ca7f25f99a4563c8a",
     "BepInEx/core/BepInEx.Unity.Common.dll": "3c69c443906a75f7f97b5c2e343285eefce4533e48f1c78b45f5672ef4258b21",
-    "BepInEx/core/BepInEx.Unity.IL2CPP.dll": "69d50863118f9e3244fcd7a4cbf3c4a4ba6ae488f3e815fc1d8a7bf188a87e18",
+    "BepInEx/core/BepInEx.Unity.IL2CPP.dll": "30e643ddfac6aaa41915d729df07fff4674abec48a1afdc3f97ee4829f1d203f",
     "BepInEx/core/BepInEx.Unity.IL2CPP.dll.config": "ea4436344d4cc4c29f3382655c99828ace3df659107cb2e6b985227027e48cd6",
     "BepInEx/core/Cpp2IL.Core.dll": "a7ae866298472bfa5176c1b5b71adfa9fe6e2f1deef7b8d50f063c0e2c0ba258",
     "BepInEx/core/Disarm.dll": "40e804c35369825884534734725d06831a534759478c8d9f3f908d80779a1a93",
@@ -26,7 +26,7 @@
     "BepInEx/core/Il2CppInterop.Common.dll": "24ff6e5ccf7311a132e2435cd37bbcbf93e5ebbc590688ea318eaee15dc35a34",
     "BepInEx/core/Il2CppInterop.Generator.dll": "74a9529e32c617eaf2bc532662d24a7d8e96245f81b87e0ce26f5bee2a6a88c5",
     "BepInEx/core/Il2CppInterop.HarmonySupport.dll": "8ac259ac02739a4b7eedfefcdb31cc0cb86183828338988f9c93cc2d730e6edc",
-    "BepInEx/core/Il2CppInterop.Runtime.dll": "8750fdee287635f837918bdc4c1f0ecb03a5f505a8c1afa5484dc0ec9d1248af",
+    "BepInEx/core/Il2CppInterop.Runtime.dll": "48229167cd47de52b70fe449483bcd39867b3454c5b7d2be8f95222e863e0007",
     "BepInEx/core/LibCpp2IL.dll": "dd3bd5417cac3fd203b906a90dbae6719136e61f43c2b4eed55f56242bb10a14",
     "BepInEx/core/Mono.Cecil.Mdb.dll": "61637f9940e5e336571cbf945be0f36d6d6050e06288df0f0232d93b26f0bde7",
     "BepInEx/core/Mono.Cecil.Pdb.dll": "a5249a04ad8fd7dfd47e4d0a620aed0f7eb6051e1ddec102c541ca3e12f6e2a8",
@@ -396,8 +396,8 @@
     "nuget-dependencies.json": "35f3151da4edea0a19fc366359a252af7185fc2340f3e1df2418ce7d5a16514f"
   },
   "correspondingSource": {
-    "filename": "SotM2-Runtime-Sources-27076461.zip",
-    "sha256": "9a6c5c0714d1ee3a4c639fca24d6214aeba8a00b1662f687369cc831512523a4"
+    "filename": "SotM2-Runtime-Sources-27076461-0.1.53.zip",
+    "sha256": "b0961df118654576f2631b036d311d2bc5525fd0f109f27cecfe5ceba6b98dc5"
   },
   "previousInterop": {
     "BepInEx/interop/Coffee.SoftMaskForUGUI.R.dll": "643ae813a44a967ade148dd4ccc7939393c94344a89f240efe96b4f964fbf283",
@@ -530,5 +530,9 @@
   },
   "retiredInterop": {
     "BepInEx/interop/UnityEngine.GameCenterModule.dll": "344c60be12b3180f1ef531e26daa70b821f12b000dbcacd2d594e2ca4a9cf2dd"
+  },
+  "previousCore": {
+    "BepInEx/core/BepInEx.Unity.IL2CPP.dll": "69d50863118f9e3244fcd7a4cbf3c4a4ba6ae488f3e815fc1d8a7bf188a87e18",
+    "BepInEx/core/Il2CppInterop.Runtime.dll": "8750fdee287635f837918bdc4c1f0ecb03a5f505a8c1afa5484dc0ec9d1248af"
   }
 }

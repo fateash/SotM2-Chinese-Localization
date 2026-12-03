@@ -44,6 +44,21 @@ class CoverageAuditTests(unittest.TestCase):
             path.write_text('SURFACE_PROBE '+json.dumps(row|{'nemesisTooltip':'true'}))
             with self.assertRaises(ValueError):audit.intake([path])
 
+    def test_full_body_component_identity_is_not_inferred(self):
+        with tempfile.TemporaryDirectory() as d:
+            path=Path(d)/'fixture.log'
+            row=dict(objectName='Body Label',path='Synthetic/Body Label',cardId='RechargeMode',source='Fixture',inCardView=True,inputSource='StringBuilderArgument',truncated=False,markerCandidate=False)
+            path.write_text('SURFACE_PROBE '+json.dumps(row))
+            old=audit.intake([path])['samples'][0]
+            self.assertNotIn('boundFullBody',old)
+            path.write_text('SURFACE_PROBE '+json.dumps(row|{'boundFullBody':True}))
+            bound=audit.intake([path])['samples'][0]
+            self.assertTrue(bound['boundFullBody'])
+            self.assertNotEqual(old['id'],bound['id'])
+            for invalid in [{'boundFullBody':'true'},{'boundFullBody':True,'objectName':'HP Label'},{'boundFullBody':True,'inCardView':False}]:
+                path.write_text('SURFACE_PROBE '+json.dumps(row|invalid))
+                with self.assertRaises(ValueError):audit.intake([path])
+
     def setUp(self):
         self.snapshot = audit.read(ROOT / 'coverage/evidence/latest.json')
         self.contracts = audit.read(ROOT / 'coverage/contracts.json')
@@ -285,6 +300,21 @@ class CoverageAuditTests(unittest.TestCase):
                 audit.intake([p])
 
 class CaptureWaiverTests(unittest.TestCase):
+    def test_full_body_component_identity_is_not_inferred(self):
+        with tempfile.TemporaryDirectory() as d:
+            path=Path(d)/'fixture.log'
+            row=dict(objectName='Body Label',path='Synthetic/Body Label',cardId='RechargeMode',source='Fixture',inCardView=True,inputSource='StringBuilderArgument',truncated=False,markerCandidate=False)
+            path.write_text('SURFACE_PROBE '+json.dumps(row))
+            old=audit.intake([path])['samples'][0]
+            self.assertNotIn('boundFullBody',old)
+            path.write_text('SURFACE_PROBE '+json.dumps(row|{'boundFullBody':True}))
+            bound=audit.intake([path])['samples'][0]
+            self.assertTrue(bound['boundFullBody'])
+            self.assertNotEqual(old['id'],bound['id'])
+            for invalid in [{'boundFullBody':'true'},{'boundFullBody':True,'objectName':'HP Label'},{'boundFullBody':True,'inCardView':False}]:
+                path.write_text('SURFACE_PROBE '+json.dumps(row|invalid))
+                with self.assertRaises(ValueError):audit.intake([path])
+
     def setUp(self):
         self.waivers = audit.read(ROOT / 'coverage/gate-waivers.json')
         snapshot = audit.read(ROOT / 'coverage/evidence/latest.json')
@@ -385,6 +415,21 @@ if __name__ == '__main__':
 
 
 class SemanticAcceptanceTests(unittest.TestCase):
+    def test_full_body_component_identity_is_not_inferred(self):
+        with tempfile.TemporaryDirectory() as d:
+            path=Path(d)/'fixture.log'
+            row=dict(objectName='Body Label',path='Synthetic/Body Label',cardId='RechargeMode',source='Fixture',inCardView=True,inputSource='StringBuilderArgument',truncated=False,markerCandidate=False)
+            path.write_text('SURFACE_PROBE '+json.dumps(row))
+            old=audit.intake([path])['samples'][0]
+            self.assertNotIn('boundFullBody',old)
+            path.write_text('SURFACE_PROBE '+json.dumps(row|{'boundFullBody':True}))
+            bound=audit.intake([path])['samples'][0]
+            self.assertTrue(bound['boundFullBody'])
+            self.assertNotEqual(old['id'],bound['id'])
+            for invalid in [{'boundFullBody':'true'},{'boundFullBody':True,'objectName':'HP Label'},{'boundFullBody':True,'inCardView':False}]:
+                path.write_text('SURFACE_PROBE '+json.dumps(row|invalid))
+                with self.assertRaises(ValueError):audit.intake([path])
+
     def setUp(self):
         self.plan = audit.read(ROOT / 'coverage/acceptance-plan.json')
         self.contracts = audit.read(ROOT / 'coverage/contracts.json')

@@ -91,7 +91,9 @@ if($Action -eq 'Collect'){
  WriteJson (Join-Path $out 'clean-state-check.json') $report
  if($diagnosticLogging){
   $capture=[string](Get-Content -LiteralPath (Join-Path $out 'LogOutput.log') -Raw)
-  $captureReport=@{loggingEnabled=(LoggingEnabled);diagnosticStartupObserved=($capture -match 'SURFACE_PROBE_ENABLED');surfaceRecords=([regex]::Matches($capture,'SURFACE_PROBE \{')).Count;note='Record counts are observations, not proof of exhaustive coverage. Collect before restarting the game.'}
+  $expectedPlugin=if($manifest.PSObject.Properties.Name -contains 'pluginVersion'){$manifest.pluginVersion}else{($manifest.version -split '-')[0]}
+  $expectedBuild=if($manifest.PSObject.Properties.Name -contains 'buildId'){$manifest.buildId}else{''}
+  $captureReport=@{loggingEnabled=(LoggingEnabled);diagnosticStartupObserved=($capture -match 'SURFACE_PROBE_ENABLED');surfaceRecords=([regex]::Matches($capture,'SURFACE_PROBE \{')).Count;pluginVersionObserved=([bool]$expectedBuild -and $capture -match ('PROTOTYPE_LOADED '+[regex]::Escape($expectedPlugin)+' build='+[regex]::Escape($expectedBuild)));nativeEntryObserved=($capture -match 'CARD_BUILDER_NATIVE_ENTER');bodyAppliedRecords=([regex]::Matches($capture,'CARD_BUILDER_TEXT_APPLIED')).Count;inactiveOwnerObserved=($capture -match 'ancestor=True.*activeInHierarchy=False.*includeInactive=True');visibleChineseVerified=$false;note='Record counts are observations, not proof of exhaustive coverage. Collect before restarting the game.'}
   WriteJson (Join-Path $out 'diagnostic-session.json') $captureReport
   if(!$captureReport.diagnosticStartupObserved){Write-Warning 'Diagnostic startup marker not found. Launch the game with this kit, reproduce, then collect before another launch.'}
  }
@@ -108,7 +110,7 @@ AssertClosed
 AssertNoLinks (SafePath $GamePath 'BepInEx')
 AssertNoLinks $archiveRoot
 AssertNoLinks (SafePath $GamePath 'SotM2ChineseBackups')
-if($Action -eq 'Verify'){AssertBuild;VerifyInstalled;Write-Host 'CLEAN_STATE_VERIFIED: one project DLL, complete matching payload and Chinese configuration.';exit 0}
+if($Action -eq 'Verify'){AssertBuild;VerifyInstalled;Write-Host 'CLEAN_STATE_VERIFIED: files only; one project DLL, matching payload and Chinese configuration. Startup and visible Chinese are NOT verified.';exit 0}
 function RestoreArchive($journal,[string]$archive){
  foreach($f in $journal.originalFiles.PSObject.Properties){if((Digest (SafePath $archive ('original/'+$f.Name))) -ne $f.Value){throw ('Archive hash mismatch: '+$f.Name)}}
  foreach($relative in $journal.moves){

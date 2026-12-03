@@ -1,4 +1,4 @@
-# Player installer revision 3: migrate only hash-pinned old interop files, with rollback.
+# Player installer revision 4: migrate pinned interop and two reviewed core DLLs, with rollback.
 param([ValidateSet('Install','Uninstall','Rollback')][string]$Action='Install',[string]$GamePath)
 $ErrorActionPreference='Stop'
 Set-StrictMode -Version 2
@@ -26,6 +26,7 @@ function ProjectPath([string]$rel){
  return $rel -eq 'SotM2ChinesePlayerState.json' -or $rel -eq 'BepInEx/config/sotm2.zh.prototype.cfg' -or $rel -eq 'BepInEx/cache/chainloader_typeloader.dat' -or $rel.StartsWith('BepInEx/plugins/',[StringComparison]::Ordinal)
 }
 function InteropPath([string]$rel){return $rel -match '^BepInEx/interop/[A-Za-z0-9_.-]+\.(dll|db)$'}
+function CoreMigrationPath([string]$rel){return $rel -cin @('BepInEx/core/BepInEx.Unity.IL2CPP.dll','BepInEx/core/Il2CppInterop.Runtime.dll')}
 if([string]::IsNullOrWhiteSpace($GamePath)){$GamePath=Read-Host 'Paste the game folder from Steam > Manage > Browse local files'}
 if([string]::IsNullOrWhiteSpace($GamePath)){throw 'Game folder required.'}
 $GamePath=(Resolve-Path -LiteralPath $GamePath.Trim().Trim('"')).Path.TrimEnd([char[]]@('/','\'))
@@ -92,7 +93,7 @@ if($Action -eq 'Rollback'){
  }
  if($j.PSObject.Properties.Name -contains 'migrated'){
   foreach($f in $j.migrated.PSObject.Properties){
-   if(!(InteropPath $f.Name) -or $j.originals.PSObject.Properties.Name -notcontains $f.Name){throw 'Invalid runtime rollback record.'}
+   if((!(InteropPath $f.Name) -and !(CoreMigrationPath $f.Name)) -or $j.originals.PSObject.Properties.Name -notcontains $f.Name){throw 'Invalid runtime rollback record.'}
    $dst=Safe $GamePath $f.Name
    if(!(Test-Path -LiteralPath $dst -PathType Leaf) -or (Hash $dst) -ne $f.Value){throw ('Runtime changed since installation; no files changed: '+$f.Name)}
    $migrated[$f.Name]=$f.Value
@@ -114,7 +115,7 @@ if($Action -eq 'Rollback'){
  foreach($rel in $migrated.Keys){Remove-Item -LiteralPath (Safe $GamePath $rel)}
  Remove-Item -LiteralPath $statePath
  foreach($f in $j.originals.PSObject.Properties){Put (Safe $archive ('original/'+$f.Name)) (Safe $GamePath $f.Name)}
- Write-Host 'Previous project files and migrated interop restored. The game itself is unchanged; older localization requires its matching Steam build.'
+ Write-Host 'Previous project files and migrated runtime restored. The game itself is unchanged; older localization requires its matching Steam build.'
  exit 0
 }
 $m=Get-Content -LiteralPath (Join-Path $PSScriptRoot 'manifest.json') -Raw|ConvertFrom-Json
@@ -135,7 +136,7 @@ foreach($f in $m.gameFiles.PSObject.Properties){
  $p=Safe $GamePath $f.Name
  if(!(Test-Path -LiteralPath $p) -or (Hash $p) -ne $f.Value){throw ('Unsupported game build: '+$f.Name)}
 }
-# Only the known old interop payload may migrate. Unknown loaders remain protected.
+# Only exact previously shipped interop and two explicitly reviewed core files may migrate.
 $migrate=@{}
 $retire=@{}
 if($m.PSObject.Properties.Name -contains 'retiredInterop'){
@@ -151,8 +152,10 @@ if($m.PSObject.Properties.Name -contains 'retiredInterop'){
 foreach($rel in $m.dependencies){
  $dst=Safe $GamePath $rel
  if((Test-Path -LiteralPath $dst) -and (Hash $dst) -ne $m.files.$rel){
-  $known=(InteropPath $rel) -and ($m.PSObject.Properties.Name -contains 'previousInterop') -and ($m.previousInterop.PSObject.Properties.Name -contains $rel)
-  if(!$known -or (Hash $dst) -ne $m.previousInterop.$rel){throw ('Different shared runtime found; no files changed: '+$rel)}
+  $previous=$null
+  if((InteropPath $rel) -and ($m.PSObject.Properties.Name -contains 'previousInterop') -and ($m.previousInterop.PSObject.Properties.Name -contains $rel)){$previous=$m.previousInterop.$rel}
+  if((CoreMigrationPath $rel) -and ($m.PSObject.Properties.Name -contains 'previousCore') -and ($m.previousCore.PSObject.Properties.Name -contains $rel)){$previous=$m.previousCore.$rel}
+  if(!$previous -or (Hash $dst) -ne $previous){throw ('Different shared runtime found; no files changed: '+$rel)}
   $migrate[$rel]=$dst
  }
 }

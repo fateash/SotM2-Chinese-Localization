@@ -287,6 +287,8 @@ New-Item -ItemType Directory -Path ''' + quote(self.state) + ''' -Force | Out-Nu
         result = json.loads(p.read_text())
         self.assertTrue(result['loggingEnabled']); self.assertTrue(result['diagnosticStartupObserved'])
         self.assertEqual(result['surfaceRecords'], 1)
+        self.assertFalse(result['pluginVersionObserved']);self.assertFalse(result['nativeEntryObserved'])
+        self.assertFalse(result['visibleChineseVerified']);self.assertEqual(result['bodyAppliedRecords'],0)
 
     def test_diagnostic_ambiguous_config_is_rejected_without_project_mutation(self):
         self.enable_diagnostic_kit()

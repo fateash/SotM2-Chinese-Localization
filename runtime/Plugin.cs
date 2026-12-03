@@ -13,7 +13,7 @@ using Handelabra.Sentinels2.View;
 using UObj=UnityEngine.Object;
 namespace SotM2Chinese;
 
-[BepInPlugin("sotm2.zh.prototype", "SotM2 Chinese Localization", "0.1.52")]
+[BepInPlugin("sotm2.zh.prototype", "SotM2 Chinese Localization", "0.1.53")]
 public sealed class Plugin:BasePlugin {
  internal static Plugin Instance=null!;
  internal static Catalog Texts=new();
@@ -36,12 +36,12 @@ public sealed class Plugin:BasePlugin {
 #endif
   if(File.Exists(surfacePath)){Surface=new SurfaceProbe(surfacePath);Diagnostics.Info("SURFACE_PROBE_ENABLED configured-pilot bounded-capture");}
   UiSources=new HashSet<string>(Texts.Ui.Select(e=>e.Source),StringComparer.Ordinal);
-  Diagnostics.Info("PROTOTYPE_LOADED 0.1.52 build=27076461 mode="+(Chinese?"Chinese":"Probe"));
-  Log.LogMessage("SotM2 Chinese Localization 0.1.52; game build 27076461");
+  Diagnostics.Info("PROTOTYPE_LOADED 0.1.53 build=27076461 mode="+(Chinese?"Chinese":"Probe"));
+  Log.LogMessage("SotM2 Chinese Localization 0.1.53; game build 27076461");
   AddComponent<ProbeBehaviour>();
   if(Chinese) {
    var harmony=new Harmony("sotm2.zh.prototype");
-   Diagnostics.Info("CARD_DISPLAY_POLICY native-input-untouched rendered-text-only no-engine-replacement-calls");
+   Diagnostics.Info("CARD_DISPLAY_POLICY engine-input-untouched display-arguments-only no-engine-replacement-calls");
    try {
     var logo=typeof(CardView).GetMethods(BindingFlags.Instance|BindingFlags.Public|BindingFlags.NonPublic)
      .Single(m=>m.Name=="GetLogoImageSpriteName" && m.GetParameters().Length==2);
@@ -51,7 +51,7 @@ public sealed class Plugin:BasePlugin {
     harmony.Patch(loadImage,prefix:new HarmonyMethod(typeof(Plugin),nameof(DeckBackImageLoading)));
     var sprite=typeof(UnityEngine.UI.Image).GetProperty("sprite")!.GetSetMethod()!;
     harmony.Patch(sprite,prefix:new HarmonyMethod(typeof(Plugin),nameof(LogoSpriteInput)));
-    HeroArtwork.Report("hooks","HERO_ART_HOOK_INSTALLED version=0.1.52 build=27076461 assets=36 lazy-load");
+    HeroArtwork.Report("hooks","HERO_ART_HOOK_INSTALLED version=0.1.53 build=27076461 assets=36 lazy-load");
     Diagnostics.Info("VILLAIN_LOGO_HOOK_INSTALLED exact-name + bound-LogoImage; VILLAIN_DECKBACK_HOOK_INSTALLED LoadCardImage + bound-MainImage + small-deckback + atlas-dimensions; HERO_ART_HOOK_INSTALLED bound-MainImage + static-base-front/full-deckback/thumbnail + native-dimensions");
    }catch(Exception e){Log.LogWarning("VILLAIN_LOGO_HOOK_FALLBACK original artwork retained: "+e);}
    // This build writes card titles through the virtual text property setter.
@@ -63,6 +63,8 @@ public sealed class Plugin:BasePlugin {
     harmony.Patch(entry,prefix:new HarmonyMethod(typeof(Plugin),nameof(EnvironmentTitleStringInput)));
    }
    Diagnostics.Info("ENVIRONMENT_TITLE_INPUT_HOOK_INSTALLED text-setter-and-string-SetText-no-buffer-access");
+   try {CardBuilderNativeInput.Install();}
+   catch(Exception e){Log.LogWarning("CARD_BUILDER_NATIVE_HOOK_FALLBACK original text retained: "+e);}
    try {
     // Configure is async: register the view immediately, then read its bound title
     // on the Unity canvas pre-render phase, never on a Task continuation thread.
@@ -107,6 +109,47 @@ public sealed class Plugin:BasePlugin {
   finally {inCanvas=false;}
  }
  [ThreadStatic] private static bool inRender;
+ [ThreadStatic] private static bool inBuilderInput;
+ public static void CardBuilderStringInput(TMP_Text __instance,ref Il2CppSystem.Text.StringBuilder __0,ref int __1,ref int __2){
+  Once("builder-enter","CARD_BUILDER_ENTER revision=5 chinese="+Chinese+" recursive="+inBuilderInput+" hasText="+(__instance!=null)+" hasArgument="+(__0!=null));
+  if(!Chinese || inBuilderInput || __instance==null || __0==null)return;
+  inBuilderInput=true;
+  try {
+   string name=__instance.gameObject.name;
+   // Full-card prefabs may receive their body before inactive ancestors become visible.
+   var ancestor=__instance.GetComponentInParent<CardView>(true);
+   var view=ancestor;
+   Once("builder-route|"+name+"|"+(view!=null)+"|"+__instance.gameObject.activeInHierarchy,"CARD_BUILDER_ROUTE revision=5 object="+name+" ancestor="+(ancestor!=null)+" resolvedOwner="+(view!=null)+" activeInHierarchy="+__instance.gameObject.activeInHierarchy+" includeInactive=True");
+   if(view==null)return;
+   bool bound=name switch {
+    "Body Label"=>view.BodyLabel==__instance,
+    "Setup Label"=>view.SetupLabel==__instance,
+    "Advanced Label"=>view.AdvancedLabel==__instance,
+    "Advanced Heading Label"=>view.AdvancedHeadingLabel==__instance,
+    "Keywords Label"=>view.KeywordsLabel==__instance,
+    _=>false
+   };
+   string card=view.Card?.Card?.CardDefinition.Identifier??"";
+   if(!CardTextInputRules.CanTranslate(name,bound,__instance.GetComponentInParent<TMP_InputField>(true)!=null,
+     card.Length>0,__0.Length,__1,__2)){
+    Once("builder-gate|"+name+"|"+bound+"|"+card,"CARD_BUILDER_GATE_SKIP revision=5 object="+name+" bound="+bound+" card="+card+" total="+__0.Length+" start="+__1+" length="+__2);
+    return;
+   }
+   // Copy only the explicit slice supplied by the game. Never mutate its builder.
+   string source=__0.ToString(__1,__2);
+   bool approved;
+   var marker=Surface?.ObserveAndApply(__instance,source,out approved,"StringBuilderArgument",view);
+   var translated=Texts.DisplayRules.Apply(name,card,source)??marker;
+   translated=Surface?.Complete(__instance,source,translated,view)??translated;
+   if(translated==null || translated==source){Once("builder-unmatched|"+card+"|"+name,"CARD_BUILDER_UNMATCHED revision=5 card="+card+" object="+name+" source="+Clip(source));return;}
+   if(!FontSupport.EnsureReady()){Once("builder-font-wait","CARD_BUILDER_FONT_WAIT revision=5");return;}
+   var replacement=new Il2CppSystem.Text.StringBuilder(translated);
+   FontSupport.AttachFallback(__instance,translated);
+   __0=replacement;__1=0;__2=translated.Length;
+   Once("builder-applied|"+card+"|"+name+source,"CARD_BUILDER_TEXT_APPLIED revision=5 card="+card+" object="+name+" source="+Clip(source));
+  }catch(Exception e){Once("builder-input-error","CARD_BUILDER_INPUT_FALLBACK "+e);}
+  finally{inBuilderInput=false;}
+ }
  public static void EnvironmentTitleStringInput(TMP_Text __instance,ref string __0){
   if(!Chinese || __instance==null || string.IsNullOrEmpty(__0))return;
   try {

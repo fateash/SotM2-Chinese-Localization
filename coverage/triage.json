@@ -3920,6 +3920,301 @@
       "reason": "FueledFreeze已完整中文正文，X为明确定义的持续牌数量；字面3及X需保留，不对规则变量翻译。",
       "owner": "SotM2本地化维护",
       "nextAction": "保留X与原生数值；不改变显示字符串，不以离线分类代替实机结算验收。"
+    },
+    {
+      "id": "2dbebc108f65db917304b799",
+      "reviewedReason": "unresolved-full-string",
+      "disposition": "pending-diagnosis",
+      "reason": "Cards Next To标题控件捕获到Title Label，疑为预制占位文字；无画面证据证明它作为玩家可见标题出现，不擅自翻译组件名。",
+      "owner": "本地化维护者",
+      "nextAction": "正文修复后复查大图中Cards Next To有内容时的标题、实际参数与可见性，取得完整标题再接入。"
+    },
+    {
+      "id": "7586a54564efe76f3ece2c3a",
+      "reviewedReason": "unresolved-full-string",
+      "disposition": "pending-diagnosis",
+      "reason": "Cards Under标题控件捕获到Title Label，疑为预制占位文字；无画面证据证明它作为玩家可见标题出现，不擅自翻译组件名。",
+      "owner": "本地化维护者",
+      "nextAction": "正文修复后复查大图中Cards Under有内容时的标题、实际参数与可见性，取得完整标题再接入。"
+    },
+    {
+      "id": "e50ed5558159fd6e41e81811",
+      "reviewedReason": "unresolved-full-string",
+      "disposition": "nonlinguistic",
+      "reason": "主菜单Quit Button实际按钮标签X，作为关闭符号使用；不是规则变量或待翻译英文词。",
+      "owner": "本地化维护者",
+      "nextAction": "保留X；实机复验主菜单退出按钮仍可辨识并正常关闭。"
+    },
+    {
+      "id": "09bbca5ab630303117d5016a",
+      "reviewedReason": "unresolved-full-string",
+      "disposition": "nonlinguistic",
+      "reason": "新游戏环境选择区域的New Game Add Button完整标签为+，是添加符号，不是待翻译规则文字。",
+      "owner": "本地化维护者",
+      "nextAction": "保留+及原按钮操作；后续复验环境选择交互。"
+    },
+    {
+      "id": "24de027dbc527026af7f620f",
+      "reviewedReason": "unresolved-full-string",
+      "disposition": "nonlinguistic",
+      "reason": "新游戏英雄选择区域的New Game Add Button完整标签为+，是添加符号，不是待翻译规则文字。",
+      "owner": "本地化维护者",
+      "nextAction": "保留+及原按钮操作；后续复验英雄选择交互。"
+    },
+    {
+      "id": "53086c36e640c4dd0820d63c",
+      "reviewedReason": "unresolved-full-string",
+      "disposition": "nonlinguistic",
+      "reason": "新游戏反派选择区域的New Game Add Button完整标签为+，是添加符号，不是待翻译规则文字。",
+      "owner": "本地化维护者",
+      "nextAction": "保留+及原按钮操作；后续复验反派选择交互。"
+    },
+    {
+      "id": "045a85ab3e63e18b6b7a9fdd",
+      "reviewedReason": "unresolved-full-string",
+      "disposition": "fix-stage-1",
+      "reason": "revision3参数桥接异常阻断UpdateBodyText，InventivePreparation在此位置留下预制Body Label占位内容；本日志记录204次同类异常，不将组件占位名翻译为正文。",
+      "owner": "本地化维护者",
+      "nextAction": "撤除UpdateBodyText挂钩；revision4验证此卡正文原始内容恢复及TMP输入翻译，保留失败观察直到实机复验。",
+      "resolution": {
+        "version": "0.1.52-cardtext-diag.4",
+        "status": "implemented-pending-live-test",
+        "evidence": "SotM2-Startup-Evidence-20261203-194316-bd6897.zip"
+      }
+    },
+    {
+      "id": "0523aed87129ec384ef3283f",
+      "reviewedReason": "unresolved-full-string",
+      "disposition": "fix-stage-1",
+      "reason": "revision3参数桥接异常阻断UpdateBodyText，AlacritousSubdominant在此位置留下预制Body Label占位内容；本日志记录204次同类异常，不将组件占位名翻译为正文。",
+      "owner": "本地化维护者",
+      "nextAction": "撤除UpdateBodyText挂钩；revision4验证此卡正文原始内容恢复及TMP输入翻译，保留失败观察直到实机复验。",
+      "resolution": {
+        "version": "0.1.52-cardtext-diag.4",
+        "status": "implemented-pending-live-test",
+        "evidence": "SotM2-Startup-Evidence-20261203-194316-bd6897.zip"
+      }
+    },
+    {
+      "id": "115987605677e89e74fdf1f3",
+      "reviewedReason": "unresolved-full-string",
+      "disposition": "fix-stage-1",
+      "reason": "revision3参数桥接异常阻断UpdateBodyText，CitizenAutumn在此位置留下预制Body Label占位内容；本日志记录204次同类异常，不将组件占位名翻译为正文。",
+      "owner": "本地化维护者",
+      "nextAction": "撤除UpdateBodyText挂钩；revision4验证此卡正文原始内容恢复及TMP输入翻译，保留失败观察直到实机复验。",
+      "resolution": {
+        "version": "0.1.52-cardtext-diag.4",
+        "status": "implemented-pending-live-test",
+        "evidence": "SotM2-Startup-Evidence-20261203-194316-bd6897.zip"
+      }
+    },
+    {
+      "id": "1e17a43044184921cdd9c4ae",
+      "reviewedReason": "unresolved-full-string",
+      "disposition": "fix-stage-1",
+      "reason": "revision3参数桥接异常阻断UpdateBodyText，CaptainCosmicCharacter在此位置留下预制Body Label占位内容；本日志记录204次同类异常，不将组件占位名翻译为正文。",
+      "owner": "本地化维护者",
+      "nextAction": "撤除UpdateBodyText挂钩；revision4验证此卡正文原始内容恢复及TMP输入翻译，保留失败观察直到实机复验。",
+      "resolution": {
+        "version": "0.1.52-cardtext-diag.4",
+        "status": "implemented-pending-live-test",
+        "evidence": "SotM2-Startup-Evidence-20261203-194316-bd6897.zip"
+      }
+    },
+    {
+      "id": "3f878b226f394d10d8b29008",
+      "reviewedReason": "unresolved-full-string",
+      "disposition": "fix-stage-1",
+      "reason": "revision3参数桥接异常阻断UpdateBodyText，CitizenWinter在此位置留下预制Body Label占位内容；本日志记录204次同类异常，不将组件占位名翻译为正文。",
+      "owner": "本地化维护者",
+      "nextAction": "撤除UpdateBodyText挂钩；revision4验证此卡正文原始内容恢复及TMP输入翻译，保留失败观察直到实机复验。",
+      "resolution": {
+        "version": "0.1.52-cardtext-diag.4",
+        "status": "implemented-pending-live-test",
+        "evidence": "SotM2-Startup-Evidence-20261203-194316-bd6897.zip"
+      }
+    },
+    {
+      "id": "4fd5ce9be92f0b93acc8a407",
+      "reviewedReason": "unresolved-full-string",
+      "disposition": "fix-stage-1",
+      "reason": "revision3参数桥接异常阻断UpdateBodyText，TempestCharacter在此位置留下预制Body Label占位内容；本日志记录204次同类异常，不将组件占位名翻译为正文。",
+      "owner": "本地化维护者",
+      "nextAction": "撤除UpdateBodyText挂钩；revision4验证此卡正文原始内容恢复及TMP输入翻译，保留失败观察直到实机复验。",
+      "resolution": {
+        "version": "0.1.52-cardtext-diag.4",
+        "status": "implemented-pending-live-test",
+        "evidence": "SotM2-Startup-Evidence-20261203-194316-bd6897.zip"
+      }
+    },
+    {
+      "id": "518c99f10c1cfb46895c6f59",
+      "reviewedReason": "unresolved-full-string",
+      "disposition": "fix-stage-1",
+      "reason": "revision3参数桥接异常阻断UpdateBodyText，TheArgentAdeptCharacter在此位置留下预制Body Label占位内容；本日志记录204次同类异常，不将组件占位名翻译为正文。",
+      "owner": "本地化维护者",
+      "nextAction": "撤除UpdateBodyText挂钩；revision4验证此卡正文原始内容恢复及TMP输入翻译，保留失败观察直到实机复验。",
+      "resolution": {
+        "version": "0.1.52-cardtext-diag.4",
+        "status": "implemented-pending-live-test",
+        "evidence": "SotM2-Startup-Evidence-20261203-194316-bd6897.zip"
+      }
+    },
+    {
+      "id": "7c7576ff6926d72d4adf850a",
+      "reviewedReason": "unresolved-full-string",
+      "disposition": "fix-stage-1",
+      "reason": "revision3参数桥接异常阻断UpdateBodyText，FanaticCharacter在此位置留下预制Body Label占位内容；本日志记录204次同类异常，不将组件占位名翻译为正文。",
+      "owner": "本地化维护者",
+      "nextAction": "撤除UpdateBodyText挂钩；revision4验证此卡正文原始内容恢复及TMP输入翻译，保留失败观察直到实机复验。",
+      "resolution": {
+        "version": "0.1.52-cardtext-diag.4",
+        "status": "implemented-pending-live-test",
+        "evidence": "SotM2-Startup-Evidence-20261203-194316-bd6897.zip"
+      }
+    },
+    {
+      "id": "83e2fa0c6314193db68285e6",
+      "reviewedReason": "unresolved-full-string",
+      "disposition": "fix-stage-1",
+      "reason": "revision3参数桥接异常阻断UpdateBodyText，CitizenDawnCharacter在此位置留下预制Body Label占位内容；本日志记录204次同类异常，不将组件占位名翻译为正文。",
+      "owner": "本地化维护者",
+      "nextAction": "撤除UpdateBodyText挂钩；revision4验证此卡正文原始内容恢复及TMP输入翻译，保留失败观察直到实机复验。",
+      "resolution": {
+        "version": "0.1.52-cardtext-diag.4",
+        "status": "implemented-pending-live-test",
+        "evidence": "SotM2-Startup-Evidence-20261203-194316-bd6897.zip"
+      }
+    },
+    {
+      "id": "86918c07b4366da45889a347",
+      "reviewedReason": "unresolved-full-string",
+      "disposition": "fix-stage-1",
+      "reason": "revision3参数桥接异常阻断UpdateBodyText，SilverShadow在此位置留下预制Body Label占位内容；本日志记录204次同类异常，不将组件占位名翻译为正文。",
+      "owner": "本地化维护者",
+      "nextAction": "撤除UpdateBodyText挂钩；revision4验证此卡正文原始内容恢复及TMP输入翻译，保留失败观察直到实机复验。",
+      "resolution": {
+        "version": "0.1.52-cardtext-diag.4",
+        "status": "implemented-pending-live-test",
+        "evidence": "SotM2-Startup-Evidence-20261203-194316-bd6897.zip"
+      }
+    },
+    {
+      "id": "97860af4352a922672ed573d",
+      "reviewedReason": "unresolved-full-string",
+      "disposition": "fix-stage-1",
+      "reason": "revision3参数桥接异常阻断UpdateBodyText，TheWraithCharacter在此位置留下预制Body Label占位内容；本日志记录204次同类异常，不将组件占位名翻译为正文。",
+      "owner": "本地化维护者",
+      "nextAction": "撤除UpdateBodyText挂钩；revision4验证此卡正文原始内容恢复及TMP输入翻译，保留失败观察直到实机复验。",
+      "resolution": {
+        "version": "0.1.52-cardtext-diag.4",
+        "status": "implemented-pending-live-test",
+        "evidence": "SotM2-Startup-Evidence-20261203-194316-bd6897.zip"
+      }
+    },
+    {
+      "id": "a5e5148c371ec7f1503bb23f",
+      "reviewedReason": "unresolved-full-string",
+      "disposition": "fix-stage-1",
+      "reason": "revision3参数桥接异常阻断UpdateBodyText，CitizenSpring在此位置留下预制Body Label占位内容；本日志记录204次同类异常，不将组件占位名翻译为正文。",
+      "owner": "本地化维护者",
+      "nextAction": "撤除UpdateBodyText挂钩；revision4验证此卡正文原始内容恢复及TMP输入翻译，保留失败观察直到实机复验。",
+      "resolution": {
+        "version": "0.1.52-cardtext-diag.4",
+        "status": "implemented-pending-live-test",
+        "evidence": "SotM2-Startup-Evidence-20261203-194316-bd6897.zip"
+      }
+    },
+    {
+      "id": "b6e85ae94382e36b84dbf571",
+      "reviewedReason": "unresolved-full-string",
+      "disposition": "fix-stage-1",
+      "reason": "revision3参数桥接异常阻断UpdateBodyText，CitizenBlood在此位置留下预制Body Label占位内容；本日志记录204次同类异常，不将组件占位名翻译为正文。",
+      "owner": "本地化维护者",
+      "nextAction": "撤除UpdateBodyText挂钩；revision4验证此卡正文原始内容恢复及TMP输入翻译，保留失败观察直到实机复验。",
+      "resolution": {
+        "version": "0.1.52-cardtext-diag.4",
+        "status": "implemented-pending-live-test",
+        "evidence": "SotM2-Startup-Evidence-20261203-194316-bd6897.zip"
+      }
+    },
+    {
+      "id": "ba1c34b52bd24196d064df3d",
+      "reviewedReason": "unresolved-full-string",
+      "disposition": "fix-stage-1",
+      "reason": "revision3参数桥接异常阻断UpdateBodyText，TheArgentAdeptCharacter在此位置留下预制Body Label占位内容；本日志记录204次同类异常，不将组件占位名翻译为正文。",
+      "owner": "本地化维护者",
+      "nextAction": "撤除UpdateBodyText挂钩；revision4验证此卡正文原始内容恢复及TMP输入翻译，保留失败观察直到实机复验。",
+      "resolution": {
+        "version": "0.1.52-cardtext-diag.4",
+        "status": "implemented-pending-live-test",
+        "evidence": "SotM2-Startup-Evidence-20261203-194316-bd6897.zip"
+      }
+    },
+    {
+      "id": "c07b1d8cd6708efff72d318f",
+      "reviewedReason": "unresolved-full-string",
+      "disposition": "fix-stage-1",
+      "reason": "revision3参数桥接异常阻断UpdateBodyText，CitizenDawnCharacter在此位置留下预制Body Label占位内容；本日志记录204次同类异常，不将组件占位名翻译为正文。",
+      "owner": "本地化维护者",
+      "nextAction": "撤除UpdateBodyText挂钩；revision4验证此卡正文原始内容恢复及TMP输入翻译，保留失败观察直到实机复验。",
+      "resolution": {
+        "version": "0.1.52-cardtext-diag.4",
+        "status": "implemented-pending-live-test",
+        "evidence": "SotM2-Startup-Evidence-20261203-194316-bd6897.zip"
+      }
+    },
+    {
+      "id": "d88fa063ef7796c457a4ed9e",
+      "reviewedReason": "unresolved-full-string",
+      "disposition": "fix-stage-1",
+      "reason": "revision3参数桥接异常阻断UpdateBodyText，SyncopatedOnslaught在此位置留下预制Body Label占位内容；本日志记录204次同类异常，不将组件占位名翻译为正文。",
+      "owner": "本地化维护者",
+      "nextAction": "撤除UpdateBodyText挂钩；revision4验证此卡正文原始内容恢复及TMP输入翻译，保留失败观察直到实机复验。",
+      "resolution": {
+        "version": "0.1.52-cardtext-diag.4",
+        "status": "implemented-pending-live-test",
+        "evidence": "SotM2-Startup-Evidence-20261203-194316-bd6897.zip"
+      }
+    },
+    {
+      "id": "d97caebfd1a033a1a35e4ac6",
+      "reviewedReason": "unresolved-full-string",
+      "disposition": "fix-stage-1",
+      "reason": "revision3参数桥接异常阻断UpdateBodyText，ReturnWithTheDawn在此位置留下预制Body Label占位内容；本日志记录204次同类异常，不将组件占位名翻译为正文。",
+      "owner": "本地化维护者",
+      "nextAction": "撤除UpdateBodyText挂钩；revision4验证此卡正文原始内容恢复及TMP输入翻译，保留失败观察直到实机复验。",
+      "resolution": {
+        "version": "0.1.52-cardtext-diag.4",
+        "status": "implemented-pending-live-test",
+        "evidence": "SotM2-Startup-Evidence-20261203-194316-bd6897.zip"
+      }
+    },
+    {
+      "id": "eef14d04aebd423b3b6d4c22",
+      "reviewedReason": "unresolved-full-string",
+      "disposition": "fix-stage-1",
+      "reason": "revision3参数桥接异常阻断UpdateBodyText，ReturnWithTheDawn在此位置留下预制Body Label占位内容；本日志记录204次同类异常，不将组件占位名翻译为正文。",
+      "owner": "本地化维护者",
+      "nextAction": "撤除UpdateBodyText挂钩；revision4验证此卡正文原始内容恢复及TMP输入翻译，保留失败观察直到实机复验。",
+      "resolution": {
+        "version": "0.1.52-cardtext-diag.4",
+        "status": "implemented-pending-live-test",
+        "evidence": "SotM2-Startup-Evidence-20261203-194316-bd6897.zip"
+      }
+    },
+    {
+      "id": "f5207a04562f2492daf96fd9",
+      "reviewedReason": "unresolved-full-string",
+      "disposition": "fix-stage-1",
+      "reason": "revision3参数桥接异常阻断UpdateBodyText，CitizenAutumn在此位置留下预制Body Label占位内容；本日志记录204次同类异常，不将组件占位名翻译为正文。",
+      "owner": "本地化维护者",
+      "nextAction": "撤除UpdateBodyText挂钩；revision4验证此卡正文原始内容恢复及TMP输入翻译，保留失败观察直到实机复验。",
+      "resolution": {
+        "version": "0.1.52-cardtext-diag.4",
+        "status": "implemented-pending-live-test",
+        "evidence": "SotM2-Startup-Evidence-20261203-194316-bd6897.zip"
+      }
     }
   ]
 }
