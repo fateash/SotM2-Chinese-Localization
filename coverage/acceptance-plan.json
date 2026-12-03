@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "0.1.50",
+  "version": "0.1.52",
   "policy": "按功能与代表场景验收；所有离线组合仍必须通过，未知拼接与独立特殊结算另列。",
   "groups": [
     {
@@ -1670,6 +1670,59 @@
           "id": "candidate-empty-mixed",
           "check": "空候选及混合候选正确显示并随局面变化",
           "passCriteria": "none显示无；名称与并列分项分别汉化，H与X及固定数字保留；全卡及悬浮至少各观察一次；不推定规则空白故障已修复",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "id": "build-27076461",
+      "purpose": "新版构建增量与互操作迁移复验",
+      "families": [
+        "build-27076461"
+      ],
+      "inventoryKeys": [],
+      "representativeCases": [
+        {
+          "family": "build-27076461",
+          "id": "build27076461-2"
+        }
+      ],
+      "kind": "live-functional",
+      "scenarios": [
+        {
+          "id": "startup-upgrade",
+          "check": "从0.1.51升级并启动；旧互操作层归档、纯净首次安装",
+          "passCriteria": "中文完整、数字和图标不变；交互与原游戏一致；无新增异常",
+          "status": "pending"
+        },
+        {
+          "id": "ui-layouts",
+          "check": "FAQ、反馈、右键提示及三／四／五英雄布局；悬浮标题和宿敌提示",
+          "passCriteria": "中文完整、数字和图标不变；交互与原游戏一致；无新增异常",
+          "status": "pending"
+        },
+        {
+          "id": "damage-selection",
+          "check": "数量按钮、固定／不可削减伤害、打出或抽取、最多牌出牌区",
+          "passCriteria": "中文完整、数字和图标不变；交互与原游戏一致；无新增异常",
+          "status": "pending"
+        },
+        {
+          "id": "citizen-count",
+          "check": "黎明公民正反面数量注释随牌区变化刷新；保留H与注释数字",
+          "passCriteria": "中文完整、数字和图标不变；交互与原游戏一致；无新增异常",
+          "status": "pending"
+        },
+        {
+          "id": "duplicates",
+          "check": "重复牌叠放和展开、正文高度、大小图与计数",
+          "passCriteria": "中文完整、数字和图标不变；交互与原游戏一致；无新增异常",
+          "status": "pending"
+        },
+        {
+          "id": "endings-reload",
+          "check": "胜败标题及特殊失败结算、撤销与读档",
+          "passCriteria": "中文完整、数字和图标不变；交互与原游戏一致；无新增异常",
           "status": "pending"
         }
       ]

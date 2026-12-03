@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "runtimeVersion": "0.1.6",
-  "buildId": "26880829",
+  "buildId": "27076461",
   "entries": [
     {
       "key": "CollectionDeckList.json::decks/@Collection/title",
@@ -12859,8 +12859,8 @@
     {
       "key": "BunkerDeckList.json::turnTakers/@Bunker/decks/@Bunker/cards/@TurretMode/gameTexts/0/body/0",
       "file": "heroes/Bunker.json",
-      "original": "+1 Damage dealt by {Bunker}.",
-      "sourceSha256": "4e2bd6d22f1fb8ccfea6110380bbd6e82037c9e81c4164f8b808d7cbe798abad",
+      "original": "+1 damage dealt by {Bunker}.",
+      "sourceSha256": "6f0ba0f88f854f9afc9a42681a20a6aa50655ac2bb3d26aebb1ad9f76d15f42b",
       "context": "卡组：Bunker；对象：TurretMode；类型：rules.body。\n来源：BunkerDeckList.json#/turnTakers/0/decks/0/cards/13/gameTexts/0/body/0。\n保留占位符、富文本标签、数字及原有换行；译文使用项目术语库。",
       "kind": "rules.body",
       "route": "body",

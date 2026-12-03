@@ -7,8 +7,8 @@ import shutil
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = '0.1.51'
-INSTALLER_REVISION = 2
+VERSION = '0.1.52'
+INSTALLER_REVISION = 3
 PLUGIN = 'BepInEx/plugins/SotM2ChinesePrototype/'
 PROJECT = ('SotM2ChinesePrototype.dll', 'sample-texts.json', 'display-rules.json',
            'NotoSansCJKsc-Regular.otf', 'NotoSansCJKsc-Bold.otf', 'OFL.txt',
@@ -69,7 +69,7 @@ def build(dll, accepted, runtime, licenses, out, commit, hero_art):
     (package/'licenses/THIRD-PARTY-NOTICES.md').write_text(
         'Third-party runtime dependencies are pinned by SHA256 in manifest.json.\n'
         'BepInEx b782da4 and Il2CppInterop 81a6f78 use the Unity 6000.6 adaptation and follow-up fix supplied with the accepted runtime.\n'
-        'Complete supplied modified source, original patches and interop generators accompany this package in SotM2-Runtime-Sources-26880829.zip.\n'
+        'Complete supplied modified source, original patches and interop generators accompany this package in SotM2-Runtime-Sources-27076461.zip.\n'
         'Upstream projects: https://github.com/BepInEx/BepInEx ; https://github.com/BepInEx/Il2CppInterop ; '
         'https://github.com/itsRevela/Moon-Sweeper-Mahjong ; https://github.com/NeighTools/UnityDoorstop ; '
         'https://github.com/BepInEx/Dobby ; https://github.com/dotnet/runtime ; https://github.com/notofonts/noto-cjk .\n'
@@ -79,9 +79,9 @@ def build(dll, accepted, runtime, licenses, out, commit, hero_art):
     files={p.relative_to(payload).as_posix():sha(p) for p in sorted(payload.rglob('*')) if p.is_file()}
     expected=set(lock['files'])|{PLUGIN+n for n in PROJECT}|{'BepInEx/config/BepInEx.cfg','BepInEx/config/sotm2.zh.prototype.cfg'}
     if set(files)!=expected: raise ValueError('Player payload is not the exact allowlist')
-    manifest=dict(product='SotM2ChinesePlayer',version=VERSION,flavor='player-no-diagnostics',buildId='26880829',
+    manifest=dict(product='SotM2ChinesePlayer',version=VERSION,flavor='player-no-diagnostics',buildId=lock['buildId'],
                   sourceCommit=commit,installerRevision=INSTALLER_REVISION,installerSha256=sha(package/'Manage.ps1'),acceptedBaseline=content['acceptedCommit'],
-                  acceptedArtwork=artwork,gameFiles=lock['gameFiles'],dependencies=list(lock['files']),files=files,correspondingSource=lock['correspondingSource'])
+                  acceptedArtwork=artwork,gameFiles=lock['gameFiles'],dependencies=list(lock['files']),previousInterop=lock['previousInterop'],retiredInterop=lock['retiredInterop'],files=files,correspondingSource=lock['correspondingSource'])
     (package/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
     archive=out/(package.name+'.zip')
     with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED) as z:

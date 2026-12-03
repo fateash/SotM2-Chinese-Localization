@@ -15,6 +15,16 @@ public sealed class DynamicDisplayRules {
  readonly Dictionary<string,string> templates;
  readonly Func<string,string> resolveName;
  static readonly Dictionary<string,(int Args,string Tags)> Specs=new(){
+  ["hint.order.play-draw"]=(0,""),
+  ["hint.choose.play-draw"]=(0,""),
+  ["hint.selection.ongoing"]=(0,""),
+  ["hint.selection.play-area"]=(0,""),
+  ["hint.hero.play-area.consequences"]=(0,""),
+  ["hint.location.play-draw"]=(2,""),
+  ["button.collect"]=(0,""),
+  ["button.salvage"]=(0,""),
+  ["message.victory"]=(0,""),
+  ["message.defeat"]=(0,""),
   ["newgame.choose.heroes"]=(0,""),["newgame.choose.villain"]=(0,""),["newgame.choose.environment"]=(0,""),
   ["newgame.rating.difficulty"]=(1,""),["newgame.rating.peril"]=(1,""),
   ["hint.destroy.targets.upto.first"]=(2,""),["hint.hero.most.play.consequences"]=(0,""),["hint.regain.amount"]=(0,""),["hint.play.and.power"]=(0,""),
@@ -204,7 +214,7 @@ public sealed class DynamicDisplayRules {
  static readonly Regex DamageOrder=Rx(@"\AClick targets to choose the order of dealing them <nobr>(?<n>[0-9]{1,6}) (?<type>fire|melee|cold|energy|infernal|lightning|projectile|psychic|radiant|sonic|toxic)</nobr> damage\.\z");
  static readonly Regex MultiDamageOrder=Rx(@"\AClick targets to choose the order of dealing them <nobr>(?<n1>[0-9]{1,6}) (?<type1>[a-z]+)</nobr>(?: and <nobr>(?<n2>[0-9]{1,6}) (?<type2>[a-z]+)</nobr>|, <nobr>(?<n2>[0-9]{1,6}) (?<type2>[a-z]+)</nobr>, and <nobr>(?<n3>[0-9]{1,6}) (?<type3>[a-z]+)</nobr>) damage\.\z");
  static readonly Regex WrappedUnspecifiedDamage=Rx(@"\AClick a target to deal it <nobr>(?<type>[a-z]+)</nobr> damage\.\z");
- static readonly Regex Reaction=Rx(@"\A<b>(?<from>[^<>\r\n]{1,200})</b> will deal <b>(?<to>[^<>\r\n]{1,200})</b> (?<n>[0-9]{1,6}) (?<type>fire|melee|cold|energy|infernal|lightning|projectile|psychic|radiant|sonic|toxic) damage\. Click a (?<choice>reaction to use it|card to activate first)\.\z");
+ static readonly Regex Reaction=Rx(@"\A<b>(?<from>[^<>\r\n]{1,200})</b> will deal <b>(?<to>[^<>\r\n]{1,200})</b> (?<n>[0-9]{1,6}) (?<modifier>fixed |irreducible )?(?<type>fire|melee|cold|energy|infernal|lightning|projectile|psychic|radiant|sonic|toxic) damage\. Click a (?<choice>reaction to use it|card to activate first)\.\z");
  static readonly Regex ExactTargets=Rx(@"\AClick (?<count>[0-9]{1,6}) targets to deal them <nobr>(?<n>[0-9]{1,6}) (?<type>[a-z]+)</nobr> damage\.\z");
  static readonly Regex RequiredTarget=Rx(@"\AClick <b>(?<target>[^<>\r\n]{1,200})</b> and (?<count>[0-9]{1,6}) more (?<unit>target|targets) to deal them <nobr>(?<n>[0-9]{1,6}) (?<type>[a-z]+)</nobr> damage\.\z");
  static readonly Regex RequiredUnspecified=Rx(@"\AClick <b>(?<target>[^<>\r\n]{1,200})</b>(?:, <b>(?<target>[^<>\r\n]{1,200})</b>){0,11} and (?<count>[0-9]{1,6}) more (?<unit>target|targets) to deal them (?<type>[a-z]+) damage\.\z");
@@ -251,6 +261,10 @@ public sealed class DynamicDisplayRules {
   if(source=="Discover Item")return Format("button.discover.item");
   if(source=="Discover Golem")return Format("button.discover.golem");
   if(CommonButtons.TryGetValue(source,out var key))return Format(key);
+  var updated=Rx(@"\ADeal (?<n>[0-9]{1,6}) (?<unit>target|targets) 3 damage\z").Match(source);
+  if(updated.Success && ((updated.Groups["n"].Value=="1")== (updated.Groups["unit"].Value=="target")))return Format("button.deal.many",updated.Groups["n"].Value);
+  var single=Rx(@"\ADeal 1 target (?<n>[0-9]{1,6}) damage\z").Match(source);
+  if(single.Success)return Format("button.deal.one",single.Groups["n"].Value);
   var m=EffectAmount.Match(source);if(!m.Success)return null;
   string n=m.Groups["n"].Value;
   return (m.Groups["before"].Value,m.Groups["after"].Value) switch {
@@ -377,9 +391,9 @@ public sealed class DynamicDisplayRules {
   if(path==ContinuePath)return source switch {"Skip"=>Format("button.skip"),"Skip Play"=>Format("button.skip.play.action"),"Skip Draw"=>Format("button.skip.draw.action"),"Skip Draw Phase"=>Format("button.skip.draw.phase"),"Skip Power"=>Format("button.skip.power.action"),"Skip Incapacitated Phase"=>Format("button.skip.incapacitated"),"Skip Play Phase"=>Format("button.skip.play"),"Skip Power Phase"=>Format("button.skip.power"),_=>null};
   if(path==DrawPath && source=="Draw")return Format("button.draw");
   if(source=="Put Here" && HandSelection.IsMatch(path))return Format("button.put.here");
-  if(TrashSelection.IsMatch(path))return source switch {"Discard"=>Format("button.discard"),"Trash"=>Format("button.location.trash"),"Reshuffle"=>Format("button.trash.reshuffle"),_=>null};
+  if(TrashSelection.IsMatch(path))return source switch {"Salvage"=>Format("button.salvage"),"Discard"=>Format("button.discard"),"Trash"=>Format("button.location.trash"),"Reshuffle"=>Format("button.trash.reshuffle"),_=>null};
   if(HeroSelection.IsMatch(path))return source switch {"Draw"=>Format("button.draw"),"Discard"=>Format("button.discard"),"Play a Card"=>Format("button.play.card"),"Use a Power"=>Format("button.use.power"),"Put a Card"=>Format("button.put.card"),"Destroy a Card"=>Format("button.destroy.card"),"Has the Fewest"=>Format("button.fewest"),"Has the Most"=>Format("button.most"),"Take Play Phase"=>Format("button.take.play"),"Take Power Phase"=>Format("button.take.power"),_=>null};
-  if(DeckSelection.IsMatch(path))return source switch {"Deck"=>Format("button.location.deck"),"Reveal"=>Format("button.reveal"),"Draw"=>Format("button.draw"),"Replace"=>Format("button.replace"),_=>null};
+  if(DeckSelection.IsMatch(path))return source switch {"Collect"=>Format("button.collect"),"Deck"=>Format("button.location.deck"),"Reveal"=>Format("button.reveal"),"Draw"=>Format("button.draw"),"Replace"=>Format("button.replace"),_=>null};
   if(path==DescriptionPath){
    var m=Description.Match(source);if(!m.Success)return null;
    return Format(m.Groups["verb"].Value switch {"drew"=>"description.draw","revealed"=>"description.reveal","discovered"=>"description.discover","summoned"=>"description.summon","collected"=>"description.collect",_=>"description.play"},m.Groups["name"].Value);
@@ -389,7 +403,7 @@ public sealed class DynamicDisplayRules {
    var title=Description.Match(source);
    return title.Success && title.Groups["verb"].Value=="revealed" && title.Groups["name"].Value==revealedTitle.Groups["name"].Value?Format("description.reveal",title.Groups["name"].Value):null;
   }
-  if(path=="Canvas/Main Panel/Message Panel/Panel/Heading Label" && source=="Game Over")return Format("message.game-over");
+  if(path=="Canvas/Main Panel/Message Panel/Panel/Heading Label")return source switch {"Game Over"=>Format("message.game-over"),"Game Over: Victory!"=>Format("message.victory"),"Game Over: Defeat..."=>Format("message.defeat"),_=>null};
   if(path=="Canvas/Main Panel/Message Panel/Panel/Message Label"){
    if(source=="All of the Heroes are incapacitated.")return Format("message.all-incapacitated");
    if(source=="There are 15 or more cards in the Villain trash.")return Format("message.villain.trash15");
@@ -407,7 +421,18 @@ public sealed class DynamicDisplayRules {
   if(path!=SurfaceProbeRules.HintPath)return null;
   var header=Header.Match(source);
   string prefix=header.Success?header.Groups["prefix"].Value:"",body=header.Success?header.Groups["body"].Value:source;
+  var updatedLocation=Rx(@"\AClick a location to (?:to )?play or draw (?<card>[^<>\r\n]{1,200}?)(?<there> there)?\.\z").Match(body);
+  if(updatedLocation.Success){
+   string card=updatedLocation.Groups["card"].Value;
+   return Format("hint.location.play-draw",prefix,card=="a card"?"一张牌":card);
+  }
   var fixedText=body switch {
+   "Select the order in which to play or draw cards."=>"hint.order.play-draw",
+   "Select whether to Play or Draw the card."=>"hint.choose.play-draw",
+   "Select who is considered to have the most Ongoing cards in play"=>"hint.selection.ongoing",
+   "Select whose play area is considered to have the most cards in play"=>"hint.selection.play-area",
+   "Click the hero who whose play area is considered to have the most cards in play (will take damage and destroy cards)."=>"hint.hero.play-area.consequences",
+   "Click the hero whose play area is considered to have the most cards in play (will take damage and destroy cards)."=>"hint.hero.play-area.consequences",
    "Click a button to choose how much damage to deal."=>"hint.damage.amount",
    "Click a button to choose how much HP to regain."=>"hint.regain.amount",
    "Click a card to play it. Click a power to use it."=>"hint.play.and.power",
@@ -575,17 +600,17 @@ public sealed class DynamicDisplayRules {
   match=UnspecifiedOrder.Match(body);
   if(match.Success && DamageNames.TryGetValue(match.Groups["type"].Value,out var orderType))return Format("hint.attack.order.unspecified",prefix,orderType);
   match=Single.Match(body);
-  if(match.Success)return Format("hint.attack.single",prefix,match.Groups["n"].Value,DamageNames[match.Groups["type"].Value]);
+  if(match.Success)return Format("hint.attack.single",prefix,match.Groups["n"].Value,(match.Groups["modifier"].Value switch {"fixed "=>"固定","irreducible "=>"不可削减的",_=>""})+DamageNames[match.Groups["type"].Value]);
   match=Multiple.Match(body);
-  if(match.Success)return Format("hint.attack.multiple",prefix,match.Groups["count"].Value,match.Groups["n"].Value,DamageNames[match.Groups["type"].Value]);
+  if(match.Success)return Format("hint.attack.multiple",prefix,match.Groups["count"].Value,match.Groups["n"].Value,(match.Groups["modifier"].Value switch {"fixed "=>"固定","irreducible "=>"不可削减的",_=>""})+DamageNames[match.Groups["type"].Value]);
   match=UnspecifiedDamage.Match(body);if(match.Success && DamageNames.TryGetValue(match.Groups["type"].Value,out var unspecifiedType))return Format("hint.attack.unspecified",prefix,unspecifiedType);
-  match=DamageOrder.Match(body);if(match.Success)return Format("hint.attack.order",prefix,match.Groups["n"].Value,DamageNames[match.Groups["type"].Value]);
+  match=DamageOrder.Match(body);if(match.Success)return Format("hint.attack.order",prefix,match.Groups["n"].Value,(match.Groups["modifier"].Value switch {"fixed "=>"固定","irreducible "=>"不可削减的",_=>""})+DamageNames[match.Groups["type"].Value]);
   match=IncreaseDealt.Match(body);if(match.Success)return Format("hint.increase.dealt",prefix,match.Groups["n"].Value);
-  match=ReactionAfter.Match(body);if(match.Success)return Format("hint.reaction.after.first",prefix,match.Groups["from"].Value,match.Groups["to"].Value,match.Groups["n"].Value,DamageNames[match.Groups["type"].Value]);
+  match=ReactionAfter.Match(body);if(match.Success)return Format("hint.reaction.after.first",prefix,match.Groups["from"].Value,match.Groups["to"].Value,match.Groups["n"].Value,(match.Groups["modifier"].Value switch {"fixed "=>"固定","irreducible "=>"不可削减的",_=>""})+DamageNames[match.Groups["type"].Value]);
   if(!header.Success)return null;
   match=DiscardMany.Match(body);if(match.Success)return Format("hint.discard.multiple",prefix,match.Groups["n"].Value);
   match=Reduce.Match(body);if(match.Success)return Format("hint.reduce",prefix,match.Groups["n"].Value);
-  match=Reaction.Match(body);if(match.Success)return Format(match.Groups["choice"].Value=="card to activate first"?"hint.reaction.first":"hint.reaction",prefix,match.Groups["from"].Value,match.Groups["to"].Value,match.Groups["n"].Value,DamageNames[match.Groups["type"].Value]);
+  match=Reaction.Match(body);if(match.Success)return Format(match.Groups["choice"].Value=="card to activate first"?"hint.reaction.first":"hint.reaction",prefix,match.Groups["from"].Value,match.Groups["to"].Value,match.Groups["n"].Value,(match.Groups["modifier"].Value switch {"fixed "=>"固定","irreducible "=>"不可削减的",_=>""})+DamageNames[match.Groups["type"].Value]);
   match=Effect.Match(body);if(match.Success)return Format("hint.effect",prefix,match.Groups["card"].Value);
   match=DrawDiscard.Match(body);if(match.Success)return Format("hint.draw-discard",prefix,match.Groups["card"].Value);
   return null;

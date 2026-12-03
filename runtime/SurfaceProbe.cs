@@ -9,7 +9,7 @@ internal sealed class SurfaceProbe {
  readonly HashSet<string> seen=new(StringComparer.Ordinal);
  readonly Dictionary<string,int> counts=new(StringComparer.Ordinal);
  bool stopped;
- internal SurfaceProbe(string path){rules=SurfaceProbeRules.Read(path);completion=new RenderedDisplayRules(Plugin.Texts,rules.DeckNames,rules.Templates);}
+ internal SurfaceProbe(string path){rules=SurfaceProbeRules.Read(path);if(rules.BuildId!="27076461" || rules.BuildId!=Plugin.Texts.BuildId)throw new InvalidDataException("Display configuration build mismatch");completion=new RenderedDisplayRules(Plugin.Texts,rules.DeckNames,rules.Templates);}
  // Diagnostic metadata only: never read buffered title text, mutate flags, or touch HP.
  readonly HashSet<string> blockedTitles=new(StringComparer.Ordinal);
  [System.Diagnostics.Conditional("SOTM_DIAGNOSTICS")]
@@ -219,7 +219,8 @@ internal sealed class SurfaceProbe {
    bool nemesisTooltip=IsNemesisTooltip(text);
    bool buttonLabel=IsButtonLabel(text);
    bool ruleLabel=inCard && name is "Body Label" or "Setup Label" or "Advanced Label" or "Advanced Heading Label";
-   if(!buttonLabel && !effectTooltip && !nemesisTooltip && !cardButton && !deckNameTitle && !ruleLabel && !SurfaceProbeRules.CanObserve(name,inCard,false))return null;
+   bool cardHint=inCard && name=="Hint Label" && text.transform.parent!=null && text.transform.parent.name=="Tooltip" && source=="Right click for full card";
+   if(!buttonLabel && !effectTooltip && !nemesisTooltip && !cardButton && !deckNameTitle && !ruleLabel && !cardHint && !SurfaceProbeRules.CanObserve(name,inCard,false))return null;
    var parts=new List<string>();var node=text.transform;
    while(node!=null && parts.Count<32){parts.Add(node.name);node=node.parent;}
    // Never mark a truncated hierarchy.

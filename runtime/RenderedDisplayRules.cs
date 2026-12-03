@@ -31,7 +31,7 @@ public sealed class RenderedDisplayRules {
   ("second highest HP","生命值第二高"),("second lowest HP","生命值第二低"),
   ("highest HP","生命值最高"),("lowest HP","生命值最低"),
   ("most Ongoing cards in play","场上持续牌最多"),("most cards in play","场上卡牌最多"),
-  ("fewest cards in hand","手牌最少")
+  ("fewest cards in hand","手牌最少"),("Citizen cards in play","光民牌"),("Citizen cards in the Villain trash","光民牌")
  };
  static string Slot(string kind,int i)=>"\uE000"+kind+i+"\uE001";
  static string HKey(string value)=>value.Contains("minus",StringComparison.Ordinal)||value.Contains('减')?"-"+value[^1]
@@ -49,10 +49,10 @@ public sealed class RenderedDisplayRules {
   var cmp=new Regex(string.Join("|",Comparisons.Select(p=>Regex.Escape(p.En))),RegexOptions.CultureInvariant);
   var insertions=new List<(int At,string Marker)>();var consumed=new Dictionary<string,int>();
   source=cmp.Replace(source,m=>{
-   string zh=Comparisons.First(p=>p.En==m.Value).Zh;int from=consumed.TryGetValue(zh,out var prior)?prior:0;
+   string zh=Comparisons.First(p=>p.En==m.Value).Zh;if(m.Value.StartsWith("Citizen cards",StringComparison.Ordinal) && target.Contains("光民牌数量",StringComparison.Ordinal))zh="光民牌数量";int from=consumed.TryGetValue(zh,out var prior)?prior:0;
    int pos=target.IndexOf(zh,from,StringComparison.Ordinal);if(pos<0)return m.Value;
    consumed[zh]=pos+zh.Length;int n=an++;string marker=Slot("a",n);
-   fields[marker]="(?<a"+n+"> "+Annotation+")?";insertions.Add((pos+zh.Length,marker));return m.Value+marker;
+   fields[marker]="(?<a"+n+"> "+(m.Value.StartsWith("Citizen cards",StringComparison.Ordinal)?NumericPreview:Annotation)+")?";insertions.Add((pos+zh.Length,marker));return m.Value+marker;
   });
   foreach(var item in insertions.OrderByDescending(x=>x.At))target=target.Insert(item.At,item.Marker);
   int where=source.IndexOf("where X",StringComparison.Ordinal),end=where<0?-1:source.IndexOf('.',where);
@@ -129,7 +129,7 @@ public sealed class RenderedDisplayRules {
  static readonly Regex IncapPath=new(@"\ACanvas/Main Panel/(?:(?:"+DynamicDisplayRules.InactiveHeroLayoutPattern+@")/)?(?<hero>"+Heroes+@")/Inner Panel/Foreground Elements/Incap Ability Container/Incap Ability Button\(Clone\)/Label\z",RegexOptions.CultureInvariant);
  const string Bullet="<size=70%><sprite name=\"BulletPoint\"></size><indent=1em>";
  const string Setup="<b><i>Setup</i></b>: ";
- public const string Glyphs="准备进阶演奏伴奏制造灭绝减加确定要放弃本局游戏吗点击一位英雄确定谁视为生命值最低者不会因此受到伤害牌库抽张先行动在场无法不可削减最高任何造成受到寒冷火焰能量近战投射精神闪电毒素光耀音波邪能";
+ public const string Glyphs="常见问题提交反馈前请先查看上方的和看板确认其中是否已有相关内容谢谢右键点击任意卡牌详细信息完整准备进阶演奏伴奏制造灭绝减加确定要放弃本局游戏吗点击一位英雄确定谁视为生命值最低者不会因此受到伤害牌库抽张先行动在场无法不可削减最高任何造成受到寒冷火焰能量近战投射精神闪电毒素光耀音波邪能";
  public RenderedDisplayRules(Catalog c,Dictionary<string,string> deckNames,Dictionary<string,string>? dynamicTemplates=null){
   catalog=c;
   // Cosmic Weapon explicitly grants this power to a Hero; the button is bound to the recipient.
@@ -189,7 +189,9 @@ public sealed class RenderedDisplayRules {
      foreach(var candidate in new[]{Expand(e.Source.Substring(Bullet.Length,e.Source.Length-Bullet.Length-9),false),Expand(e.Target.Substring(Bullet.Length,e.Target.Length-Bullet.Length-9),false)})
       if(candidate!=null)incapSources[g.Key].Add(candidate);
     }
-    foreach(var source in new[]{Expand(e.Source,false),Expand(e.Target,false)}){
+    // Keep the exact previous casing for archived display replay, scoped to this one card line.
+    string? legacy=e.Card=="TurretMode" && e.Source=="+1 damage dealt by {Bunker}."?Expand("+1 Damage dealt by {Bunker}.",false):null;
+    foreach(var source in new[]{Expand(e.Source,false),Expand(e.Target,false),legacy}){
      if(source==null || source==target)continue;
      if(!pairs.ContainsKey(source))pairs[source]=new(StringComparer.Ordinal);
      pairs[source].Add(target);
@@ -274,7 +276,15 @@ public sealed class RenderedDisplayRules {
   string? a=NemesisName(m.Groups["a"].Value),b=NemesisName(m.Groups["b"].Value);
   return a==null||b==null?null:a+"与"+b+"相互造成伤害时，该伤害+1。";
  }
+ public static string? UpdatedUi(string path,string obj,string source,bool inCard){
+  if(obj=="Text" && source=="FAQ" && (path=="Canvas/Buttons & News/FAQ Button/Text" || path=="Canvas/Main Panel/NavButtons/FAQ Button/Text" || path=="Canvas/Main Panel/NavButtons Top/FAQ Button/Text"))return "常见问题";
+  if(obj=="Text (TMP)" && path=="Overlay Canvas/Beta Feedback Panel/Panel/Form Panel/Text (TMP)" && source=="Before sending feedback, please check the FAQ and Trello Board above to see if it's already covered. Thanks! ")return "提交反馈前，请先查看上方的常见问题和 Trello 看板，确认其中是否已有相关内容。谢谢！ ";
+  if(obj=="Hint Label" && source=="Right click any card for more information." && path=="Canvas/Main Panel/Button Panel/Left/Hint Box/Hint Label")return "右键点击任意卡牌，查看详细信息。";
+  if(obj=="Hint Label" && source=="Right click for full card" && path.EndsWith("/Tooltip/Hint Label",StringComparison.Ordinal) && (inCard || path is "Character Card View/Tooltip/Hint Label" or "Villain Character Card View/Tooltip/Hint Label" or "End Game Villain Character Card View/Tooltip/Hint Label"))return "右键查看完整卡牌";
+  return null;
+ }
  public string? Apply(string path,string obj,string card,bool inCard,bool button,string source,string? previous=null,bool effectTooltip=false,bool buttonLabel=false,bool nemesisTooltip=false){
+  var ui=UpdatedUi(path,obj,source,inCard);if(ui!=null)return ui;
   string result=previous??source;
   // Historical cardButtonCandidate is not proof of an actual Button; use the new explicit identity.
   var stable=button ? namedDynamic?.ApplyStableButton(obj,buttonLabel,source) : null;

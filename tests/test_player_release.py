@@ -74,6 +74,31 @@ class PlayerInstallerTests(unittest.TestCase):
     def test_different_shared_runtime_rejected_untouched(self):
         self.put(self.game,'BepInEx/core/base.dll',b'other loader');self.run_action('Install',False)
         self.assertEqual((self.game/'BepInEx/core/base.dll').read_bytes(),b'other loader');self.assert_preserved()
+    def interop_fixture(self):
+        rel='BepInEx/interop/Sentinels2.dll';retired='BepInEx/interop/UnityEngine.GameCenterModule.dll'
+        self.put(self.game,rel,b'old interop');self.put(self.game,retired,b'old retired')
+        self.put(self.kit/'payload',rel,b'new interop');self.manifest['dependencies'].append(rel)
+        self.manifest['files'][rel]=sha(self.kit/'payload'/rel)
+        self.manifest['previousInterop']={rel:sha(self.game/rel)}
+        self.manifest['retiredInterop']={retired:sha(self.game/retired)}
+        self.save_manifest();return rel,retired
+    def test_known_interop_upgrade_and_exact_rollback(self):
+        rel,retired=self.interop_fixture();self.run_action('Install')
+        self.assertEqual((self.game/rel).read_bytes(),b'new interop');self.assertFalse((self.game/retired).exists())
+        self.run_action('Rollback')
+        self.assertEqual((self.game/rel).read_bytes(),b'old interop');self.assertEqual((self.game/retired).read_bytes(),b'old retired');self.assert_preserved()
+    def test_unknown_old_interop_refused(self):
+        rel,retired=self.interop_fixture();self.put(self.game,rel,b'unknown');self.run_action('Install',False)
+        self.assertEqual((self.game/retired).read_bytes(),b'old retired');self.assertFalse((self.game/'SotM2ChinesePlayerBackups').exists())
+    def test_unknown_retired_module_refused(self):
+        rel,retired=self.interop_fixture();self.put(self.game,retired,b'unknown');self.run_action('Install',False)
+        self.assertEqual((self.game/rel).read_bytes(),b'old interop')
+    def test_changed_migrated_interop_blocks_rollback(self):
+        rel,retired=self.interop_fixture();self.run_action('Install');self.put(self.game,rel,b'user edit');self.run_action('Rollback',False)
+        self.assertEqual((self.game/rel).read_bytes(),b'user edit');self.assertTrue((self.game/(self.plugin+'SotM2ChinesePrototype.dll')).exists())
+    def test_recreated_retired_module_blocks_rollback(self):
+        rel,retired=self.interop_fixture();self.run_action('Install');self.put(self.game,retired,b'new user file');self.run_action('Rollback',False)
+        self.assertEqual((self.game/rel).read_bytes(),b'new interop');self.assertEqual((self.game/retired).read_bytes(),b'new user file')
     def test_existing_loader_settings_retained(self):
         cfg=b'[IL2CPP]\nUpdateInteropAssemblies = false\nPreloadIL2CPPInteropAssemblies = true\n# custom setting retained\n'
         self.put(self.game,'BepInEx/config/BepInEx.cfg',cfg);self.run_action('Install')

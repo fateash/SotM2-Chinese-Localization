@@ -26,7 +26,7 @@ def safe_path(name):
     return name
 
 def registry(data):
-    if (data.get('schemaVersion'),data.get('runtimeVersion'),data.get('buildId'))!=(2,'0.1.6','26880829'):
+    if (data.get('schemaVersion'),data.get('runtimeVersion'))!=(2,'0.1.6') or data.get('buildId') not in ('26880829','27076461'):
         raise Invalid('Unsupported inventory schema')
     entries=data.get('entries');keys=set()
     if not isinstance(entries,list) or not entries:raise Invalid('Empty inventory')
@@ -62,7 +62,7 @@ def snapshot(directory,data):
 def build(data,rows,mode='translated'):
     entries=registry(data)
     if mode not in POLICIES or set(rows)!={e['key'] for e in entries}:raise Invalid('Mode/key set mismatch')
-    out={'SchemaVersion':2,'RuntimeVersion':'0.1.6','BuildId':'26880829','Ui':[],'Cards':[],'Display':[]};skipped=[];included=0
+    out={'SchemaVersion':2,'RuntimeVersion':'0.1.6','BuildId':data['buildId'],'Ui':[],'Cards':[],'Display':[]};skipped=[];included=0
     def display(e,obj,s,t,kind='exact',style='',card=None):
         out['Display'].append(dict(ObjectName=obj,Card=e.get('card','') if card is None else card,Mode=kind,Style=style,Source=s,Target=t))
     for e in entries:
