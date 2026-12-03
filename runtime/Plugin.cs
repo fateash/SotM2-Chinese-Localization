@@ -13,7 +13,7 @@ using Handelabra.Sentinels2.View;
 using UObj=UnityEngine.Object;
 namespace SotM2Chinese;
 
-[BepInPlugin("sotm2.zh.prototype", "SotM2 Chinese Localization", "0.1.51")]
+[BepInPlugin("sotm2.zh.prototype", "SotM2 Chinese Localization", "0.1.52")]
 public sealed class Plugin:BasePlugin {
  internal static Plugin Instance=null!;
  internal static Catalog Texts=new();
@@ -28,6 +28,7 @@ public sealed class Plugin:BasePlugin {
   Instance=this; Root=Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location)!;
   Chinese=Config.Bind("Prototype","EnableChinese",false,"Enable limited Chinese display; restart game after changing.").Value;
   Texts=Catalog.Read(Path.Combine(Root,"sample-texts.json"));
+  if(Texts.BuildId!="27076461")throw new InvalidDataException("This plugin requires the Build 27076461 catalog");
 #if SOTM_DIAGNOSTICS
   var surfacePath=Path.Combine(Root,"surface-probe.json");
 #else
@@ -35,8 +36,8 @@ public sealed class Plugin:BasePlugin {
 #endif
   if(File.Exists(surfacePath)){Surface=new SurfaceProbe(surfacePath);Diagnostics.Info("SURFACE_PROBE_ENABLED configured-pilot bounded-capture");}
   UiSources=new HashSet<string>(Texts.Ui.Select(e=>e.Source),StringComparer.Ordinal);
-  Diagnostics.Info("PROTOTYPE_LOADED 0.1.51 build=26880829 mode="+(Chinese?"Chinese":"Probe"));
-  Log.LogMessage("SotM2 Chinese Localization 0.1.51; game build 26880829");
+  Diagnostics.Info("PROTOTYPE_LOADED 0.1.52 build=27076461 mode="+(Chinese?"Chinese":"Probe"));
+  Log.LogMessage("SotM2 Chinese Localization 0.1.52; game build 27076461");
   AddComponent<ProbeBehaviour>();
   if(Chinese) {
    var harmony=new Harmony("sotm2.zh.prototype");
@@ -50,7 +51,7 @@ public sealed class Plugin:BasePlugin {
     harmony.Patch(loadImage,prefix:new HarmonyMethod(typeof(Plugin),nameof(DeckBackImageLoading)));
     var sprite=typeof(UnityEngine.UI.Image).GetProperty("sprite")!.GetSetMethod()!;
     harmony.Patch(sprite,prefix:new HarmonyMethod(typeof(Plugin),nameof(LogoSpriteInput)));
-    HeroArtwork.Report("hooks","HERO_ART_HOOK_INSTALLED version=0.1.51 build=26880829 assets=36 lazy-load");
+    HeroArtwork.Report("hooks","HERO_ART_HOOK_INSTALLED version=0.1.52 build=27076461 assets=36 lazy-load");
     Diagnostics.Info("VILLAIN_LOGO_HOOK_INSTALLED exact-name + bound-LogoImage; VILLAIN_DECKBACK_HOOK_INSTALLED LoadCardImage + bound-MainImage + small-deckback + atlas-dimensions; HERO_ART_HOOK_INSTALLED bound-MainImage + static-base-front/full-deckback/thumbnail + native-dimensions");
    }catch(Exception e){Log.LogWarning("VILLAIN_LOGO_HOOK_FALLBACK original artwork retained: "+e);}
    // This build writes card titles through the virtual text property setter.

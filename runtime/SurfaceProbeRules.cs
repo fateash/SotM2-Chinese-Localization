@@ -22,7 +22,7 @@ public sealed class SurfaceProbeRules {
  };
  public static SurfaceProbeRules Read(string path){
   var p=JsonSerializer.Deserialize<SurfaceProbeRules>(File.ReadAllText(path)) ?? throw new InvalidDataException("Empty surface probe");
-  if((p.SchemaVersion!=1 && p.SchemaVersion!=2) || p.BuildId!="26880829" || p.DeckTitles==null || p.DeckTitles.Length>24 || p.DeckTitles.Any(s=>string.IsNullOrWhiteSpace(s)||s.Length>100))throw new InvalidDataException("Invalid surface probe");
+  if((p.SchemaVersion!=1 && p.SchemaVersion!=2) || (p.BuildId!="26880829" && p.BuildId!="27076461") || p.DeckTitles==null || p.DeckTitles.Length>24 || p.DeckTitles.Any(s=>string.IsNullOrWhiteSpace(s)||s.Length>100))throw new InvalidDataException("Invalid surface probe");
   if(p.DeckNames==null || p.DeckNames.Count>24 || p.DeckNames.Any(e=>!ValidName(e.Key)||!ValidName(e.Value)))throw new InvalidDataException("Invalid deck names");
   if(p.SchemaVersion==2)p.Dynamic=new DynamicDisplayRules(p.Templates);
   return p;

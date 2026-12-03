@@ -7,26 +7,26 @@ import shutil
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = '0.1.51-diag.1'
-PLAYER_SHA256 = '9390b7d188be03974bff1ee3886099219bde5033a520769c48d5584ea830102d'
+VERSION = '0.1.52-diag.1'
+PLAYER_VERSION = '0.1.52'
 PLUGIN = 'BepInEx/plugins/SotM2ChinesePrototype/'
 
 def sha(data):
     return hashlib.sha256(data).hexdigest()
 
-def build(player_zip, dll, catalog, out, commit):
-    if sha(player_zip.read_bytes()) != PLAYER_SHA256:
-        raise ValueError('Expected the exact published 0.1.48 player ZIP')
+def build(player_zip, dll, catalog, out, commit, expected_player_sha256):
+    if sha(player_zip.read_bytes()) != expected_player_sha256:
+        raise ValueError('Expected the exact verified 0.1.52 player ZIP')
     binary = dll.read_bytes()
     if b'internal-diagnostics' not in binary or b'player-no-diagnostics' in binary:
         raise ValueError('An independently built diagnostic DLL is required')
-    for marker in ('SURFACE_PROBE ', 'SURFACE_PROBE_ENABLED', 'PROTOTYPE_LOADED 0.1.51'):
+    for marker in ('SURFACE_PROBE ', 'SURFACE_PROBE_ENABLED', 'PROTOTYPE_LOADED 0.1.52'):
         if marker.encode('utf-16le') not in binary:
             raise ValueError('Diagnostic marker missing: ' + marker)
     package = out / ('SotM2-Chinese-Diagnostic-' + VERSION)
     payload = package / 'payload'
     with zipfile.ZipFile(player_zip) as z:
-        prefix = 'SotM2-Chinese-Player-0.1.48/'
+        prefix = 'SotM2-Chinese-Player-' + PLAYER_VERSION + '/'
         baseline = json.loads(z.read(prefix + 'manifest.json'))
         for name, expected in baseline['files'].items():
             if sha(z.read(prefix + 'payload/' + name)) != expected:
@@ -51,13 +51,13 @@ def build(player_zip, dll, catalog, out, commit):
         (payload / 'sotm2.zh.prototype.cfg').write_bytes(z.read(prefix + 'payload/BepInEx/config/sotm2.zh.prototype.cfg'))
     for name in ('Manage-Names.ps1', 'Diagnostic-Logging.ps1'):
         shutil.copy2(ROOT / 'probe' / name, package / ('Manage.ps1' if name == 'Manage-Names.ps1' else name))
-    shutil.copy2(ROOT / 'docs/DIAGNOSTIC-0.1.51.md', package / '使用说明.md')
+    shutil.copy2(ROOT / 'docs/DIAGNOSTIC-0.1.52.md', package / '使用说明.md')
     names = sorted(p.name for p in payload.iterdir() if p.suffix != '.cfg')
     required = ('BepInEx/core/BepInEx.Unity.IL2CPP.dll', 'BepInEx/core/Il2CppInterop.Runtime.dll',
                 'BepInEx/interop/Sentinels2.dll', 'BepInEx/interop/Sentinels2Engine.dll', 'BepInEx/interop/Unity.TextMeshPro.dll')
-    manifest = dict(version=VERSION, pluginVersion='0.1.51', buildId=baseline['buildId'],
+    manifest = dict(version=VERSION, pluginVersion=PLAYER_VERSION, buildId=baseline['buildId'],
         flavor='internal-diagnostics', diagnosticLogging=True, liveStatus='pending-user-test',
-        sourceCommit=commit, baseline='v0.1.48', baselineZipSha256=PLAYER_SHA256,
+        sourceCommit=commit, baseline='v'+PLAYER_VERSION, baselineZipSha256=expected_player_sha256,
         baselineSourceCommit=baseline['sourceCommit'], gameFiles=baseline['gameFiles'],
         runtimeFiles={n: baseline['files'][n] for n in required},
         pluginFiles={n: sha((payload / n).read_bytes()) for n in names},
@@ -71,6 +71,15 @@ def build(player_zip, dll, catalog, out, commit):
     for filename, action in [('01-Clean-And-Install.cmd', 'CleanInstall'), ('02-Verify-Clean-State.cmd', 'Verify'),
                              ('03-Collect-Evidence.cmd', 'Collect'), ('04-Restore-Previous.cmd', 'Restore')]:
         (package / filename).write_bytes(('@echo off\r\npowershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0Manage.ps1" -Action ' + action + '\r\nset "rc=%errorlevel%"\r\npause\r\nexit /b %rc%\r\n').encode('ascii'))
+    # Include the complete matching player installer as a separate bootstrap step.
+    with zipfile.ZipFile(player_zip) as player:
+        for name in player.namelist():
+            if not name.startswith(prefix) or name.endswith('/'):
+                continue
+            rel=name[len(prefix):]
+            if '..' in Path(rel).parts:raise ValueError('Unsafe player path')
+            target=package/'BasePlayer'/rel;target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(player.read(name))
+    (package/'00-Install-or-Update-Base.cmd').write_bytes(b'@echo off\r\ncall "%~dp0BasePlayer\\01-Install-or-Update.cmd"\r\n')
     archive = out / (package.name + '.zip')
     with zipfile.ZipFile(archive, 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as z:
         for p in sorted(package.rglob('*')):
@@ -89,5 +98,6 @@ if __name__ == '__main__':
     for name in ('player-zip', 'dll', 'catalog', 'out'):
         parser.add_argument('--' + name, type=Path, required=True)
     parser.add_argument('--source-commit', required=True)
+    parser.add_argument('--expected-player-sha256', required=True)
     args = parser.parse_args()
-    print(build(args.player_zip, args.dll, args.catalog, args.out, args.source_commit))
+    print(build(args.player_zip, args.dll, args.catalog, args.out, args.source_commit, args.expected_player_sha256))

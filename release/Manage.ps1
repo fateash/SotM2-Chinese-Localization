@@ -1,4 +1,4 @@
-# Player installer revision 2: archive the exact regenerated loader cache before rollback.
+# Player installer revision 3: migrate only hash-pinned old interop files, with rollback.
 param([ValidateSet('Install','Uninstall','Rollback')][string]$Action='Install',[string]$GamePath)
 $ErrorActionPreference='Stop'
 Set-StrictMode -Version 2
@@ -25,6 +25,7 @@ function Relative([string]$p){$p.Substring($GamePath.Length+1).Replace('\','/')}
 function ProjectPath([string]$rel){
  return $rel -eq 'SotM2ChinesePlayerState.json' -or $rel -eq 'BepInEx/config/sotm2.zh.prototype.cfg' -or $rel -eq 'BepInEx/cache/chainloader_typeloader.dat' -or $rel.StartsWith('BepInEx/plugins/',[StringComparison]::Ordinal)
 }
+function InteropPath([string]$rel){return $rel -match '^BepInEx/interop/[A-Za-z0-9_.-]+\.(dll|db)$'}
 if([string]::IsNullOrWhiteSpace($GamePath)){$GamePath=Read-Host 'Paste the game folder from Steam > Manage > Browse local files'}
 if([string]::IsNullOrWhiteSpace($GamePath)){throw 'Game folder required.'}
 $GamePath=(Resolve-Path -LiteralPath $GamePath.Trim().Trim('"')).Path.TrimEnd([char[]]@('/','\'))
@@ -80,10 +81,27 @@ if($Action -eq 'Rollback'){
  if((Test-Path -LiteralPath $cache) -and !(Test-Path -LiteralPath $cache -PathType Leaf)){throw 'Loader cache path is not a regular file; no files changed.'}
  $j=Get-Content -LiteralPath (Safe $archive 'transaction.json') -Raw|ConvertFrom-Json
  if($j.product -ne 'SotM2ChinesePlayer' -or $j.status -ne 'installed'){throw 'Invalid rollback transaction.'}
+ $migrated=@{}
+ $retired=@{}
+ if($j.PSObject.Properties.Name -contains 'retired'){
+  foreach($f in $j.retired.PSObject.Properties){
+   if(!(InteropPath $f.Name) -or $j.originals.PSObject.Properties.Name -notcontains $f.Name -or $j.originals.($f.Name) -ne $f.Value){throw 'Invalid retired runtime record.'}
+   if(Test-Path -LiteralPath (Safe $GamePath $f.Name)){throw ('Retired runtime destination occupied: '+$f.Name)}
+   $retired[$f.Name]=$f.Value
+  }
+ }
+ if($j.PSObject.Properties.Name -contains 'migrated'){
+  foreach($f in $j.migrated.PSObject.Properties){
+   if(!(InteropPath $f.Name) -or $j.originals.PSObject.Properties.Name -notcontains $f.Name){throw 'Invalid runtime rollback record.'}
+   $dst=Safe $GamePath $f.Name
+   if(!(Test-Path -LiteralPath $dst -PathType Leaf) -or (Hash $dst) -ne $f.Value){throw ('Runtime changed since installation; no files changed: '+$f.Name)}
+   $migrated[$f.Name]=$f.Value
+  }
+ }
  foreach($f in $j.originals.PSObject.Properties){
-  if(!(ProjectPath $f.Name) -or (Hash (Safe $archive ('original/'+$f.Name))) -ne $f.Value){throw 'Invalid or damaged backup.'}
+  if((!(ProjectPath $f.Name) -and !$migrated.ContainsKey($f.Name) -and !$retired.ContainsKey($f.Name)) -or (Hash (Safe $archive ('original/'+$f.Name))) -ne $f.Value){throw 'Invalid or damaged backup.'}
   $dst=Safe $GamePath $f.Name
-  if((Test-Path -LiteralPath $dst) -and $f.Name -notin @('SotM2ChinesePlayerState.json',$cacheRel) -and $s.files.PSObject.Properties.Name -notcontains $f.Name){throw ('Rollback destination occupied: '+$f.Name)}
+  if((Test-Path -LiteralPath $dst) -and $f.Name -notin @('SotM2ChinesePlayerState.json',$cacheRel) -and $s.files.PSObject.Properties.Name -notcontains $f.Name -and !$migrated.ContainsKey($f.Name)){throw ('Rollback destination occupied: '+$f.Name)}
  }
  # The loader recreates this one disposable scan cache on normal game launch.
  # Validate all backups and occupied destinations first. Preserve the new cache
@@ -93,9 +111,10 @@ if($Action -eq 'Rollback'){
   Move-Item -LiteralPath $cache -Destination $cacheArchive
  }
  foreach($f in $s.files.PSObject.Properties){Remove-Item -LiteralPath (Safe $GamePath $f.Name)}
+ foreach($rel in $migrated.Keys){Remove-Item -LiteralPath (Safe $GamePath $rel)}
  Remove-Item -LiteralPath $statePath
  foreach($f in $j.originals.PSObject.Properties){Put (Safe $archive ('original/'+$f.Name)) (Safe $GamePath $f.Name)}
- Write-Host 'Previous project files restored. Shared loader is preserved.'
+ Write-Host 'Previous project files and migrated interop restored. The game itself is unchanged; older localization requires its matching Steam build.'
  exit 0
 }
 $m=Get-Content -LiteralPath (Join-Path $PSScriptRoot 'manifest.json') -Raw|ConvertFrom-Json
@@ -116,10 +135,26 @@ foreach($f in $m.gameFiles.PSObject.Properties){
  $p=Safe $GamePath $f.Name
  if(!(Test-Path -LiteralPath $p) -or (Hash $p) -ne $f.Value){throw ('Unsupported game build: '+$f.Name)}
 }
-# Dependencies are pinned and shared. Never replace a different loader in place.
+# Only the known old interop payload may migrate. Unknown loaders remain protected.
+$migrate=@{}
+$retire=@{}
+if($m.PSObject.Properties.Name -contains 'retiredInterop'){
+ foreach($f in $m.retiredInterop.PSObject.Properties){
+  if(!(InteropPath $f.Name) -or $m.files.PSObject.Properties.Name -contains $f.Name){throw 'Invalid retired dependency path.'}
+  $dst=Safe $GamePath $f.Name
+  if(Test-Path -LiteralPath $dst){
+   if(!(Test-Path -LiteralPath $dst -PathType Leaf) -or (Hash $dst) -ne $f.Value){throw ('Unknown retired dependency; no files changed: '+$f.Name)}
+   $retire[$f.Name]=$dst
+  }
+ }
+}
 foreach($rel in $m.dependencies){
  $dst=Safe $GamePath $rel
- if((Test-Path -LiteralPath $dst) -and (Hash $dst) -ne $m.files.$rel){throw ('Different shared runtime found; no files changed: '+$rel)}
+ if((Test-Path -LiteralPath $dst) -and (Hash $dst) -ne $m.files.$rel){
+  $known=(InteropPath $rel) -and ($m.PSObject.Properties.Name -contains 'previousInterop') -and ($m.previousInterop.PSObject.Properties.Name -contains $rel)
+  if(!$known -or (Hash $dst) -ne $m.previousInterop.$rel){throw ('Different shared runtime found; no files changed: '+$rel)}
+  $migrate[$rel]=$dst
+ }
 }
 $loaderCfg=Safe $GamePath 'BepInEx/config/BepInEx.cfg'
 if(Test-Path -LiteralPath $loaderCfg){
@@ -128,6 +163,8 @@ if(Test-Path -LiteralPath $loaderCfg){
 }
 # Back up only project-owned content; keep unknown neighboring mods intact.
 $old=@{}
+foreach($rel in $migrate.Keys){$old[$rel]=$migrate[$rel]}
+foreach($rel in $retire.Keys){$old[$rel]=$retire[$rel]}
 if(Test-Path -LiteralPath $plugin){foreach($f in Get-ChildItem -LiteralPath $plugin -File -Recurse -Force){$old[(Relative $f.FullName)]=$f.FullName}}
 foreach($f in @(OwnDlls)){$old[(Relative $f)]=$f}
 foreach($rel in @($configRel,'BepInEx/cache/chainloader_typeloader.dat','SotM2ChinesePlayerState.json')){
@@ -136,7 +173,9 @@ foreach($rel in @($configRel,'BepInEx/cache/chainloader_typeloader.dat','SotM2Ch
 $id=(Get-Date).ToString('yyyyMMdd-HHmmss')+'-'+[Guid]::NewGuid().ToString('N')
 $archive=Safe $archiveRoot $id
 New-Item -ItemType Directory -Path $archive -Force|Out-Null
-$j=@{product='SotM2ChinesePlayer';status='prepared';originals=@{};created=@();version=$m.version}
+$j=@{product='SotM2ChinesePlayer';status='prepared';originals=@{};created=@();version=$m.version;migrated=@{};retired=@{}}
+foreach($rel in $migrate.Keys){$j.migrated[$rel]=$m.files.$rel}
+foreach($rel in $retire.Keys){$j.retired[$rel]=$m.retiredInterop.$rel}
 foreach($rel in $old.Keys){Put $old[$rel] (Safe $archive ('original/'+$rel));$j.originals[$rel]=Hash $old[$rel]}
 Json (Safe $archive 'transaction.json') $j
 $written=New-Object 'System.Collections.Generic.List[string]'

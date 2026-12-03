@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "reviewedFiles": {
-    "runtime/DynamicDisplayRules.cs": "36a8b6bcb99ea5eb44899dce0c36a93f434868c6d9f1bc1148f8ec5d7828fb1e",
-    "runtime/SurfaceProbeRules.cs": "b90856a8f40e3eda3a77ab0711edf9109fd04628f10a6e114a9c8f5db9dd8e66",
-    "runtime/SurfaceProbe.cs": "624ca181361b5c8152874c7c31b36f2155bbb666ea91407cce4198e6ba57d71e",
-    "runtime/Plugin.cs": "db3554a4062bab6f4dfafa7ece1d12657267beec1a9671125adbce3d5a0bccab",
+    "runtime/DynamicDisplayRules.cs": "859adc8fc48f4c56bf99a2c9159a5a629dd2bf009a530a9c500387cfe747e4a6",
+    "runtime/SurfaceProbeRules.cs": "bb83824602daaf41c2fabe0cae03faf8505f5b757409be27f18be5cd5754234d",
+    "runtime/SurfaceProbe.cs": "9f7cd34863e04133b21a91c924ec2853ab9be5eeaafad7935834e0e0eb26b20a",
+    "runtime/Plugin.cs": "e048f61215bf990ae6bc1c19c5acfb9392c3f25ffefe8fd78c8dee16a5ec1e5b",
     "runtime/DisplayRules.cs": "a2d9ce20b06781608cdd07b35eb364c7ea930f0d5934a7e8a124655d253ca6a4",
-    "probe/dynamic-pilot.json": "a7710715fc6e000623e539ec4a3fc3f9117cad7f1141f07b60463f6fb6d80e9e",
-    "runtime/RenderedDisplayRules.cs": "2038d7919ba5b9497f48e58b7215dfcb19b8b5568e9764b73ec20ac3a63a1331",
+    "probe/dynamic-pilot.json": "c6794d52389abdec0c629855f8b55adadc15f6e0d57c206ac6e266f3f2c58a98",
+    "runtime/RenderedDisplayRules.cs": "e2f355ed5b93b4ff15286bd9f40a770a242e11e2420d3b995dcd13ba7422a918",
     "runtime/EnvironmentTitleFont.cs": "6a83ff32aba9e014a85fa58f243e6872570fb907ec0132828e173da48fe78796",
     "runtime/VillainLogoRules.cs": "a60a35f1dc9ad9d6a77218c0a12b1e5433a3c6ace8377744a70fd4c0f6fb5dee",
     "runtime/VillainLogos.cs": "12083c91670eb495e7cf014ed2805d23e71e3d9b6b8895bf631062b0753cd030",
@@ -15,8 +15,8 @@
     "runtime/VillainDeckBackRules.cs": "ef1e774de577a5fddb580e822ae7460424d8be0da3455ebcbe7a261ea5a9adfc",
     "runtime/HeroArtwork.cs": "b52ad008dd51a3ece9a947bcc973b25ed3939c86158213a015d4c5df97b290bc",
     "runtime/HeroArtRules.cs": "0380ed49413e1001c0d6d65931f1ea7c4907336c6ec30f5dd7477a5dc3d9477f",
-    "runtime/Catalog.cs": "220281a9792392469431fd0038d91f67e471ff000e111b5a5d33eb8873709f59",
-    "tools/inventory.py": "af0b213c8dd07c71861a4f40a7a4cc61bd24a0722e7cd91b7fb66b26377b32f9"
+    "runtime/Catalog.cs": "6c89694038c8ea7f731d4551b691c6165d656e4d4a2b245799c117e8634798ac",
+    "tools/inventory.py": "a11576d55bbbe48b6e8f85661fb85c241a48b810225ecf9f0b12940589281421"
   },
   "families": [
     {
@@ -93225,6 +93225,1434 @@
             "inCardView": true,
             "source": "The Construct card with the highest HP <b>(<nobr>none</nobr>)</b> regains 2 HP.",
             "expected": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "build-27076461",
+      "templates": [
+        "button.collect",
+        "button.salvage",
+        "hint.choose.play-draw",
+        "hint.hero.play-area.consequences",
+        "hint.location.play-draw",
+        "hint.order.play-draw",
+        "hint.selection.ongoing",
+        "hint.selection.play-area",
+        "message.defeat",
+        "message.victory"
+      ],
+      "contexts": [
+        {
+          "id": "build27076461-1",
+          "status": "offline-covered",
+          "view": "serialized-ui-or-synthetic-display",
+          "heroState": "not-applicable",
+          "layout": "specified-context",
+          "reason": "新版资源／原生句式与组件用途对照后的合成离线契约；不代表实机验收。",
+          "case": {
+            "source": "Deal 1 Target 2 Damage",
+            "expected": "对1个目标造成2点伤害",
+            "path": "Canvas/Main Panel/Legacy/Inner Panel/Select Effect Container/Select Effect Button(Clone)/Label",
+            "objectName": "Label",
+            "cardId": "LegacyCharacter",
+            "inCardView": true,
+            "buttonLabel": true
+          }
+        },
+        {
+          "id": "build27076461-2",
+          "status": "offline-covered",
+          "view": "serialized-ui-or-synthetic-display",
+          "heroState": "not-applicable",
+          "layout": "specified-context",
+          "reason": "新版资源／原生句式与组件用途对照后的合成离线契约；不代表实机验收。",
+          "case": {
+            "source": "Deal 1 target 2 damage",
+            "expected": "对1个目标造成2点伤害",
+            "path": "Canvas/Main Panel/Legacy/Inner Panel/Select Effect Container/Select Effect Button(Clone)/Label",
+            "objectName": "Label",
+            "cardId": "LegacyCharacter",
+            "inCardView": true,
+            "buttonLabel": true
+          }
+        },
+        {
+          "id": "build27076461-3",
+          "status": "offline-covered",
+          "view": "serialized-ui-or-synthetic-display",
+          "heroState": "not-applicable",
+          "layout": "specified-context",
+          "reason": "新版资源／原生句式与组件用途对照后的合成离线契约；不代表实机验收。",
+          "case": {
+            "source": "Deal 2 Targets 3 Damage",
+            "expected": "对2个目标造成3点伤害",
+            "path": "Canvas/Main Panel/Legacy/Inner Panel/Select Effect Container/Select Effect Button(Clone)/Label",
+            "objectName": "Label",
+            "cardId": "LegacyCharacter",
+            "inCardView": true,
+            "buttonLabel": true
+          }
+        },
+        {
+          "id": "build27076461-4",
+          "status": "offline-covered",
+          "view": "serialized-ui-or-synthetic-display",
+          "heroState": "not-applicable",
+          "layout": "specified-context",
+          "reason": "新版资源／原生句式与组件用途对照后的合成离线契约；不代表实机验收。",
+          "case": {
+            "source": "Deal 2 targets 3 damage",
+            "expected": "对2个目标造成3点伤害",
+            "path": "Canvas/Main Panel/Legacy/Inner Panel/Select Effect Container/Select Effect Button(Clone)/Label",
+            "objectName": "Label",
+            "cardId": "LegacyCharacter",
+            "inCardView": true,
+            "buttonLabel": true
+          }
+        },
+        {
+          "id": "build27076461-5",
+          "status": "offline-covered",
+          "view": "serialized-ui-or-synthetic-display",
+          "heroState": "not-applicable",
+          "layout": "specified-context",
+          "reason": "新版资源／原生句式与组件用途对照后的合成离线契约；不代表实机验收。",
+          "case": {
+            "source": "Deal 1 target 3 damage",
+            "expected": "对1个目标造成3点伤害",
+            "path": "Canvas/Main Panel/Legacy/Inner Panel/Select Effect Container/Select Effect Button(Clone)/Label",
+            "objectName": "Label",
+            "cardId": "LegacyCharacter",
+            "inCardView": true,
+            "buttonLabel": true
+          }
+        },
+        {
+          "id": "build27076461-6",
+          "status": "excluded",
+          "view": "serialized-ui-or-synthetic-display",
+          "heroState": "not-applicable",
+          "layout": "specified-context",
+          "reason": "新版资源／原生句式与组件用途对照后的合成离线契约；不代表实机验收。",
+          "case": {
+            "source": "Collect",
+            "expected": null,
+            "path": "Canvas/Main Panel/Legacy/Inner Panel/Select Effect Container/Select Effect Button(Clone)/Label",
+            "objectName": "Label",
+            "cardId": "LegacyCharacter",
+            "inCardView": true,
+            "buttonLabel": true
+          }
+        },
+        {
+          "id": "build27076461-7",
+          "status": "excluded",
+          "view": "serialized-ui-or-synthetic-display",
+          "heroState": "not-applicable",
+          "layout": "specified-context",
+          "reason": "新版资源／原生句式与组件用途对照后的合成离线契约；不代表实机验收。",
+          "case": {
+            "source": "Salvage",
+            "expected": null,
+            "path": "Canvas/Main Panel/Legacy/Inner Panel/Select Effect Container/Select Effect Button(Clone)/Label",
+            "objectName": "Label",
+            "cardId": "LegacyCharacter",
+            "inCardView": true,
+            "buttonLabel": true
+          }
+        },
+        {
+          "id": "build27076461-8",
+          "status": "offline-covered",
+          "view": "serialized-ui-or-synthetic-display",
+          "heroState": "not-applicable",
+          "layout": "specified-context",
+          "reason": "新版资源／原生句式与组件用途对照后的合成离线契约；不代表实机验收。",
+          "case": {
+            "source": "Click the hero who is considered to have the most cards in play (will take damage and destroy cards).",
+            "expected": "点击视为场上牌最多的英雄（其将受到伤害并破坏牌）。",
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "buttonLabel": false
+          }
+        },
+        {
+          "id": "build27076461-9",
+          "status": "offline-covered",
+          "view": "serialized-ui-or-synthetic-display",
+          "heroState": "not-applicable",
+          "layout": "specified-context",
+          "reason": "新版资源／原生句式与组件用途对照后的合成离线契约；不代表实机验收。",
+          "case": {
+            "source": "Click the hero who whose play area is considered to have the most cards in play (will take damage and destroy cards).",
+            "expected": "点击其出牌区视为场上卡牌最多的英雄（将受到伤害并破坏卡牌）。",
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "buttonLabel": false
+          }
+        },
+        {
+          "id": "build27076461-10",
+          "status": "offline-covered",
+          "view": "serialized-ui-or-synthetic-display",
+          "heroState": "not-applicable",
+          "layout": "specified-context",
+          "reason": "新版资源／原生句式与组件用途对照后的合成离线契约；不代表实机验收。",
+          "case": {
+            "source": "Select the order in which to play or draw cards.",
+            "expected": "选择打出或抽取卡牌的顺序。",
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "buttonLabel": false
+          }
+        },
+        {
+          "id": "build27076461-11",
+          "status": "offline-covered",
+          "view": "serialized-ui-or-synthetic-display",
+          "heroState": "not-applicable",
+          "layout": "specified-context",
+          "reason": "新版资源／原生句式与组件用途对照后的合成离线契约；不代表实机验收。",
+          "case": {
+            "source": "Select whether to Play or Draw the card.",
+            "expected": "选择打出或抽取这张牌。",
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "buttonLabel": false
+          }
+        },
+        {
+          "id": "build27076461-12",
+          "status": "offline-covered",
+          "view": "serialized-ui-or-synthetic-display",
+          "heroState": "not-applicable",
+          "layout": "specified-context",
+          "reason": "新版资源／原生句式与组件用途对照后的合成离线契约；不代表实机验收。",
+          "case": {
+            "source": "Select who is considered to have the most Ongoing cards in play",
+            "expected": "选择视为场上持续牌最多的英雄",
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "buttonLabel": false
+          }
+        },
+        {
+          "id": "build27076461-13",
+          "status": "offline-covered",
+          "view": "serialized-ui-or-synthetic-display",
+          "heroState": "not-applicable",
+          "layout": "specified-context",
+          "reason": "新版资源／原生句式与组件用途对照后的合成离线契约；不代表实机验收。",
+          "case": {
+            "source": "Select whose play area is considered to have the most cards in play",
+            "expected": "选择哪个出牌区视为场上卡牌最多的出牌区",
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "buttonLabel": false
+          }
+        },
+        {
+          "id": "build27076461-14",
+          "status": "offline-covered",
+          "view": "serialized-ui-or-synthetic-display",
+          "heroState": "not-applicable",
+          "layout": "specified-context",
+          "reason": "新版资源／原生句式与组件用途对照后的合成离线契约；不代表实机验收。",
+          "case": {
+            "source": "<b>Legacy:</b> <b>Legacy</b> will deal <b>Baron Blade</b> 2 melee damage. Click a reaction to use it.",
+            "expected": "<b>传承侠:</b> <b>传承侠</b>将对<b>刀锋男爵</b>造成2点近战伤害。点击一个反应以使用它。",
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "buttonLabel": false
+          }
+        },
+        {
+          "id": "build27076461-15",
+          "status": "offline-covered",
+          "view": "serialized-ui-or-synthetic-display",
+          "heroState": "not-applicable",
+          "layout": "specified-context",
+          "reason": "新版资源／原生句式与组件用途对照后的合成离线契约；不代表实机验收。",
+          "case": {
+            "source": "<b>Legacy:</b> <b>Legacy</b> will deal <b>Baron Blade</b> 2 fixed melee damage. Click a reaction to use it.",
+            "expected": "<b>传承侠:</b> <b>传承侠</b>将对<b>刀锋男爵</b>造成2点固定近战伤害。点击一个反应以使用它。",
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "buttonLabel": false
+          }
+        },
+        {
+          "id": "build27076461-16",
+          "status": "offline-covered",
+          "view": "serialized-ui-or-synthetic-display",
+          "heroState": "not-applicable",
+          "layout": "specified-context",
+          "reason": "新版资源／原生句式与组件用途对照后的合成离线契约；不代表实机验收。",
+          "case": {
+            "source": "<b>Legacy:</b> <b>Legacy</b> will deal <b>Baron Blade</b> 2 irreducible melee damage. Click a reaction to use it.",
+            "expected": "<b>传承侠:</b> <b>传承侠</b>将对<b>刀锋男爵</b>造成2点不可削减的近战伤害。点击一个反应以使用它。",
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "buttonLabel": false
+          }
+        },
+        {
+          "id": "build27076461-17",
+          "status": "offline-covered",
+          "view": "serialized-ui-or-synthetic-display",
+          "heroState": "not-applicable",
+          "layout": "specified-context",
+          "reason": "新版资源／原生句式与组件用途对照后的合成离线契约；不代表实机验收。",
+          "case": {
+            "source": "Game Over",
+            "expected": "游戏结束",
+            "path": "Canvas/Main Panel/Message Panel/Panel/Heading Label",
+            "objectName": "Heading Label",
+            "cardId": "",
+            "inCardView": false,
+            "buttonLabel": false
+          }
+        },
+        {
+          "id": "build27076461-18",
+          "status": "offline-covered",
+          "view": "serialized-ui-or-synthetic-display",
+          "heroState": "not-applicable",
+          "layout": "specified-context",
+          "reason": "新版资源／原生句式与组件用途对照后的合成离线契约；不代表实机验收。",
+          "case": {
+            "source": "Game Over: Victory!",
+            "expected": "游戏结束：胜利！",
+            "path": "Canvas/Main Panel/Message Panel/Panel/Heading Label",
+            "objectName": "Heading Label",
+            "cardId": "",
+            "inCardView": false,
+            "buttonLabel": false
+          }
+        },
+        {
+          "id": "build27076461-19",
+          "status": "offline-covered",
+          "view": "serialized-ui-or-synthetic-display",
+          "heroState": "not-applicable",
+          "layout": "specified-context",
+          "reason": "新版资源／原生句式与组件用途对照后的合成离线契约；不代表实机验收。",
+          "case": {
+            "source": "Game Over: Defeat...",
+            "expected": "游戏结束：失败……",
+            "path": "Canvas/Main Panel/Message Panel/Panel/Heading Label",
+            "objectName": "Heading Label",
+            "cardId": "",
+            "inCardView": false,
+            "buttonLabel": false
+          }
+        },
+        {
+          "id": "build27076461-20",
+          "status": "offline-covered",
+          "view": "serialized-ui-or-synthetic-display",
+          "heroState": "not-applicable",
+          "layout": "specified-context",
+          "reason": "新版资源／原生句式与组件用途对照后的合成离线契约；不代表实机验收。",
+          "case": {
+            "source": "Click a location to play or draw a card.",
+            "expected": "点击一个区域，打出或抽取一张牌。",
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "buttonLabel": false
+          }
+        },
+        {
+          "id": "build27076461-21",
+          "status": "offline-covered",
+          "view": "serialized-ui-or-synthetic-display",
+          "heroState": "not-applicable",
+          "layout": "specified-context",
+          "reason": "新版资源／原生句式与组件用途对照后的合成离线契约；不代表实机验收。",
+          "case": {
+            "source": "+1 Damage dealt by Bunker.",
+            "expected": "堡垒造成的伤害+1。",
+            "path": "Full Card Canvas/Full Card Panel/CardView TurretMode-1 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "TurretMode",
+            "inCardView": true,
+            "buttonLabel": false
+          }
+        },
+        {
+          "id": "build27076461-22",
+          "status": "offline-covered",
+          "view": "serialized-ui-or-synthetic-display",
+          "heroState": "not-applicable",
+          "layout": "specified-context",
+          "reason": "新版资源／原生句式与组件用途对照后的合成离线契约；不代表实机验收。",
+          "case": {
+            "source": "+1 damage dealt by Bunker.",
+            "expected": "堡垒造成的伤害+1。",
+            "path": "Full Card Canvas/Full Card Panel/CardView TurretMode-1 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "TurretMode",
+            "inCardView": true,
+            "buttonLabel": false
+          }
+        },
+        {
+          "id": "build27076461-23",
+          "status": "offline-covered",
+          "view": "serialized-ui-or-synthetic-display",
+          "heroState": "not-applicable",
+          "layout": "specified-context",
+          "reason": "新版资源／原生句式与组件用途对照后的合成离线契约；不代表实机验收。",
+          "case": {
+            "source": "FAQ",
+            "expected": "常见问题",
+            "path": "Canvas/Buttons & News/FAQ Button/Text",
+            "objectName": "Text",
+            "cardId": "",
+            "inCardView": false,
+            "buttonLabel": true
+          }
+        },
+        {
+          "id": "build27076461-24",
+          "status": "offline-covered",
+          "view": "serialized-ui-or-synthetic-display",
+          "heroState": "not-applicable",
+          "layout": "specified-context",
+          "reason": "新版资源／原生句式与组件用途对照后的合成离线契约；不代表实机验收。",
+          "case": {
+            "source": "Before sending feedback, please check the FAQ and Trello Board above to see if it's already covered. Thanks! ",
+            "expected": "提交反馈前，请先查看上方的常见问题和 Trello 看板，确认其中是否已有相关内容。谢谢！ ",
+            "path": "Overlay Canvas/Beta Feedback Panel/Panel/Form Panel/Text (TMP)",
+            "objectName": "Text (TMP)",
+            "cardId": "",
+            "inCardView": false,
+            "buttonLabel": false
+          }
+        },
+        {
+          "id": "build27076461-25",
+          "status": "offline-covered",
+          "view": "serialized-ui-or-synthetic-display",
+          "heroState": "not-applicable",
+          "layout": "specified-context",
+          "reason": "新版资源／原生句式与组件用途对照后的合成离线契约；不代表实机验收。",
+          "case": {
+            "source": "Select",
+            "expected": "选择",
+            "path": "Canvas/Main Panel/Active Hero View/Inner Panel/Foreground Elements/Play Area/Selection Button/Selection Button Label",
+            "objectName": "Selection Button Label",
+            "cardId": "",
+            "inCardView": false,
+            "buttonLabel": true
+          }
+        },
+        {
+          "id": "build27076461-26",
+          "status": "offline-covered",
+          "view": "serialized-ui-or-synthetic-display",
+          "heroState": "not-applicable",
+          "layout": "specified-context",
+          "reason": "新版资源／原生句式与组件用途对照后的合成离线契约；不代表实机验收。",
+          "case": {
+            "source": "Select",
+            "expected": "选择",
+            "path": "Canvas/Main Panel/Environment View/Inner Panel/Foreground Elements/Play Area/Selection Button/Selection Button Label",
+            "objectName": "Selection Button Label",
+            "cardId": "",
+            "inCardView": false,
+            "buttonLabel": true
+          }
+        },
+        {
+          "id": "build27076461-27",
+          "status": "offline-covered",
+          "view": "serialized-ui-or-synthetic-display",
+          "heroState": "not-applicable",
+          "layout": "specified-context",
+          "reason": "新版资源／原生句式与组件用途对照后的合成离线契约；不代表实机验收。",
+          "case": {
+            "source": "Select",
+            "expected": "选择",
+            "path": "Canvas/Main Panel/Villain Row/Villain View/Inner Panel/Foreground Elements/Play Area Background/Play Area/Selection Button/Selection Button Label",
+            "objectName": "Selection Button Label",
+            "cardId": "",
+            "inCardView": false,
+            "buttonLabel": true
+          }
+        },
+        {
+          "id": "build27076461-28",
+          "status": "offline-covered",
+          "view": "serialized-ui-or-synthetic-display",
+          "heroState": "not-applicable",
+          "layout": "specified-context",
+          "reason": "新版资源／原生句式与组件用途对照后的合成离线契约；不代表实机验收。",
+          "case": {
+            "source": "Before sending feedback, please check the FAQ and Trello Board above to see if it's already covered. Thanks! ",
+            "expected": "提交反馈前，请先查看上方的常见问题和 Trello 看板，确认其中是否已有相关内容。谢谢！ ",
+            "path": "Overlay Canvas/Beta Feedback Panel/Panel/Form Panel/Text (TMP)",
+            "objectName": "Text (TMP)",
+            "cardId": "",
+            "inCardView": false,
+            "buttonLabel": false
+          }
+        },
+        {
+          "id": "build27076461-29",
+          "status": "offline-covered",
+          "view": "serialized-ui-or-synthetic-display",
+          "heroState": "not-applicable",
+          "layout": "specified-context",
+          "reason": "新版资源／原生句式与组件用途对照后的合成离线契约；不代表实机验收。",
+          "case": {
+            "source": "Right click any card for more information.",
+            "expected": "右键点击任意卡牌，查看详细信息。",
+            "path": "Canvas/Main Panel/Button Panel/Left/Hint Box/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "buttonLabel": true
+          }
+        },
+        {
+          "id": "build27076461-30",
+          "status": "offline-covered",
+          "view": "serialized-ui-or-synthetic-display",
+          "heroState": "not-applicable",
+          "layout": "specified-context",
+          "reason": "新版资源／原生句式与组件用途对照后的合成离线契约；不代表实机验收。",
+          "case": {
+            "source": "Before sending feedback, please check the FAQ and Trello Board above to see if it's already covered. Thanks! ",
+            "expected": "提交反馈前，请先查看上方的常见问题和 Trello 看板，确认其中是否已有相关内容。谢谢！ ",
+            "path": "Overlay Canvas/Beta Feedback Panel/Panel/Form Panel/Text (TMP)",
+            "objectName": "Text (TMP)",
+            "cardId": "",
+            "inCardView": false,
+            "buttonLabel": false
+          }
+        },
+        {
+          "id": "build27076461-31",
+          "status": "offline-covered",
+          "view": "serialized-ui-or-synthetic-display",
+          "heroState": "not-applicable",
+          "layout": "specified-context",
+          "reason": "新版资源／原生句式与组件用途对照后的合成离线契约；不代表实机验收。",
+          "case": {
+            "source": "FAQ",
+            "expected": "常见问题",
+            "path": "Canvas/Main Panel/NavButtons/FAQ Button/Text",
+            "objectName": "Text",
+            "cardId": "",
+            "inCardView": false,
+            "buttonLabel": true
+          }
+        },
+        {
+          "id": "build27076461-32",
+          "status": "offline-covered",
+          "view": "serialized-ui-or-synthetic-display",
+          "heroState": "not-applicable",
+          "layout": "specified-context",
+          "reason": "新版资源／原生句式与组件用途对照后的合成离线契约；不代表实机验收。",
+          "case": {
+            "source": "FAQ",
+            "expected": "常见问题",
+            "path": "Canvas/Main Panel/NavButtons Top/FAQ Button/Text",
+            "objectName": "Text",
+            "cardId": "",
+            "inCardView": false,
+            "buttonLabel": true
+          }
+        },
+        {
+          "id": "build27076461-33",
+          "status": "excluded",
+          "view": "serialized-ui-or-synthetic-display",
+          "heroState": "not-applicable",
+          "layout": "specified-context",
+          "reason": "新版资源／原生句式与组件用途对照后的合成离线契约；不代表实机验收。",
+          "case": {
+            "source": "<size=70%><voffset=.1em>x</voffset></size>2",
+            "expected": null,
+            "path": "Full Environment Card Front/Duplicates Container/Duplicates Label",
+            "objectName": "Duplicates Label",
+            "cardId": "",
+            "inCardView": false,
+            "buttonLabel": false
+          }
+        },
+        {
+          "id": "build27076461-34",
+          "status": "excluded",
+          "view": "serialized-ui-or-synthetic-display",
+          "heroState": "not-applicable",
+          "layout": "specified-context",
+          "reason": "新版资源／原生句式与组件用途对照后的合成离线契约；不代表实机验收。",
+          "case": {
+            "source": "<size=70%><voffset=.1em>x</voffset></size>2",
+            "expected": null,
+            "path": "Full Hero Card Front/Duplicates Container/Duplicates Label",
+            "objectName": "Duplicates Label",
+            "cardId": "",
+            "inCardView": false,
+            "buttonLabel": false
+          }
+        },
+        {
+          "id": "build27076461-35",
+          "status": "excluded",
+          "view": "serialized-ui-or-synthetic-display",
+          "heroState": "not-applicable",
+          "layout": "specified-context",
+          "reason": "新版资源／原生句式与组件用途对照后的合成离线契约；不代表实机验收。",
+          "case": {
+            "source": "<size=70%><voffset=.1em>x</voffset></size>2",
+            "expected": null,
+            "path": "Full Villain Card Front/Duplicates Container/Duplicates Label",
+            "objectName": "Duplicates Label",
+            "cardId": "",
+            "inCardView": false,
+            "buttonLabel": false
+          }
+        },
+        {
+          "id": "build27076461-36",
+          "status": "excluded",
+          "view": "serialized-ui-or-synthetic-display",
+          "heroState": "not-applicable",
+          "layout": "specified-context",
+          "reason": "新版资源／原生句式与组件用途对照后的合成离线契约；不代表实机验收。",
+          "case": {
+            "source": "<size=70%><voffset=.1em>x</voffset></size>2",
+            "expected": null,
+            "path": "Full Villain Character Card/Duplicates Container/Duplicates Label",
+            "objectName": "Duplicates Label",
+            "cardId": "",
+            "inCardView": false,
+            "buttonLabel": false
+          }
+        },
+        {
+          "id": "build27076461-37",
+          "status": "excluded",
+          "view": "serialized-ui-or-synthetic-display",
+          "heroState": "not-applicable",
+          "layout": "specified-context",
+          "reason": "新版资源／原生句式与组件用途对照后的合成离线契约；不代表实机验收。",
+          "case": {
+            "source": "<size=70%><voffset=.1em>x</voffset></size>2",
+            "expected": null,
+            "path": "GrandWarlordVossCharacter/Duplicates Container/Duplicates Label",
+            "objectName": "Duplicates Label",
+            "cardId": "",
+            "inCardView": false,
+            "buttonLabel": false
+          }
+        },
+        {
+          "id": "build27076461-38",
+          "status": "excluded",
+          "view": "serialized-ui-or-synthetic-display",
+          "heroState": "not-applicable",
+          "layout": "specified-context",
+          "reason": "新版资源／原生句式与组件用途对照后的合成离线契约；不代表实机验收。",
+          "case": {
+            "source": "x3",
+            "expected": null,
+            "path": "Small Environment Card Front/Duplicates Container/Duplicates Label",
+            "objectName": "Duplicates Label",
+            "cardId": "",
+            "inCardView": false,
+            "buttonLabel": false
+          }
+        },
+        {
+          "id": "build27076461-39",
+          "status": "excluded",
+          "view": "serialized-ui-or-synthetic-display",
+          "heroState": "not-applicable",
+          "layout": "specified-context",
+          "reason": "新版资源／原生句式与组件用途对照后的合成离线契约；不代表实机验收。",
+          "case": {
+            "source": "x3",
+            "expected": null,
+            "path": "Small Hero Card Front/Duplicates Container/Duplicates Label",
+            "objectName": "Duplicates Label",
+            "cardId": "",
+            "inCardView": false,
+            "buttonLabel": false
+          }
+        },
+        {
+          "id": "build27076461-40",
+          "status": "excluded",
+          "view": "serialized-ui-or-synthetic-display",
+          "heroState": "not-applicable",
+          "layout": "specified-context",
+          "reason": "新版资源／原生句式与组件用途对照后的合成离线契约；不代表实机验收。",
+          "case": {
+            "source": "x3",
+            "expected": null,
+            "path": "Small Villain Card Front/Duplicates Container/Duplicates Label",
+            "objectName": "Duplicates Label",
+            "cardId": "",
+            "inCardView": false,
+            "buttonLabel": false
+          }
+        },
+        {
+          "id": "build27076461-41",
+          "status": "offline-covered",
+          "view": "serialized-ui-or-synthetic-display",
+          "heroState": "not-applicable",
+          "layout": "specified-context",
+          "reason": "新版资源／原生句式与组件用途对照后的合成离线契约；不代表实机验收。",
+          "case": {
+            "source": "Right click for full card",
+            "expected": "右键查看完整卡牌",
+            "path": "Character Card View/Tooltip/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "buttonLabel": false
+          }
+        },
+        {
+          "id": "build27076461-42",
+          "status": "offline-covered",
+          "view": "serialized-ui-or-synthetic-display",
+          "heroState": "not-applicable",
+          "layout": "specified-context",
+          "reason": "新版资源／原生句式与组件用途对照后的合成离线契约；不代表实机验收。",
+          "case": {
+            "source": "Select",
+            "expected": "选择",
+            "path": "Villain Character Card View/Foreground Elements/Next To Selection Button/Selection Button Label",
+            "objectName": "Selection Button Label",
+            "cardId": "",
+            "inCardView": false,
+            "buttonLabel": true
+          }
+        },
+        {
+          "id": "build27076461-43",
+          "status": "offline-covered",
+          "view": "serialized-ui-or-synthetic-display",
+          "heroState": "not-applicable",
+          "layout": "specified-context",
+          "reason": "新版资源／原生句式与组件用途对照后的合成离线契约；不代表实机验收。",
+          "case": {
+            "source": "Right click for full card",
+            "expected": "右键查看完整卡牌",
+            "path": "Villain Character Card View/Tooltip/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "buttonLabel": false
+          }
+        },
+        {
+          "id": "build27076461-44",
+          "status": "excluded",
+          "view": "serialized-ui-or-synthetic-display",
+          "heroState": "not-applicable",
+          "layout": "specified-context",
+          "reason": "新版资源／原生句式与组件用途对照后的合成离线契约；不代表实机验收。",
+          "case": {
+            "source": "<size=70%><voffset=.1em>x</voffset></size>2",
+            "expected": null,
+            "path": "New Game Selected Villain Item/Full Villain Character Card/Duplicates Container/Duplicates Label",
+            "objectName": "Duplicates Label",
+            "cardId": "",
+            "inCardView": false,
+            "buttonLabel": false
+          }
+        },
+        {
+          "id": "build27076461-45",
+          "status": "offline-covered",
+          "view": "serialized-ui-or-synthetic-display",
+          "heroState": "not-applicable",
+          "layout": "specified-context",
+          "reason": "新版资源／原生句式与组件用途对照后的合成离线契约；不代表实机验收。",
+          "case": {
+            "source": "Right click for full card",
+            "expected": "右键查看完整卡牌",
+            "path": "End Game Villain Character Card View/Tooltip/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "buttonLabel": false
+          }
+        },
+        {
+          "id": "build27076461-46",
+          "status": "offline-covered",
+          "view": "serialized-ui-or-synthetic-display",
+          "heroState": "not-applicable",
+          "layout": "specified-context",
+          "reason": "新版资源／原生句式与组件用途对照后的合成离线契约；不代表实机验收。",
+          "case": {
+            "source": "Collect",
+            "expected": "搜集",
+            "path": "Canvas/Main Panel/Legacy/Inner Panel/Foreground Elements/Deck and Trash/Active Deck View/Selection Button/Selection Button Label",
+            "objectName": "Selection Button Label",
+            "cardId": "",
+            "inCardView": false,
+            "buttonLabel": true
+          }
+        },
+        {
+          "id": "build27076461-47",
+          "status": "excluded",
+          "view": "serialized-ui-or-synthetic-display",
+          "heroState": "not-applicable",
+          "layout": "specified-context",
+          "reason": "新版资源／原生句式与组件用途对照后的合成离线契约；不代表实机验收。",
+          "case": {
+            "source": "Salvage",
+            "expected": null,
+            "path": "Canvas/Main Panel/Legacy/Inner Panel/Foreground Elements/Deck and Trash/Active Deck View/Selection Button/Selection Button Label",
+            "objectName": "Selection Button Label",
+            "cardId": "",
+            "inCardView": false,
+            "buttonLabel": true
+          }
+        },
+        {
+          "id": "build27076461-48",
+          "status": "offline-covered",
+          "view": "serialized-ui-or-synthetic-display",
+          "heroState": "not-applicable",
+          "layout": "specified-context",
+          "reason": "新版资源／原生句式与组件用途对照后的合成离线契约；不代表实机验收。",
+          "case": {
+            "source": "Salvage",
+            "expected": "回收",
+            "path": "Canvas/Main Panel/Legacy/Inner Panel/Foreground Elements/Deck and Trash/Active Trash View/Selection Button/Selection Button Label",
+            "objectName": "Selection Button Label",
+            "cardId": "",
+            "inCardView": false,
+            "buttonLabel": true
+          }
+        },
+        {
+          "id": "build27076461-49",
+          "status": "excluded",
+          "view": "serialized-ui-or-synthetic-display",
+          "heroState": "not-applicable",
+          "layout": "specified-context",
+          "reason": "新版资源／原生句式与组件用途对照后的合成离线契约；不代表实机验收。",
+          "case": {
+            "source": "Collect",
+            "expected": null,
+            "path": "Canvas/Main Panel/Legacy/Inner Panel/Foreground Elements/Deck and Trash/Active Trash View/Selection Button/Selection Button Label",
+            "objectName": "Selection Button Label",
+            "cardId": "",
+            "inCardView": false,
+            "buttonLabel": true
+          }
+        },
+        {
+          "id": "build27076461-50",
+          "status": "offline-covered",
+          "view": "serialized-ui-or-synthetic-display",
+          "heroState": "not-applicable",
+          "layout": "specified-context",
+          "reason": "新版资源／原生句式与组件用途对照后的合成离线契约；不代表实机验收。",
+          "case": {
+            "source": "Collect",
+            "expected": "搜集",
+            "path": "Canvas/Main Panel/Villain Row/BaronBlade/Inner Panel/Foreground Elements/Active Deck View/Selection Button/Selection Button Label",
+            "objectName": "Selection Button Label",
+            "cardId": "",
+            "inCardView": false,
+            "buttonLabel": true
+          }
+        },
+        {
+          "id": "build27076461-51",
+          "status": "excluded",
+          "view": "serialized-ui-or-synthetic-display",
+          "heroState": "not-applicable",
+          "layout": "specified-context",
+          "reason": "新版资源／原生句式与组件用途对照后的合成离线契约；不代表实机验收。",
+          "case": {
+            "source": "Salvage",
+            "expected": null,
+            "path": "Canvas/Main Panel/Villain Row/BaronBlade/Inner Panel/Foreground Elements/Active Deck View/Selection Button/Selection Button Label",
+            "objectName": "Selection Button Label",
+            "cardId": "",
+            "inCardView": false,
+            "buttonLabel": true
+          }
+        },
+        {
+          "id": "build27076461-52",
+          "status": "offline-covered",
+          "view": "serialized-ui-or-synthetic-display",
+          "heroState": "not-applicable",
+          "layout": "specified-context",
+          "reason": "新版资源／原生句式与组件用途对照后的合成离线契约；不代表实机验收。",
+          "case": {
+            "source": "Salvage",
+            "expected": "回收",
+            "path": "Canvas/Main Panel/Villain Row/BaronBlade/Inner Panel/Foreground Elements/Active Trash View/Selection Button/Selection Button Label",
+            "objectName": "Selection Button Label",
+            "cardId": "",
+            "inCardView": false,
+            "buttonLabel": true
+          }
+        },
+        {
+          "id": "build27076461-53",
+          "status": "excluded",
+          "view": "serialized-ui-or-synthetic-display",
+          "heroState": "not-applicable",
+          "layout": "specified-context",
+          "reason": "新版资源／原生句式与组件用途对照后的合成离线契约；不代表实机验收。",
+          "case": {
+            "source": "Collect",
+            "expected": null,
+            "path": "Canvas/Main Panel/Villain Row/BaronBlade/Inner Panel/Foreground Elements/Active Trash View/Selection Button/Selection Button Label",
+            "objectName": "Selection Button Label",
+            "cardId": "",
+            "inCardView": false,
+            "buttonLabel": true
+          }
+        },
+        {
+          "id": "build27076461-54",
+          "status": "offline-covered",
+          "view": "serialized-ui-or-synthetic-display",
+          "heroState": "not-applicable",
+          "layout": "specified-context",
+          "reason": "新版资源／原生句式与组件用途对照后的合成离线契约；不代表实机验收。",
+          "case": {
+            "source": "Collect",
+            "expected": "搜集",
+            "path": "Canvas/Main Panel/InsulaPrimalis/Inner Panel/Foreground Elements/Active Deck View/Selection Button/Selection Button Label",
+            "objectName": "Selection Button Label",
+            "cardId": "",
+            "inCardView": false,
+            "buttonLabel": true
+          }
+        },
+        {
+          "id": "build27076461-55",
+          "status": "excluded",
+          "view": "serialized-ui-or-synthetic-display",
+          "heroState": "not-applicable",
+          "layout": "specified-context",
+          "reason": "新版资源／原生句式与组件用途对照后的合成离线契约；不代表实机验收。",
+          "case": {
+            "source": "Salvage",
+            "expected": null,
+            "path": "Canvas/Main Panel/InsulaPrimalis/Inner Panel/Foreground Elements/Active Deck View/Selection Button/Selection Button Label",
+            "objectName": "Selection Button Label",
+            "cardId": "",
+            "inCardView": false,
+            "buttonLabel": true
+          }
+        },
+        {
+          "id": "build27076461-56",
+          "status": "offline-covered",
+          "view": "serialized-ui-or-synthetic-display",
+          "heroState": "not-applicable",
+          "layout": "specified-context",
+          "reason": "新版资源／原生句式与组件用途对照后的合成离线契约；不代表实机验收。",
+          "case": {
+            "source": "Salvage",
+            "expected": "回收",
+            "path": "Canvas/Main Panel/InsulaPrimalis/Inner Panel/Foreground Elements/Active Trash View/Selection Button/Selection Button Label",
+            "objectName": "Selection Button Label",
+            "cardId": "",
+            "inCardView": false,
+            "buttonLabel": true
+          }
+        },
+        {
+          "id": "build27076461-57",
+          "status": "excluded",
+          "view": "serialized-ui-or-synthetic-display",
+          "heroState": "not-applicable",
+          "layout": "specified-context",
+          "reason": "新版资源／原生句式与组件用途对照后的合成离线契约；不代表实机验收。",
+          "case": {
+            "source": "Collect",
+            "expected": null,
+            "path": "Canvas/Main Panel/InsulaPrimalis/Inner Panel/Foreground Elements/Active Trash View/Selection Button/Selection Button Label",
+            "objectName": "Selection Button Label",
+            "cardId": "",
+            "inCardView": false,
+            "buttonLabel": true
+          }
+        },
+        {
+          "id": "build27076461-58",
+          "status": "excluded",
+          "view": "serialized-ui-or-synthetic-display",
+          "heroState": "not-applicable",
+          "layout": "specified-context",
+          "reason": "新版资源／原生句式与组件用途对照后的合成离线契约；不代表实机验收。",
+          "case": {
+            "source": "Deal 2 target 3 damage",
+            "expected": null,
+            "path": "Canvas/Main Panel/Legacy/Inner Panel/Select Effect Container/Select Effect Button(Clone)/Label",
+            "objectName": "Label",
+            "cardId": "LegacyCharacter",
+            "inCardView": true,
+            "buttonLabel": true
+          }
+        },
+        {
+          "id": "build27076461-59",
+          "status": "excluded",
+          "view": "serialized-ui-or-synthetic-display",
+          "heroState": "not-applicable",
+          "layout": "specified-context",
+          "reason": "新版资源／原生句式与组件用途对照后的合成离线契约；不代表实机验收。",
+          "case": {
+            "source": "Deal 1 targets 3 damage",
+            "expected": null,
+            "path": "Canvas/Main Panel/Legacy/Inner Panel/Select Effect Container/Select Effect Button(Clone)/Label",
+            "objectName": "Label",
+            "cardId": "LegacyCharacter",
+            "inCardView": true,
+            "buttonLabel": true
+          }
+        },
+        {
+          "id": "build27076461-60",
+          "status": "excluded",
+          "view": "serialized-ui-or-synthetic-display",
+          "heroState": "not-applicable",
+          "layout": "specified-context",
+          "reason": "新版资源／原生句式与组件用途对照后的合成离线契约；不代表实机验收。",
+          "case": {
+            "source": "Deal 2 villains 3 damage",
+            "expected": null,
+            "path": "Canvas/Main Panel/Legacy/Inner Panel/Select Effect Container/Select Effect Button(Clone)/Label",
+            "objectName": "Label",
+            "cardId": "LegacyCharacter",
+            "inCardView": true,
+            "buttonLabel": true
+          }
+        },
+        {
+          "id": "build27076461-61",
+          "status": "excluded",
+          "view": "serialized-ui-or-synthetic-display",
+          "heroState": "not-applicable",
+          "layout": "specified-context",
+          "reason": "新版资源／原生句式与组件用途对照后的合成离线契约；不代表实机验收。",
+          "case": {
+            "source": "Deal 1 target -3 damage",
+            "expected": null,
+            "path": "Canvas/Main Panel/Legacy/Inner Panel/Select Effect Container/Select Effect Button(Clone)/Label",
+            "objectName": "Label",
+            "cardId": "LegacyCharacter",
+            "inCardView": true,
+            "buttonLabel": true
+          }
+        },
+        {
+          "id": "build27076461-62",
+          "status": "excluded",
+          "view": "serialized-ui-or-synthetic-display",
+          "heroState": "not-applicable",
+          "layout": "specified-context",
+          "reason": "新版资源／原生句式与组件用途对照后的合成离线契约；不代表实机验收。",
+          "case": {
+            "source": "FAQ",
+            "expected": null,
+            "path": "Other/Text",
+            "objectName": "Text",
+            "cardId": "",
+            "inCardView": false,
+            "buttonLabel": false
+          }
+        },
+        {
+          "id": "build27076461-63",
+          "status": "excluded",
+          "view": "serialized-ui-or-synthetic-display",
+          "heroState": "not-applicable",
+          "layout": "specified-context",
+          "reason": "新版资源／原生句式与组件用途对照后的合成离线契约；不代表实机验收。",
+          "case": {
+            "source": "Right click for full card",
+            "expected": null,
+            "path": "Other/Tooltip/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "",
+            "inCardView": false,
+            "buttonLabel": false
+          }
+        },
+        {
+          "id": "build27076461-64",
+          "status": "offline-covered",
+          "view": "serialized-ui-or-synthetic-display",
+          "heroState": "not-applicable",
+          "layout": "specified-context",
+          "reason": "新版资源／原生句式与组件用途对照后的合成离线契约；不代表实机验收。",
+          "case": {
+            "source": "If there are at least <sprite name=\"H\" color=#000000> Citizen cards in play <b>(0)</b>: <sprite name=\"Flip\" color=#FFFFFF>",
+            "expected": "若场上至少有<sprite name=\"H\" color=#000000>张光民牌 <b>(0)</b>：<sprite name=\"Flip\" color=#FFFFFF>",
+            "path": "Full Card Canvas/Full Card Panel/CardView CitizenDawnCharacter-1 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "CitizenDawnCharacter",
+            "inCardView": true,
+            "buttonLabel": false
+          }
+        },
+        {
+          "id": "build27076461-65",
+          "status": "offline-covered",
+          "view": "serialized-ui-or-synthetic-display",
+          "heroState": "not-applicable",
+          "layout": "specified-context",
+          "reason": "新版资源／原生句式与组件用途对照后的合成离线契约；不代表实机验收。",
+          "case": {
+            "source": "If there are at least <sprite name=\"H\" color=#000000> Citizen cards in play <b>(0)</b>: <sprite name=\"Flip\" color=#FFFFFF>",
+            "expected": "若场上至少有<sprite name=\"H\" color=#000000>张光民牌 <b>(0)</b>：<sprite name=\"Flip\" color=#FFFFFF>",
+            "path": "Canvas/Temporary Full Card Panel/CardView CitizenDawnCharacter-1 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "CitizenDawnCharacter",
+            "inCardView": true,
+            "buttonLabel": false
+          }
+        },
+        {
+          "id": "build27076461-66",
+          "status": "excluded",
+          "view": "serialized-ui-or-synthetic-display",
+          "heroState": "not-applicable",
+          "layout": "specified-context",
+          "reason": "新版资源／原生句式与组件用途对照后的合成离线契约；不代表实机验收。",
+          "case": {
+            "source": "If there are at least <sprite name=\"H\" color=#000000> Citizen cards in play <b>(0)</b>: <sprite name=\"Flip\" color=#FFFFFF>",
+            "expected": null,
+            "path": "Other/Body Label",
+            "objectName": "Body Label",
+            "cardId": "OtherCard",
+            "inCardView": true,
+            "buttonLabel": false
+          }
+        },
+        {
+          "id": "build27076461-67",
+          "status": "offline-covered",
+          "view": "serialized-ui-or-synthetic-display",
+          "heroState": "not-applicable",
+          "layout": "specified-context",
+          "reason": "新版资源／原生句式与组件用途对照后的合成离线契约；不代表实机验收。",
+          "case": {
+            "source": "If there are at least <sprite name=\"H\" color=#000000> Citizen cards in play <b>(1)</b>: <sprite name=\"Flip\" color=#FFFFFF>",
+            "expected": "若场上至少有<sprite name=\"H\" color=#000000>张光民牌 <b>(1)</b>：<sprite name=\"Flip\" color=#FFFFFF>",
+            "path": "Full Card Canvas/Full Card Panel/CardView CitizenDawnCharacter-1 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "CitizenDawnCharacter",
+            "inCardView": true,
+            "buttonLabel": false
+          }
+        },
+        {
+          "id": "build27076461-68",
+          "status": "offline-covered",
+          "view": "serialized-ui-or-synthetic-display",
+          "heroState": "not-applicable",
+          "layout": "specified-context",
+          "reason": "新版资源／原生句式与组件用途对照后的合成离线契约；不代表实机验收。",
+          "case": {
+            "source": "If there are at least <sprite name=\"H\" color=#000000> Citizen cards in play <b>(1)</b>: <sprite name=\"Flip\" color=#FFFFFF>",
+            "expected": "若场上至少有<sprite name=\"H\" color=#000000>张光民牌 <b>(1)</b>：<sprite name=\"Flip\" color=#FFFFFF>",
+            "path": "Canvas/Temporary Full Card Panel/CardView CitizenDawnCharacter-1 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "CitizenDawnCharacter",
+            "inCardView": true,
+            "buttonLabel": false
+          }
+        },
+        {
+          "id": "build27076461-69",
+          "status": "excluded",
+          "view": "serialized-ui-or-synthetic-display",
+          "heroState": "not-applicable",
+          "layout": "specified-context",
+          "reason": "新版资源／原生句式与组件用途对照后的合成离线契约；不代表实机验收。",
+          "case": {
+            "source": "If there are at least <sprite name=\"H\" color=#000000> Citizen cards in play <b>(1)</b>: <sprite name=\"Flip\" color=#FFFFFF>",
+            "expected": null,
+            "path": "Other/Body Label",
+            "objectName": "Body Label",
+            "cardId": "OtherCard",
+            "inCardView": true,
+            "buttonLabel": false
+          }
+        },
+        {
+          "id": "build27076461-70",
+          "status": "offline-covered",
+          "view": "serialized-ui-or-synthetic-display",
+          "heroState": "not-applicable",
+          "layout": "specified-context",
+          "reason": "新版资源／原生句式与组件用途对照后的合成离线契约；不代表实机验收。",
+          "case": {
+            "source": "If there are at least <sprite name=\"H\" color=#000000> Citizen cards in play <b>(12)</b>: <sprite name=\"Flip\" color=#FFFFFF>",
+            "expected": "若场上至少有<sprite name=\"H\" color=#000000>张光民牌 <b>(12)</b>：<sprite name=\"Flip\" color=#FFFFFF>",
+            "path": "Full Card Canvas/Full Card Panel/CardView CitizenDawnCharacter-1 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "CitizenDawnCharacter",
+            "inCardView": true,
+            "buttonLabel": false
+          }
+        },
+        {
+          "id": "build27076461-71",
+          "status": "offline-covered",
+          "view": "serialized-ui-or-synthetic-display",
+          "heroState": "not-applicable",
+          "layout": "specified-context",
+          "reason": "新版资源／原生句式与组件用途对照后的合成离线契约；不代表实机验收。",
+          "case": {
+            "source": "If there are at least <sprite name=\"H\" color=#000000> Citizen cards in play <b>(12)</b>: <sprite name=\"Flip\" color=#FFFFFF>",
+            "expected": "若场上至少有<sprite name=\"H\" color=#000000>张光民牌 <b>(12)</b>：<sprite name=\"Flip\" color=#FFFFFF>",
+            "path": "Canvas/Temporary Full Card Panel/CardView CitizenDawnCharacter-1 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "CitizenDawnCharacter",
+            "inCardView": true,
+            "buttonLabel": false
+          }
+        },
+        {
+          "id": "build27076461-72",
+          "status": "excluded",
+          "view": "serialized-ui-or-synthetic-display",
+          "heroState": "not-applicable",
+          "layout": "specified-context",
+          "reason": "新版资源／原生句式与组件用途对照后的合成离线契约；不代表实机验收。",
+          "case": {
+            "source": "If there are at least <sprite name=\"H\" color=#000000> Citizen cards in play <b>(12)</b>: <sprite name=\"Flip\" color=#FFFFFF>",
+            "expected": null,
+            "path": "Other/Body Label",
+            "objectName": "Body Label",
+            "cardId": "OtherCard",
+            "inCardView": true,
+            "buttonLabel": false
+          }
+        },
+        {
+          "id": "build27076461-73",
+          "status": "offline-covered",
+          "view": "serialized-ui-or-synthetic-display",
+          "heroState": "not-applicable",
+          "layout": "specified-context",
+          "reason": "新版资源／原生句式与组件用途对照后的合成离线契约；不代表实机验收。",
+          "case": {
+            "source": "If there are at least <sprite name=\"H\" color=#000000> Citizen cards in the Villain trash <b>(0)</b>: <sprite name=\"Flip\" color=#FFFFFF>",
+            "expected": "若反派弃牌堆中至少有<sprite name=\"H\" color=#000000>张光民牌 <b>(0)</b>：<sprite name=\"Flip\" color=#FFFFFF>",
+            "path": "Full Card Canvas/Full Card Panel/CardView CitizenDawnCharacter-1 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "CitizenDawnCharacter",
+            "inCardView": true,
+            "buttonLabel": false
+          }
+        },
+        {
+          "id": "build27076461-74",
+          "status": "offline-covered",
+          "view": "serialized-ui-or-synthetic-display",
+          "heroState": "not-applicable",
+          "layout": "specified-context",
+          "reason": "新版资源／原生句式与组件用途对照后的合成离线契约；不代表实机验收。",
+          "case": {
+            "source": "If there are at least <sprite name=\"H\" color=#000000> Citizen cards in the Villain trash <b>(0)</b>: <sprite name=\"Flip\" color=#FFFFFF>",
+            "expected": "若反派弃牌堆中至少有<sprite name=\"H\" color=#000000>张光民牌 <b>(0)</b>：<sprite name=\"Flip\" color=#FFFFFF>",
+            "path": "Canvas/Temporary Full Card Panel/CardView CitizenDawnCharacter-1 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "CitizenDawnCharacter",
+            "inCardView": true,
+            "buttonLabel": false
+          }
+        },
+        {
+          "id": "build27076461-75",
+          "status": "excluded",
+          "view": "serialized-ui-or-synthetic-display",
+          "heroState": "not-applicable",
+          "layout": "specified-context",
+          "reason": "新版资源／原生句式与组件用途对照后的合成离线契约；不代表实机验收。",
+          "case": {
+            "source": "If there are at least <sprite name=\"H\" color=#000000> Citizen cards in the Villain trash <b>(0)</b>: <sprite name=\"Flip\" color=#FFFFFF>",
+            "expected": null,
+            "path": "Other/Body Label",
+            "objectName": "Body Label",
+            "cardId": "OtherCard",
+            "inCardView": true,
+            "buttonLabel": false
+          }
+        },
+        {
+          "id": "build27076461-76",
+          "status": "offline-covered",
+          "view": "serialized-ui-or-synthetic-display",
+          "heroState": "not-applicable",
+          "layout": "specified-context",
+          "reason": "新版资源／原生句式与组件用途对照后的合成离线契约；不代表实机验收。",
+          "case": {
+            "source": "If there are at least <sprite name=\"H\" color=#000000> Citizen cards in the Villain trash <b>(1)</b>: <sprite name=\"Flip\" color=#FFFFFF>",
+            "expected": "若反派弃牌堆中至少有<sprite name=\"H\" color=#000000>张光民牌 <b>(1)</b>：<sprite name=\"Flip\" color=#FFFFFF>",
+            "path": "Full Card Canvas/Full Card Panel/CardView CitizenDawnCharacter-1 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "CitizenDawnCharacter",
+            "inCardView": true,
+            "buttonLabel": false
+          }
+        },
+        {
+          "id": "build27076461-77",
+          "status": "offline-covered",
+          "view": "serialized-ui-or-synthetic-display",
+          "heroState": "not-applicable",
+          "layout": "specified-context",
+          "reason": "新版资源／原生句式与组件用途对照后的合成离线契约；不代表实机验收。",
+          "case": {
+            "source": "If there are at least <sprite name=\"H\" color=#000000> Citizen cards in the Villain trash <b>(1)</b>: <sprite name=\"Flip\" color=#FFFFFF>",
+            "expected": "若反派弃牌堆中至少有<sprite name=\"H\" color=#000000>张光民牌 <b>(1)</b>：<sprite name=\"Flip\" color=#FFFFFF>",
+            "path": "Canvas/Temporary Full Card Panel/CardView CitizenDawnCharacter-1 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "CitizenDawnCharacter",
+            "inCardView": true,
+            "buttonLabel": false
+          }
+        },
+        {
+          "id": "build27076461-78",
+          "status": "excluded",
+          "view": "serialized-ui-or-synthetic-display",
+          "heroState": "not-applicable",
+          "layout": "specified-context",
+          "reason": "新版资源／原生句式与组件用途对照后的合成离线契约；不代表实机验收。",
+          "case": {
+            "source": "If there are at least <sprite name=\"H\" color=#000000> Citizen cards in the Villain trash <b>(1)</b>: <sprite name=\"Flip\" color=#FFFFFF>",
+            "expected": null,
+            "path": "Other/Body Label",
+            "objectName": "Body Label",
+            "cardId": "OtherCard",
+            "inCardView": true,
+            "buttonLabel": false
+          }
+        },
+        {
+          "id": "build27076461-79",
+          "status": "offline-covered",
+          "view": "serialized-ui-or-synthetic-display",
+          "heroState": "not-applicable",
+          "layout": "specified-context",
+          "reason": "新版资源／原生句式与组件用途对照后的合成离线契约；不代表实机验收。",
+          "case": {
+            "source": "If there are at least <sprite name=\"H\" color=#000000> Citizen cards in the Villain trash <b>(12)</b>: <sprite name=\"Flip\" color=#FFFFFF>",
+            "expected": "若反派弃牌堆中至少有<sprite name=\"H\" color=#000000>张光民牌 <b>(12)</b>：<sprite name=\"Flip\" color=#FFFFFF>",
+            "path": "Full Card Canvas/Full Card Panel/CardView CitizenDawnCharacter-1 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "CitizenDawnCharacter",
+            "inCardView": true,
+            "buttonLabel": false
+          }
+        },
+        {
+          "id": "build27076461-80",
+          "status": "offline-covered",
+          "view": "serialized-ui-or-synthetic-display",
+          "heroState": "not-applicable",
+          "layout": "specified-context",
+          "reason": "新版资源／原生句式与组件用途对照后的合成离线契约；不代表实机验收。",
+          "case": {
+            "source": "If there are at least <sprite name=\"H\" color=#000000> Citizen cards in the Villain trash <b>(12)</b>: <sprite name=\"Flip\" color=#FFFFFF>",
+            "expected": "若反派弃牌堆中至少有<sprite name=\"H\" color=#000000>张光民牌 <b>(12)</b>：<sprite name=\"Flip\" color=#FFFFFF>",
+            "path": "Canvas/Temporary Full Card Panel/CardView CitizenDawnCharacter-1 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "CitizenDawnCharacter",
+            "inCardView": true,
+            "buttonLabel": false
+          }
+        },
+        {
+          "id": "build27076461-81",
+          "status": "excluded",
+          "view": "serialized-ui-or-synthetic-display",
+          "heroState": "not-applicable",
+          "layout": "specified-context",
+          "reason": "新版资源／原生句式与组件用途对照后的合成离线契约；不代表实机验收。",
+          "case": {
+            "source": "If there are at least <sprite name=\"H\" color=#000000> Citizen cards in the Villain trash <b>(12)</b>: <sprite name=\"Flip\" color=#FFFFFF>",
+            "expected": null,
+            "path": "Other/Body Label",
+            "objectName": "Body Label",
+            "cardId": "OtherCard",
+            "inCardView": true,
+            "buttonLabel": false
+          }
+        },
+        {
+          "id": "build27076461-82",
+          "status": "offline-covered",
+          "view": "serialized-ui-or-synthetic-display",
+          "heroState": "not-applicable",
+          "layout": "specified-context",
+          "reason": "新版资源／原生句式与组件用途对照后的合成离线契约；不代表实机验收。",
+          "case": {
+            "source": "Right click for full card",
+            "expected": "右键查看完整卡牌",
+            "path": "Canvas/Main Panel/CardView BaronBladeCharacter-1/Tooltip/Hint Label",
+            "objectName": "Hint Label",
+            "cardId": "BaronBladeCharacter",
+            "inCardView": true,
+            "buttonLabel": false
+          }
+        },
+        {
+          "id": "build27076461-citizen-nonnumeric",
+          "status": "excluded",
+          "view": "serialized-ui-or-synthetic-display",
+          "heroState": "not-applicable",
+          "layout": "specified-context",
+          "reason": "新版资源／原生句式与组件用途对照后的合成离线契约；不代表实机验收。",
+          "case": {
+            "source": "If there are at least <sprite name=\"H\" color=#000000> Citizen cards in play <b>(Ra)</b>: <sprite name=\"Flip\" color=#FFFFFF>",
+            "expected": null,
+            "path": "Full Card Canvas/Full Card Panel/CardView CitizenDawnCharacter-1 FullCardFront/Body Box/Body Label",
+            "objectName": "Body Label",
+            "cardId": "CitizenDawnCharacter",
+            "inCardView": true,
+            "buttonLabel": false
           }
         }
       ]

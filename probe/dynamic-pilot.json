@@ -1,6 +1,6 @@
 {
   "SchemaVersion": 2,
-  "BuildId": "26880829",
+  "BuildId": "27076461",
   "Templates": {
     "hint.play": "点击或拖动一张牌以将其打出。",
     "hint.power.drag": "点击或拖动一个异能以使用它。",
@@ -236,7 +236,17 @@
     "hint.hero.most.play.consequences": "点击视为场上牌最多的英雄（其将受到伤害并破坏牌）。",
     "hint.destroy.targets.upto.first": "{0}点击至多{1}个目标，使其先于其他牌被破坏。",
     "hint.regain.amount": "点击按钮选择要恢复的生命值数量。",
-    "hint.play.and.power": "点击一张牌以打出。点击一个异能以使用。"
+    "hint.play.and.power": "点击一张牌以打出。点击一个异能以使用。",
+    "hint.order.play-draw": "选择打出或抽取卡牌的顺序。",
+    "hint.choose.play-draw": "选择打出或抽取这张牌。",
+    "hint.selection.ongoing": "选择视为场上持续牌最多的英雄",
+    "hint.selection.play-area": "选择哪个出牌区视为场上卡牌最多的出牌区",
+    "hint.hero.play-area.consequences": "点击其出牌区视为场上卡牌最多的英雄（将受到伤害并破坏卡牌）。",
+    "hint.location.play-draw": "{0}点击一个区域，打出或抽取{1}。",
+    "button.collect": "搜集",
+    "button.salvage": "回收",
+    "message.victory": "游戏结束：胜利！",
+    "message.defeat": "游戏结束：失败……"
   },
   "DeckNames": {
     "Absolute Zero": "绝对零度",

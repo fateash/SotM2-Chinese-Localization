@@ -14,7 +14,7 @@ public sealed class Catalog {
  public static Catalog Read(string path) {
   var c=JsonSerializer.Deserialize<Catalog>(File.ReadAllText(path)) ?? throw new InvalidDataException("Empty catalog");
   if(c.SchemaVersion!=1 && c.SchemaVersion!=2)throw new InvalidDataException("Unknown schema");
-  if(c.BuildId!="26880829" || (c.RuntimeVersion!="0.1.4" && c.RuntimeVersion!="0.1.6"))throw new InvalidDataException("Catalog build/runtime mismatch");
+  if((c.BuildId!="26880829" && c.BuildId!="27076461") || (c.RuntimeVersion!="0.1.4" && c.RuntimeVersion!="0.1.6"))throw new InvalidDataException("Catalog build/runtime mismatch");
   if(c.Ui==null || c.Cards==null || c.Display==null)throw new InvalidDataException("Null catalog arrays");
   c.DisplayRules=new DisplayRules(c.Display);
   foreach(var e in c.Display)Validate(AuthoredFlavorSource(e),e.Target);
