@@ -72,6 +72,45 @@ class CleanInstallerTests(unittest.TestCase):
             self.assertEqual((self.game / name).read_bytes(), data, name)
         self.assert_unrelated()
 
+    def shared_payload(self):
+        manifest_path=self.kit/'manifest.json';m=json.loads(manifest_path.read_text());sources={}
+        for item in (self.kit/'payload').iterdir():
+            rel='BasePlayer/payload/BepInEx/plugins/SotM2ChinesePrototype/'+item.name
+            if item.name=='surface-probe.json':rel='BasePlayer/payload/BepInEx/plugins/SotM2ChinesePrototype/display-rules.json'
+            if item.name=='sotm2.zh.prototype.cfg':rel='BasePlayer/payload/BepInEx/config/sotm2.zh.prototype.cfg'
+            if item.name=='SotM2ChinesePrototype.dll':sources[item.name]='payload/'+item.name;continue
+            dst=self.kit/rel;dst.parent.mkdir(parents=True,exist_ok=True);item.rename(dst);sources[item.name]=rel
+        m['payloadSources']=sources;manifest_path.write_text(json.dumps(m));return m
+
+    def test_shared_payload_installs_verifies_and_restores(self):
+        self.shared_payload();self.run_script('CleanInstall');self.run_script('Verify')
+        # Restore uses the verified transaction, not package resources.
+        shutil.rmtree(self.kit/'BasePlayer');self.run_script('Restore');self.assert_original()
+
+    def test_shared_payload_corruption_refused_before_mutation(self):
+        m=self.shared_payload();(self.kit/m['payloadSources']['sample-texts.json']).write_bytes(b'changed')
+        self.run_script('CleanInstall',False);self.assert_original();self.assertFalse(self.state.exists())
+
+    def test_shared_payload_missing_refused_before_mutation(self):
+        m=self.shared_payload();(self.kit/m['payloadSources']['NotoSansCJKsc-Regular.otf']).unlink()
+        self.run_script('CleanInstall',False);self.assert_original();self.assertFalse(self.state.exists())
+
+    def test_shared_payload_cannot_escape_package_or_select_unrelated_file(self):
+        m=self.shared_payload()
+        for bad in ['../outside.json','/tmp/outside.json','BasePlayer/payload/BepInEx/core/base.dll']:
+            with self.subTest(path=bad):
+                m['payloadSources']['sample-texts.json']=bad;(self.kit/'manifest.json').write_text(json.dumps(m))
+                self.run_script('CleanInstall',False);self.assert_original();self.assertFalse(self.state.exists())
+
+    def test_shared_payload_symlink_refused(self):
+        m=self.shared_payload();p=self.kit/m['payloadSources']['sample-texts.json']
+        target=self.kit/'outside.json';p.rename(target);p.symlink_to(target)
+        self.run_script('CleanInstall',False);self.assert_original();self.assertFalse(self.state.exists())
+
+    def test_shared_payload_incomplete_mapping_refused(self):
+        m=self.shared_payload();del m['payloadSources']['OFL.txt'];(self.kit/'manifest.json').write_text(json.dumps(m))
+        self.run_script('CleanInstall',False);self.assert_original();self.assertFalse(self.state.exists())
+
     def test_dedicated_title_font_is_verified_and_restored(self):
         font = self.kit / 'payload/NotoSansCJKsc-Bold.otf'
         font.write_bytes(b'dedicated title font fixture')

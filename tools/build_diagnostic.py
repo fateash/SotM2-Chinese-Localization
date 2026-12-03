@@ -7,7 +7,7 @@ import shutil
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = '0.1.53-diag.1'
+VERSION = '0.1.53-diag.2'
 PLAYER_VERSION = '0.1.53'
 PLUGIN = 'BepInEx/plugins/SotM2ChinesePrototype/'
 
@@ -80,6 +80,23 @@ def build(player_zip, dll, catalog, out, commit, expected_player_sha256):
             if '..' in Path(rel).parts:raise ValueError('Unsafe player path')
             target=package/'BasePlayer'/rel;target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(player.read(name))
     (package/'00-Install-or-Update-Base.cmd').write_bytes(b'@echo off\r\ncall "%~dp0BasePlayer\\01-Install-or-Update.cmd"\r\n')
+    # Share byte-identical content with the complete bootstrap; keep diagnostic DLL separate.
+    sources = {}
+    for item in sorted(payload.iterdir()):
+        rel = PLUGIN + item.name
+        if item.name == 'surface-probe.json':
+            rel = PLUGIN + 'display-rules.json'
+        elif item.name == 'sotm2.zh.prototype.cfg':
+            rel = 'BepInEx/config/sotm2.zh.prototype.cfg'
+        shared = package / 'BasePlayer/payload' / rel
+        if item.name != 'SotM2ChinesePrototype.dll' and shared.is_file() and sha(item.read_bytes()) == sha(shared.read_bytes()):
+            sources[item.name] = shared.relative_to(package).as_posix()
+            item.unlink()
+        else:
+            sources[item.name] = item.relative_to(package).as_posix()
+    manifest['payloadSources'] = sources
+    manifest['packagingRevision'] = 2
+    (package / 'manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')
     archive = out / (package.name + '.zip')
     with zipfile.ZipFile(archive, 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as z:
         for p in sorted(package.rglob('*')):
@@ -89,8 +106,10 @@ def build(player_zip, dll, catalog, out, commit, expected_player_sha256):
         if z.testzip():
             raise ValueError('Archive corruption')
         for name, expected in manifest['pluginFiles'].items():
-            if sha(z.read(package.name + '/payload/' + name)) != expected:
+            if sha(z.read(package.name + '/' + sources[name])) != expected:
                 raise ValueError('Archived payload mismatch: ' + name)
+        if sha(z.read(package.name + '/' + sources['sotm2.zh.prototype.cfg'])) != manifest['configSha256']:
+            raise ValueError('Archived configuration mismatch')
     return archive
 
 if __name__ == '__main__':

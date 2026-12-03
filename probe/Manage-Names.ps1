@@ -56,9 +56,27 @@ function AssertBuild {
   if(!(Test-Path -LiteralPath $p -PathType Leaf) -or (Digest $p) -ne $f.Value){throw ('Base runtime mismatch: '+$f.Name+'. No files changed.')}
  }
 }
+function PayloadSource([string]$name){
+ if($name -notin $names -and $name -ne 'sotm2.zh.prototype.cfg'){throw 'Unknown payload name.'}
+ $rel='payload/'+$name
+ if($manifest.PSObject.Properties.Name -contains 'payloadSources'){
+  if($manifest.payloadSources.PSObject.Properties.Name -notcontains $name){throw ('Missing payload source: '+$name)}
+  $rel=$manifest.payloadSources.$name
+  $shared='BasePlayer/payload/BepInEx/plugins/SotM2ChinesePrototype/'+$name
+  if($name -eq 'surface-probe.json'){$shared='BasePlayer/payload/BepInEx/plugins/SotM2ChinesePrototype/display-rules.json'}
+  if($name -eq 'sotm2.zh.prototype.cfg'){$shared='BasePlayer/payload/BepInEx/config/sotm2.zh.prototype.cfg'}
+  if($rel -cne ('payload/'+$name) -and $rel -cne $shared){throw ('Invalid payload source: '+$name)}
+ }
+ return (SafePath $PSScriptRoot $rel)
+}
 function AssertPayload {
- foreach($n in $names){if((Digest (SafePath $PSScriptRoot ('payload/'+$n))) -ne $manifest.pluginFiles.$n){throw ('Package hash mismatch: '+$n)}}
- if((Digest (SafePath $PSScriptRoot 'payload/sotm2.zh.prototype.cfg')) -ne $manifest.configSha256){throw 'Package config mismatch.'}
+ AssertNoLinks (Join-Path $PSScriptRoot 'payload')
+ if($manifest.PSObject.Properties.Name -contains 'payloadSources'){
+  if((@($manifest.payloadSources.PSObject.Properties.Name|Sort-Object) -join '|') -ne (@(@($names)+@('sotm2.zh.prototype.cfg')|Sort-Object) -join '|')){throw 'Unexpected payload source list.'}
+  AssertNoLinks (Join-Path $PSScriptRoot 'BasePlayer')
+ }
+ foreach($n in $names){if((Digest (PayloadSource $n)) -ne $manifest.pluginFiles.$n){throw ('Package hash mismatch: '+$n)}}
+ if((Digest (PayloadSource 'sotm2.zh.prototype.cfg')) -ne $manifest.configSha256){throw 'Package config mismatch.'}
 }
 function OwnDlls {
  $dir=SafePath $GamePath 'BepInEx/plugins'
@@ -182,9 +200,9 @@ try{
  $j.status='archived';WriteJson (Join-Path $archive 'transaction.json') $j
  $writingNew=$true
  New-Item -ItemType Directory -Path $plugin -Force | Out-Null
- foreach($n in $names){Copy-Item -LiteralPath (SafePath $PSScriptRoot ('payload/'+$n)) -Destination (SafePath $plugin $n) -Force}
+ foreach($n in $names){Copy-Item -LiteralPath (PayloadSource $n) -Destination (SafePath $plugin $n) -Force}
  New-Item -ItemType Directory -Path ([IO.Path]::GetDirectoryName((SafePath $GamePath $configRelative))) -Force | Out-Null
- Copy-Item -LiteralPath (SafePath $PSScriptRoot 'payload/sotm2.zh.prototype.cfg') -Destination (SafePath $GamePath $configRelative) -Force
+ Copy-Item -LiteralPath (PayloadSource 'sotm2.zh.prototype.cfg') -Destination (SafePath $GamePath $configRelative) -Force
  if($diagnosticLogging){EnableLogging $j}
  VerifyInstalled
  WriteJson $statePath @{product='SotM2ChinesePrototype';version=$manifest.version;archive=[IO.Path]::GetFileName($archive)}
