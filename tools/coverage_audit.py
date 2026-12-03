@@ -32,6 +32,8 @@ def identity(row):
         fields.append('bound-effect-tooltip')
     if row.get('nemesisTooltip'):
         fields.append('bound-nemesis-tooltip')
+    if row.get('boundFullBody'):
+        fields.append('bound-full-body')
     if row.get('deckNameTitle'):
         fields.append('bound-card-title')
     return digest(json.dumps(fields,
@@ -75,7 +77,7 @@ def intake(paths, existing=None):
             session['issues'].append('missing-installed-hashes')
         if f"PROTOTYPE_LOADED {session.get('pluginVersion', session['version'])} build={session['buildId']} mode=Chinese" not in log:
             session['issues'].append('loaded-version-or-mode-unverified')
-        errors = ['SURFACE_PROBE_STOPPED', 'UI_RENDER_FALLBACK', 'FONT_GLYPHS_MISSING', 'UPDATE_ERROR', 'INLINE_FONT_UNAVAILABLE', 'ENVIRONMENT_TITLE_INPUT_FALLBACK']
+        errors = ['SURFACE_PROBE_STOPPED', 'UI_RENDER_FALLBACK', 'FONT_GLYPHS_MISSING', 'UPDATE_ERROR', 'INLINE_FONT_UNAVAILABLE', 'ENVIRONMENT_TITLE_INPUT_FALLBACK', 'CARD_BUILDER_INPUT_FALLBACK']
         session['runtimeWarnings'] = [token for token in errors if token in log]
         session['issues'].extend(session['runtimeWarnings'])
         # Existing application logs are deduplicated by object/source, not full path.
@@ -115,6 +117,10 @@ def intake(paths, existing=None):
                 if type(raw['cardButtonCandidate']) is not bool or (raw['cardButtonCandidate'] and not raw['inCardView']):
                     raise ValueError('Invalid card button identity')
                 row['cardButtonCandidate'] = raw['cardButtonCandidate']
+            if 'boundFullBody' in raw:
+                if type(raw['boundFullBody']) is not bool or (raw['boundFullBody'] and (not raw['inCardView'] or raw['objectName'] != 'Body Label')):
+                    raise ValueError('Invalid bound full body identity')
+                row['boundFullBody'] = raw['boundFullBody']
             if 'deckNameTitle' in raw:
                 if type(raw['deckNameTitle']) is not bool or (raw['deckNameTitle'] and (not raw['inCardView'] or raw['objectName'] != 'Title Label')):
                     raise ValueError('Invalid bound card title identity')
@@ -191,7 +197,7 @@ def validate_nonhero_matrix(matrix, contracts, root=ROOT):
     return {'owners': len(owners), 'contracts': len(used), 'liveAccepted': False}
 
 def validate_contracts(contract, templates, root=ROOT):
-    required_files = {'runtime/Catalog.cs', 'tools/inventory.py', 'runtime/DynamicDisplayRules.cs', 'runtime/SurfaceProbeRules.cs',
+    required_files = {'runtime/CardBuilderNativeInput.cs', 'runtime/NativeTextDispatch.cs', 'runtime/CardTextInputRules.cs', 'runtime/Catalog.cs', 'tools/inventory.py', 'runtime/DynamicDisplayRules.cs', 'runtime/SurfaceProbeRules.cs',
                       'runtime/SurfaceProbe.cs', 'runtime/Plugin.cs', 'runtime/EnvironmentTitleFont.cs', 'runtime/VillainLogos.cs', 'runtime/VillainLogoRules.cs', 'runtime/VillainDeckBacks.cs', 'runtime/VillainDeckBackRules.cs', 'runtime/HeroArtwork.cs', 'runtime/HeroArtRules.cs', 'runtime/DisplayRules.cs', 'runtime/RenderedDisplayRules.cs',
                       'probe/dynamic-pilot.json'}
     if set(contract['reviewedFiles']) != required_files:

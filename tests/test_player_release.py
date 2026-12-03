@@ -87,6 +87,23 @@ class PlayerInstallerTests(unittest.TestCase):
         self.assertEqual((self.game/rel).read_bytes(),b'new interop');self.assertFalse((self.game/retired).exists())
         self.run_action('Rollback')
         self.assertEqual((self.game/rel).read_bytes(),b'old interop');self.assertEqual((self.game/retired).read_bytes(),b'old retired');self.assert_preserved()
+    def core_fixture(self, rel='BepInEx/core/BepInEx.Unity.IL2CPP.dll'):
+        self.put(self.game,rel,b'old reviewed core');self.put(self.kit/'payload',rel,b'new reviewed core')
+        self.manifest['dependencies'].append(rel);self.manifest['files'][rel]=sha(self.kit/'payload'/rel)
+        self.manifest['previousCore']={rel:sha(self.game/rel)};self.save_manifest();return rel
+    def test_reviewed_core_upgrade_and_rollback(self):
+        rel=self.core_fixture();self.run_action('Install');self.assertEqual((self.game/rel).read_bytes(),b'new reviewed core')
+        self.run_action('Rollback');self.assertEqual((self.game/rel).read_bytes(),b'old reviewed core');self.assert_preserved()
+    def test_unknown_core_version_rejected_before_changes(self):
+        rel=self.core_fixture();self.put(self.game,rel,b'unknown version');self.run_action('Install',False)
+        self.assertFalse((self.game/'SotM2ChinesePlayerBackups').exists());self.assert_preserved()
+    def test_other_core_not_migratable_even_with_manifest_pin(self):
+        self.core_fixture('BepInEx/core/Unreviewed.dll');self.run_action('Install',False)
+        self.assertFalse((self.game/'SotM2ChinesePlayerBackups').exists());self.assert_preserved()
+    def test_modified_core_blocks_rollback_without_partial_changes(self):
+        rel=self.core_fixture('BepInEx/core/Il2CppInterop.Runtime.dll');self.run_action('Install')
+        self.put(self.game,rel,b'user change');self.run_action('Rollback',False)
+        self.assertEqual((self.game/rel).read_bytes(),b'user change');self.assertTrue((self.game/(self.plugin+'SotM2ChinesePrototype.dll')).exists())
     def test_unknown_old_interop_refused(self):
         rel,retired=self.interop_fixture();self.put(self.game,rel,b'unknown');self.run_action('Install',False)
         self.assertEqual((self.game/retired).read_bytes(),b'old retired');self.assertFalse((self.game/'SotM2ChinesePlayerBackups').exists())

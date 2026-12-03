@@ -4,7 +4,7 @@
 
 ## 当前内容与适用范围
 
-当前版本为 **0.1.52**，适用于 **Windows x64、Steam Build 27076461**。
+当前版本为 **0.1.53**，适用于 **Windows x64、Steam Build 27076461**。
 
 - 界面、卡牌名称、规则正文与风味文字，以及已接入的动态提示和操作按钮。
 - 中文字体、卡牌标题与正文排版，保留图标、生命值及规则数字。
@@ -15,15 +15,15 @@ Collection 等尚未开放的内容不计入当前支持范围，后续游戏更
 
 汉化不改变卡牌规则、生命值、牌库计数或存档格式。已完成范围内仍可能存在漏译或排版问题，欢迎反馈。
 
-## 0.1.52 更新
+## 0.1.53 更新
 
-适配 Steam Build 27076461，修复部分未汉化文本，补充卡牌文字与动态提示的中文显示。完整更新说明见 [v0.1.52 发布页](https://github.com/fateash/SotM2-Chinese-Localization/releases/tag/v0.1.52)。
+适配 Steam Build 27076461，修复部分未汉化文本，补充卡牌文字与动态提示的中文显示。完整更新说明见 [v0.1.53 发布页](https://github.com/fateash/SotM2-Chinese-Localization/releases/tag/v0.1.53)。
 
 ## 下载与安装
 
-**0.1.52 已正式发布**：[下载完整汉化安装包](https://github.com/fateash/SotM2-Chinese-Localization/releases/download/v0.1.52/SotM2-Chinese-Player-0.1.52.zip)。完整说明与配套文件见 [0.1.52 发布页](https://github.com/fateash/SotM2-Chinese-Localization/releases/tag/v0.1.52)。GitHub 的 **Code → Download ZIP** 是项目源码，不能直接当作汉化补丁安装。
+**0.1.53 已正式发布**：[下载完整汉化安装包](https://github.com/fateash/SotM2-Chinese-Localization/releases/download/v0.1.53/SotM2-Chinese-Player-0.1.53.zip)。完整说明与配套文件见 [0.1.53 发布页](https://github.com/fateash/SotM2-Chinese-Localization/releases/tag/v0.1.53)。GitHub 的 **Code → Download ZIP** 是项目源码，不能直接当作汉化补丁安装。
 
-请下载 `SotM2-Chinese-Player-0.1.52.zip`，并按以下步骤操作：
+请下载 `SotM2-Chinese-Player-0.1.53.zip`，并按以下步骤操作：
 
 1. 确认游戏版本符合要求，完全退出游戏。
 2. 在 Steam 库中右键游戏，选择“管理 → 浏览本地文件”，复制游戏目录。
@@ -33,7 +33,7 @@ Collection 等尚未开放的内容不计入当前支持范围，后续游戏更
 
 安装包自带所需加载器、字体与固定运行依赖，无须预装 BepInEx，也无须在安装时联网下载依赖。它不包含游戏本体；请先通过 Steam 安装正版游戏。不要手动覆盖复制 `payload` 文件夹。
 
-`SotM2-Runtime-Sources-27076461.zip` 为运行依赖对应源码，供查阅及随包分发使用，无须安装。玩家包不含内部测试、文本采集或诊断入口。
+`SotM2-Runtime-Sources-27076461-0.1.53.zip` 为运行依赖对应源码，供查阅及随包分发使用，无须安装。玩家包不含内部测试、文本采集或诊断入口。
 
 ## 更新、卸载与回退
 
@@ -65,4 +65,4 @@ Collection 等尚未开放的内容不计入当前支持范围，后续游戏更
 
 随包第三方组件及其源码分别遵循各自许可证；上述项目声明不替代第三方许可，也不主张原作权利。
 
-本次版本已完成构建与离线检查，新游戏构建下的画面和交互仍待实机复验。更新会归档已知旧版互操作程序集；回退会恢复本次迁移前的文件，但不会回退 Steam 游戏本体。恢复旧汉化后仍需匹配其支持的旧游戏构建。未知或被修改的共享依赖不会被直接覆盖。
+本次修复已由用户实机确认手牌小图、放大卡牌正文和本轮查看的角色卡正反面中文显示。该确认不代表所有卡牌、布局和交互均已穷尽测试。更新会归档已知旧版互操作程序集及两项配套运行依赖；回退会恢复本次迁移前的文件，但不会回退 Steam 游戏本体。恢复旧汉化后仍需匹配其支持的旧游戏构建。未知或被修改的共享依赖不会被直接覆盖。

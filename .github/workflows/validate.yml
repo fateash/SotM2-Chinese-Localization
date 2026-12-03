@@ -16,6 +16,8 @@ jobs:
         run: python3 -m pip install -r requirements-art.txt
       - name: Test converter and snapshot guards
         run: python3 -m unittest discover -s tests -v
+      - name: Check build compatibility source pins
+        run: python3 tools/check_build_compatibility.py
       - name: Build candidate from translation snapshot
         run: python3 tools/inventory.py --input inventory-translations --out build --mode translated
       - uses: actions/setup-dotnet@v4

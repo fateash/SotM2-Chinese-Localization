@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "buildId": "27076461",
+  "platform": "Windows-x64",
+  "gameHashesSource": "release/runtime-lock.json",
+  "loaderGuard": {
+    "file": "BepInEx/core/BepInEx.Unity.IL2CPP.dll",
+    "type": "Doorstop.SotM2BuildGuard",
+    "method": "Allow"
+  },
+  "fieldHook": {
+    "file": "BepInEx/core/Il2CppInterop.Runtime.dll",
+    "type": "Il2CppInterop.Runtime.Injection.Hooks.Class_GetFieldDefaultValue_Hook",
+    "method": "FindTargetMethod",
+    "rva": "0x2637e0",
+    "prologue": "48895c24084889742410574881ec10010000"
+  },
+  "cardTextHook": {
+    "rva": "0x25c34e0",
+    "prologue": "48895c240848896c24104889742418574154415541564157",
+    "nativeArguments": ["pointer", "pointer", "int32", "int32", "pointer"],
+    "callingConvention": "Cdecl",
+    "ownerLookupIncludesInactive": true,
+    "source": "runtime/CardBuilderNativeInput.cs"
+  },
+  "releaseGates": ["package-integrity", "embedded-guard-execution", "native-entry-fingerprints", "windows-startup", "small-card-visible", "full-card-visible", "character-front-visible", "character-back-visible"],
+  "scope": "Live gates are representative observations, never exhaustive card or interaction coverage."
+}
