@@ -8,6 +8,7 @@ public sealed class RenderedDisplayRules {
  readonly Dictionary<string,(Regex Pattern,string[] Names)[]> parameterNames=new(StringComparer.Ordinal);
  readonly Dictionary<string,HashSet<string>> incapSources=new(StringComparer.Ordinal);
  readonly Dictionary<string,string> names=new(StringComparer.Ordinal);
+ readonly Dictionary<string,string> foldedNames=new(StringComparer.OrdinalIgnoreCase);
  readonly Dictionary<string,BodyRule[]> rules=new(StringComparer.Ordinal);
  readonly Dictionary<string,string> grantedHeroPowers=new(StringComparer.Ordinal);
  static readonly Regex Token=new(@"\{[^{}]+\}",RegexOptions.CultureInvariant);
@@ -139,6 +140,8 @@ public sealed class RenderedDisplayRules {
   foreach(var g in c.Display.Where(e=>e.ObjectName=="Title Label" && e.Mode=="exact").GroupBy(e=>e.Source,StringComparer.Ordinal))
    if(g.Select(e=>e.Target).Distinct(StringComparer.Ordinal).Count()==1)names[g.Key]=g.First().Target;
   foreach(var e in deckNames)names[e.Key]=e.Value;
+  foreach(var g in names.GroupBy(p=>p.Key,StringComparer.OrdinalIgnoreCase))
+   if(g.Select(p=>p.Value).Distinct(StringComparer.Ordinal).Count()==1)foldedNames[g.Key]=g.First().Value;
   namedDynamic=dynamicTemplates?.Count>0?new DynamicDisplayRules(dynamicTemplates,ResolveArgument):null;
   var tokens=new Dictionary<string,(string En,string Zh)>(StringComparer.Ordinal);
   var nameTokens=new HashSet<string>(StringComparer.Ordinal);
@@ -264,7 +267,11 @@ public sealed class RenderedDisplayRules {
   var prefix=Regex.Match(s,@"\A<b>(?<name>[^<>\r\n]+):</b> \z");
   return prefix.Success?"<b>"+Name(prefix.Groups["name"].Value)+":</b> ":Name(s);
  }
- string Name(string s)=>names.TryGetValue(s,out var t)?t:s;
+ string Name(string s){
+  if(names.TryGetValue(s,out var exact))return exact;
+  // Only a complete known name field. Ambiguous case-folded names stay unchanged.
+  return foldedNames.TryGetValue(s,out var folded)?folded:s;
+ }
  string? NemesisName(string s){
   string plain=Regex.Replace(s,@"\A<b>(.*)</b>\z","$1");
   var values=names.Where(p=>string.Equals(p.Key,plain,StringComparison.OrdinalIgnoreCase)).Select(p=>p.Value).Distinct().ToArray();

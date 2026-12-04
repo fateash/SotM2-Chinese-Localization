@@ -240,13 +240,19 @@
     "hint.order.play-draw": "选择打出或抽取卡牌的顺序。",
     "hint.choose.play-draw": "选择打出或抽取这张牌。",
     "hint.selection.ongoing": "选择视为场上持续牌最多的英雄",
-    "hint.selection.play-area": "选择哪个出牌区视为场上卡牌最多的出牌区",
-    "hint.hero.play-area.consequences": "点击其出牌区视为场上卡牌最多的英雄（将受到伤害并破坏卡牌）。",
+    "hint.selection.play-area": "选择哪个场地区域视为场上卡牌最多的场地区域",
+    "hint.hero.play-area.consequences": "点击其场地区域视为场上卡牌最多的英雄（将受到伤害并破坏卡牌）。",
     "hint.location.play-draw": "{0}点击一个区域，打出或抽取{1}。",
     "button.collect": "搜集",
     "button.salvage": "回收",
     "message.victory": "游戏结束：胜利！",
-    "message.defeat": "游戏结束：失败……"
+    "message.defeat": "游戏结束：失败……",
+    "hint.hero.collect": "点击一名英雄，让其搜集一张牌。",
+    "button.summon": "召唤",
+    "button.discover": "发现",
+    "button.bury": "埋藏",
+    "button.play": "打出",
+    "button.destroy": "破坏"
   },
   "DeckNames": {
     "Absolute Zero": "绝对零度",

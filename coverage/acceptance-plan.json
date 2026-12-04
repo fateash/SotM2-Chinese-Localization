@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "0.1.52",
+  "version": "0.1.54",
   "policy": "按功能与代表场景验收；所有离线组合仍必须通过，未知拼接与独立特殊结算另列。",
   "groups": [
     {
@@ -1818,6 +1818,29 @@
           }
         }
       ]
+    },
+    {
+      "id": "selection-actions-054",
+      "purpose": "动作按钮与动态名称补全",
+      "families": [
+        "selection-actions-0.1.54"
+      ],
+      "inventoryKeys": [],
+      "representativeCases": [
+        {
+          "family": "selection-actions-0.1.54",
+          "id": "054-0"
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "new-live-054",
+          "check": "本批四项截图与同类角色、区域和3/4/5人布局",
+          "passCriteria": "译文正确且按钮原动作不变；名称无英文残留；未知名称保留",
+          "status": "pending"
+        }
+      ],
+      "kind": "live-functional"
     }
   ],
   "closeout": {
