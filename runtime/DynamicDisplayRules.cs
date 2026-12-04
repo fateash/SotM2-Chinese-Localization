@@ -21,7 +21,7 @@ public sealed class DynamicDisplayRules {
   ["hint.selection.play-area"]=(0,""),
   ["hint.hero.play-area.consequences"]=(0,""),
   ["hint.location.play-draw"]=(2,""),
-  ["button.collect"]=(0,""),
+  ["button.collect"]=(0,""),["button.summon"]=(0,""),["button.discover"]=(0,""),["button.bury"]=(0,""),["button.play"]=(0,""),["button.destroy"]=(0,""),
   ["button.salvage"]=(0,""),
   ["message.victory"]=(0,""),
   ["message.defeat"]=(0,""),
@@ -68,7 +68,7 @@ public sealed class DynamicDisplayRules {
   ["hint.attack.required.triple"]=(9,"<nobr></nobr><nobr></nobr><nobr></nobr>"),
   ["hint.attack.dual"]=(5,"<nobr></nobr><nobr></nobr>"),
   ["button.most"]=(0,""),["button.play.golem"]=(0,""),
-  ["hint.hero.most.play"]=(0,""),["hint.trash.under"]=(0,""),["hint.hero.salvage"]=(0,""),["hint.trash.salvage"]=(0,""),
+  ["hint.hero.most.play"]=(0,""),["hint.trash.under"]=(0,""),["hint.hero.salvage"]=(0,""),["hint.hero.collect"]=(0,""),["hint.trash.salvage"]=(0,""),
   ["hint.trash.owner.discard"]=(3,""),["hint.destroy.play.under.exact"]=(3,""),
   ["button.replace"]=(0,""),["button.skip.draw.action"]=(0,""),["button.skip.power.action"]=(0,""),
   ["button.discover.item"]=(0,""),["button.discover.golem"]=(0,""),
@@ -250,6 +250,23 @@ public sealed class DynamicDisplayRules {
  static readonly Regex DeckSelection=Rx(@"\A(?:"+HeroPanel+@"(?:Deck and Trash/Active Deck View|Inactive Deck View)|"+NonHeroPanel+@"Active Deck View)/Selection Button/Selection Button Label\z");
  static readonly Regex TrashSelection=Rx(@"\A(?:"+HeroPanel+@"(?:Deck and Trash/Active Trash View|Bottom Area Panel/Inactive Trash View)|"+NonHeroPanel+@"Active Trash View)/Selection Button/Selection Button Label\z");
  static readonly Regex HandSelection=Rx(@"\ACanvas/Main Panel/(?:(?:"+Heroes+@")/Inner Panel/Foreground Elements/Hand|(?:"+InactiveHeroLayoutPattern+@")/(?:"+Heroes+@")/Inner Panel/Foreground Elements/Bottom Area Panel/Inactive Hand View)/Selection Button/Selection Button Label\z");
+ static readonly Regex PlayAreaSelection=Rx(@"\A(?:"+HeroPanel+@"Play Area|"+NonHeroPanel+@"Play Area Background/Play Area)/Selection Button/Selection Button Label\z");
+ static readonly Dictionary<string,string> SelectionActions=new(StringComparer.OrdinalIgnoreCase){
+  ["Draw"]="button.draw",["Play"]="button.play",["Salvage"]="button.salvage",["Collect"]="button.collect",
+  ["Summon"]="button.summon",["Discover"]="button.discover",["Discard"]="button.discard",
+  ["Destroy"]="button.destroy",["Reveal"]="button.reveal",["Bury"]="button.bury",["Replace"]="button.replace"
+ };
+ string? SelectionAction(string path,string source){
+  if(source.Length>64)return null;
+  string word=source.Trim();
+  if(!SelectionActions.TryGetValue(word,out var key))return null;
+  string actions=HeroSelection.IsMatch(path)?"Draw|Play|Salvage|Collect|Summon|Discover|Discard|Destroy|Reveal|Bury":
+   HandSelection.IsMatch(path)?"Draw":
+   DeckSelection.IsMatch(path)?"Collect|Summon|Discover|Reveal|Draw|Replace":
+   TrashSelection.IsMatch(path)?"Salvage|Summon|Discard":
+   PlayAreaSelection.IsMatch(path)?"Play|Destroy":"";
+  return actions.Split('|').Contains(word,StringComparer.OrdinalIgnoreCase)?Format(key):null;
+ }
  static readonly Dictionary<string,string> CommonButtons=new(StringComparer.Ordinal){["Play Construct"]="button.play.construct",["Discover Construct"]="button.discover.construct",["Cannot Deal Damage"]="button.common.1",["Deal Damage"]="button.common.2",["Deal Hero Targets Damage"]="button.common.3",["Deal cold damage"]="button.common.4",["Deal fire damage"]="button.common.5",["Destroy a Card"]="button.common.6",["Destroy this Card"]="button.common.7",["Double Damage"]="button.common.8",["Draw & Use Power"]="button.common.9",["Draw 2 Cards"]="button.common.10",["Draw Card"]="button.common.11",["Draw or Discard"]="button.common.12",["Play Card"]="button.common.13",["Play a Card"]="button.common.14",["Put Card Under Ordnance"]="button.common.15",["Put a Card"]="button.common.16",["Replace or Discard"]="button.common.17",["Salvage Item"]="button.common.18",["Salvage Ongoing"]="button.common.19",["Skip to Draw"]="button.common.20",["Skip to Power"]="button.common.21",["Use Power"]="button.common.22",["Use a Power"]="button.common.23"};
  static readonly Dictionary<string,string> SelectionTitles=new(StringComparer.Ordinal){["Select Damage Source to Deal Damage"]="hint.selection.1",["Select Hero to Discover"]="hint.selection.2",["Select Hero to destroy cards"]="hint.selection.3",["Select Hero to discard cards"]="hint.selection.4",["Select Hero to salvage cards"]="hint.selection.5",["Select Hero to take a phase now"]="hint.selection.6",["Select Location to play card to"]="hint.selection.7",["Select Location to play from"]="hint.selection.8",["Select Location to put a card from into the deck"]="hint.selection.9",["Select Location to put a card from on top of the deck"]="hint.selection.10",["Select Location to reveal from"]="hint.selection.11",["Select Location to shuffle its cards into the deck"]="hint.selection.12",["Select Redirection Target"]="hint.selection.13",["Select location to Summon from (decks will be shuffled)"]="hint.selection.14",["Select location to send destroyed card"]="hint.selection.15",["Select someone to put a card back in their deck"]="hint.selection.16",["Select someone to put a card back on top of their deck"]="hint.selection.17",["Select where it the card should be drawn or discarded."]="hint.selection.18",["Select where the card should go."]="hint.selection.19",["Select whether or not to draw a card."]="hint.selection.20",["Select which Hero is considered to have the most cards in hand"]="hint.selection.21",["Select which deck to draw from..."]="hint.selection.22",["Select which of these targets is considered to have the Lowest HP"]="hint.selection.23",["Select who is considered to have the most cards in play"]="hint.selection.24"};
  static readonly Regex EffectAmount=Rx(@"\A(?<before>Regain |Deal 1 Target |Deal Self |Deal )(?<n>[0-9]{1,6})(?<after> HP| Damage| damage| Targets 3 Damage)\z");
@@ -389,7 +406,8 @@ public sealed class DynamicDisplayRules {
     {Action:"Select",NumberKind:"card-count"}=>Format("finish.select",parts.Number),_=>null};
   }
   if(path==ContinuePath)return source switch {"Skip"=>Format("button.skip"),"Skip Play"=>Format("button.skip.play.action"),"Skip Draw"=>Format("button.skip.draw.action"),"Skip Draw Phase"=>Format("button.skip.draw.phase"),"Skip Power"=>Format("button.skip.power.action"),"Skip Incapacitated Phase"=>Format("button.skip.incapacitated"),"Skip Play Phase"=>Format("button.skip.play"),"Skip Power Phase"=>Format("button.skip.power"),_=>null};
-  if(path==DrawPath && source=="Draw")return Format("button.draw");
+  var selectionAction=SelectionAction(path,source);
+  if(selectionAction!=null)return selectionAction;
   if(source=="Put Here" && HandSelection.IsMatch(path))return Format("button.put.here");
   if(TrashSelection.IsMatch(path))return source switch {"Salvage"=>Format("button.salvage"),"Discard"=>Format("button.discard"),"Trash"=>Format("button.location.trash"),"Reshuffle"=>Format("button.trash.reshuffle"),_=>null};
   if(HeroSelection.IsMatch(path))return source switch {"Draw"=>Format("button.draw"),"Discard"=>Format("button.discard"),"Play a Card"=>Format("button.play.card"),"Use a Power"=>Format("button.use.power"),"Put a Card"=>Format("button.put.card"),"Destroy a Card"=>Format("button.destroy.card"),"Has the Fewest"=>Format("button.fewest"),"Has the Most"=>Format("button.most"),"Take Play Phase"=>Format("button.take.play"),"Take Power Phase"=>Format("button.take.power"),_=>null};
@@ -455,6 +473,7 @@ public sealed class DynamicDisplayRules {
    "Click the hero who is considered to have the most cards in play (will take damage and destroy cards)."=>"hint.hero.most.play.consequences",
    "Click a card in the trash to put it under a card."=>"hint.trash.under",
    "Click a hero to salvage a card."=>"hint.hero.salvage",
+   "Click a hero to collect a card."=>"hint.hero.collect",
    "Click a card in the trash to salvage it."=>"hint.trash.salvage",
    "Click a hero to draw a card."=>"hint.hero.draw",
    "Click a hero to discard a card."=>"hint.hero.discard",

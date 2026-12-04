@@ -492,7 +492,7 @@ class SemanticAcceptanceTests(unittest.TestCase):
         self.assertNotEqual(audit.identity({**row, 'buttonLabel': True}), old)
 
     def test_inventory_reconciliation_does_not_approve_fragment_or_live_state(self):
-        result = audit.reconcile_inventory([{'key':'a','original':'Play Here'},{'key':'b','original':'Play'}], self.contracts)
+        result = audit.reconcile_inventory([{'key':'a','original':'Play Here'},{'key':'b','original':'Play Her'}], self.contracts)
         self.assertTrue(result['a']['currentWholeSourceCases'])
         self.assertEqual(result['b']['currentWholeSourceCases'], [])
         self.assertNotIn('liveAccepted', result['a'])

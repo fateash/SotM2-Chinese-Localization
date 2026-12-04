@@ -8,7 +8,7 @@ import zipfile
 from check_build_compatibility import check as check_compatibility
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = '0.1.53'
+VERSION = '0.1.54'
 INSTALLER_REVISION = 4
 PLUGIN = 'BepInEx/plugins/SotM2ChinesePrototype/'
 PROJECT = ('SotM2ChinesePrototype.dll', 'sample-texts.json', 'display-rules.json',

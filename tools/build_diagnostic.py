@@ -7,8 +7,8 @@ import shutil
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = '0.1.53-diag.2'
-PLAYER_VERSION = '0.1.53'
+VERSION = '0.1.54-diag.1'
+PLAYER_VERSION = '0.1.54'
 PLUGIN = 'BepInEx/plugins/SotM2ChinesePrototype/'
 
 def sha(data):
@@ -16,11 +16,11 @@ def sha(data):
 
 def build(player_zip, dll, catalog, out, commit, expected_player_sha256):
     if sha(player_zip.read_bytes()) != expected_player_sha256:
-        raise ValueError('Expected the exact verified 0.1.53 player ZIP')
+        raise ValueError('Expected the exact verified 0.1.54 player ZIP')
     binary = dll.read_bytes()
     if b'internal-diagnostics' not in binary or b'player-no-diagnostics' in binary:
         raise ValueError('An independently built diagnostic DLL is required')
-    for marker in ('SURFACE_PROBE ', 'SURFACE_PROBE_ENABLED', 'PROTOTYPE_LOADED 0.1.53'):
+    for marker in ('SURFACE_PROBE ', 'SURFACE_PROBE_ENABLED', 'PROTOTYPE_LOADED 0.1.54'):
         if marker.encode('utf-16le') not in binary:
             raise ValueError('Diagnostic marker missing: ' + marker)
     package = out / ('SotM2-Chinese-Diagnostic-' + VERSION)
@@ -51,7 +51,7 @@ def build(player_zip, dll, catalog, out, commit, expected_player_sha256):
         (payload / 'sotm2.zh.prototype.cfg').write_bytes(z.read(prefix + 'payload/BepInEx/config/sotm2.zh.prototype.cfg'))
     for name in ('Manage-Names.ps1', 'Diagnostic-Logging.ps1'):
         shutil.copy2(ROOT / 'probe' / name, package / ('Manage.ps1' if name == 'Manage-Names.ps1' else name))
-    shutil.copy2(ROOT / 'docs/DIAGNOSTIC-0.1.53.md', package / '使用说明.md')
+    shutil.copy2(ROOT / 'docs/DIAGNOSTIC-0.1.54.md', package / '使用说明.md')
     names = sorted(p.name for p in payload.iterdir() if p.suffix != '.cfg')
     required = ('BepInEx/core/BepInEx.Unity.IL2CPP.dll', 'BepInEx/core/Il2CppInterop.Runtime.dll',
                 'BepInEx/interop/Sentinels2.dll', 'BepInEx/interop/Sentinels2Engine.dll', 'BepInEx/interop/Unity.TextMeshPro.dll')
