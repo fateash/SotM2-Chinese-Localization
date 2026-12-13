@@ -67,7 +67,7 @@ internal static class NativeTextProbe {
             if (entries.Length != 23 || entries.Select(e => e.GetProperty("rva").GetInt32()).Distinct().Count() != entries.Length)
                 throw new InvalidDataException("Unexpected native entry set");
             enabled = true;
-            Write("setup", new { status = "build-verified", version = "0.1.54-diag.3", build = "27076461", expected = entries.Length });
+            Write("setup", new { status = "build-verified", version = "0.1.54-diag.4", build = "27076461", expected = entries.Length });
             foreach (var entry in entries) {
                 var name = entry.GetProperty("name").GetString()!;
                 var family = entry.GetProperty("family").GetString()!;
@@ -116,7 +116,7 @@ internal static class NativeTextProbe {
                     using var scope = new Scope(name);
                     var result = hook.Original(card, controller, text, resolve, color, ignore, accents, white, method);
                     try {
-                        if (Sample(name, 8192)) {
+                        if (Sample(name, 16384)) {
                             string? template = Read(text), output = Read(result);
                             Write(family, new { name, scope.call, scope.outer, card = Token(card), gameText = Token(controller),
                                 template = Clip(template), result = Clip(output), resolveH = resolve != 0, ignoreH = ignore != 0,
@@ -207,7 +207,7 @@ internal static class NativeTextProbe {
     private static void Effect(string name, Scope scope, nint self, nint card, bool? deals = null, int? amount = null,
                                int? damageType = null, int? deckType = null) {
         try {
-            if (!Sample(name, 512)) return;
+            if (!Sample(name, 1536)) return;
             var label = Il2CppObjectPool.Get<EffectView>(self)?.TooltipLabel;
             string text = "";
             var status = label == null ? "unbound" :
@@ -311,7 +311,7 @@ internal static class NativeTextProbe {
             var active = label.gameObject.activeInHierarchy;
             bool temporary = channel == "result-label" && path == "Canvas/Temporary Full Card Panel/Description Label";
             if (temporary && RepeatDescription(label.Pointer, source, applied, outcome, active)) return;
-            if (!Sample(temporary ? "temporary-description" : channel, channel == "body-label" ? 4096 : 2048)) return;
+            if (!Sample(temporary ? "temporary-description" : channel, channel == "body-label" ? 8192 : 2048)) return;
             var card = view?.Card;
             Write(channel, new { path, card = Token(card?.Pointer ?? IntPtr.Zero), cardId = card?.Card?.CardDefinition?.Identifier,
                 label = Token(label.Pointer), active, route = builderOwner == null ? "pre-render" : "builder",

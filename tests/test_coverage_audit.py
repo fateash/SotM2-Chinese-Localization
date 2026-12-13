@@ -30,6 +30,22 @@ class CoverageAuditTests(unittest.TestCase):
                 self.assertEqual(session['pluginVersion'], '0.1.46')
                 self.assertEqual('loaded-version-or-mode-unverified' in session['issues'], expected_issue)
 
+    def test_label_budgets_preserve_old_limits(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / 'evidence.zip'
+            for version, label, count, limited in [('3','Body Label',200,True),('4','Body Label',200,False),
+                    ('4','Flavor Text Label',511,False),('4','Flavor Text Label',512,True),('4','Hint Label',200,True)]:
+                manifest = dict(version='0.1.54-diag.'+version, pluginVersion='0.1.54', buildId='27076461',
+                                sourceCommit='fixture',dllSha256='dll',probeSha256='probe')
+                row = dict(objectName=label,path='Fixture/'+label,cardId='',inCardView=False,
+                           inputSource='TextString',truncated=False,markerCandidate=False)
+                with zipfile.ZipFile(path,'w') as z:
+                    z.writestr('manifest.json',json.dumps(manifest))
+                    z.writestr('installed-hashes.json',json.dumps({'SotM2ChinesePrototype.dll':'dll','surface-probe.json':'probe'}))
+                    z.writestr('LogOutput.log','PROTOTYPE_LOADED 0.1.54 build=27076461 mode=Chinese\n'+
+                               ''.join('SURFACE_PROBE '+json.dumps(dict(row,source=str(i)))+'\n' for i in range(count)))
+                self.assertEqual(audit.intake([path])['sessions'][0]['captureLimitReached'],limited)
+
     def test_nemesis_component_evidence_is_optional_and_not_inferred(self):
         with tempfile.TemporaryDirectory() as d:
             path=Path(d)/'fixture.log'

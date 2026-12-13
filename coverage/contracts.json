@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "reviewedFiles": {
-    "runtime/DynamicDisplayRules.cs": "d8fe26cd4aa2d2c46c6a075c5f7e9a1586a9b19700b6e78ea1bad5adf1e6f882",
+    "runtime/DynamicDisplayRules.cs": "8e5569082304fe9d170cc9d1b28a4628ff5f7087764366f1e4634ea59f161115",
     "runtime/SurfaceProbeRules.cs": "bb83824602daaf41c2fabe0cae03faf8505f5b757409be27f18be5cd5754234d",
-    "runtime/SurfaceProbe.cs": "3c99846bc95ae2bbb3f5770c9e996720ce06e3bd638563c965ffc81c1de1d08e",
+    "runtime/SurfaceProbe.cs": "4d7c17f1bc2ad35ad39446121b19ce66b3601bf1e7fcd699d581ad8fb1536a38",
     "runtime/Plugin.cs": "6105605049e21a511f625b1300896e998d6fd385b31e7f2e69bdfb97b498b745",
     "runtime/DisplayRules.cs": "a2d9ce20b06781608cdd07b35eb364c7ea930f0d5934a7e8a124655d253ca6a4",
-    "probe/dynamic-pilot.json": "1f8807875587c6f50863b49a88a4c33d3eeba83a99682b69688c5a6c9e2dcfb4",
+    "probe/dynamic-pilot.json": "8027a17d7f5758045bd34a9b7c930f81e432e557d80f142ffede26fdf03b8c97",
     "runtime/RenderedDisplayRules.cs": "758865009a44fe358f0735f38eaf699a3d1c4f835bf41ebe3e65d5824e8346e3",
     "runtime/EnvironmentTitleFont.cs": "6a83ff32aba9e014a85fa58f243e6872570fb907ec0132828e173da48fe78796",
     "runtime/VillainLogoRules.cs": "a60a35f1dc9ad9d6a77218c0a12b1e5433a3c6ace8377744a70fd4c0f6fb5dee",
@@ -138,7 +138,8 @@
         "hint.hero.discard.hand",
         "hint.attack.remaining.upto",
         "hint.attack.remaining.upto.dual",
-        "hint.attack.remaining.upto.triple"
+        "hint.attack.remaining.upto.triple",
+        "hint.summon.trash"
       ],
       "contexts": [
         {
@@ -8334,6 +8335,151 @@
             "cardId": "",
             "inCardView": false,
             "source": "<b>Throwing Knives:</b> Click up to 2 more targets to deal them <nobr>1 projectile</nobr> damage.",
+            "expected": null
+          }
+        },
+        {
+          "id": "summon-zone-named",
+          "status": "offline-covered",
+          "view": "observed-control",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "完整召唤提示按牌区区分。只匹配提示栏完整指令，实机显示另行确认。",
+          "case": {
+            "objectName": "Hint Label",
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "cardId": "",
+            "source": "<b>Instrumental Conjuration:</b> Click a card in the trash to summon it.",
+            "inCardView": false,
+            "expected": "<b>乐器召唤:</b> 点击弃牌堆中的一张牌以将其召唤。",
+            "observationId": "9bbb96208776d731bd91b133"
+          }
+        },
+        {
+          "id": "summon-zone-unnamed",
+          "status": "offline-covered",
+          "view": "synthetic",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "完整召唤提示按牌区区分。只匹配提示栏完整指令，实机显示另行确认。",
+          "case": {
+            "objectName": "Hint Label",
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "cardId": "",
+            "source": "Click a card in the trash to summon it.",
+            "inCardView": false,
+            "expected": "点击弃牌堆中的一张牌以将其召唤。"
+          }
+        },
+        {
+          "id": "summon-zone-other-card",
+          "status": "offline-covered",
+          "view": "synthetic",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "完整召唤提示按牌区区分。只匹配提示栏完整指令，实机显示另行确认。",
+          "case": {
+            "objectName": "Hint Label",
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "cardId": "",
+            "source": "<b>By Flame Reformed!:</b> Click a card in the trash to summon it.",
+            "inCardView": false,
+            "expected": "<b>烈火重铸！:</b> 点击弃牌堆中的一张牌以将其召唤。"
+          }
+        },
+        {
+          "id": "summon-zone-deck",
+          "status": "offline-covered",
+          "view": "synthetic",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "完整召唤提示按牌区区分。只匹配提示栏完整指令，实机显示另行确认。",
+          "case": {
+            "objectName": "Hint Label",
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "cardId": "",
+            "source": "<b>Instrumental Conjuration:</b> Click a card in the deck to summon it.",
+            "inCardView": false,
+            "expected": "<b>乐器召唤:</b> 点击牌库中的一张牌以将其召唤。"
+          }
+        },
+        {
+          "id": "summon-zone-either",
+          "status": "offline-covered",
+          "view": "synthetic",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "完整召唤提示按牌区区分。只匹配提示栏完整指令，实机显示另行确认。",
+          "case": {
+            "objectName": "Hint Label",
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "cardId": "",
+            "source": "<b>Instrumental Conjuration:</b> Click a card in the deck or in the trash to summon it.",
+            "inCardView": false,
+            "expected": "<b>乐器召唤:</b> 点击牌库或弃牌堆中的一张牌以将其召唤。"
+          }
+        },
+        {
+          "id": "summon-zone-unrelated",
+          "status": "excluded",
+          "view": "synthetic",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "完整召唤提示按牌区区分。只匹配提示栏完整指令，实机显示另行确认。",
+          "case": {
+            "objectName": "Hint Label",
+            "path": "Other/Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "cardId": "",
+            "source": "<b>Instrumental Conjuration:</b> Click a card in the trash to summon it.",
+            "inCardView": false,
+            "expected": null
+          }
+        },
+        {
+          "id": "summon-zone-extended",
+          "status": "excluded",
+          "view": "synthetic",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "完整召唤提示按牌区区分。只匹配提示栏完整指令，实机显示另行确认。",
+          "case": {
+            "objectName": "Hint Label",
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "cardId": "",
+            "source": "<b>Instrumental Conjuration:</b> Click a card in the trash to summon it. Then draw.",
+            "inCardView": false,
+            "expected": null
+          }
+        },
+        {
+          "id": "summon-zone-negated",
+          "status": "excluded",
+          "view": "synthetic",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "完整召唤提示按牌区区分。只匹配提示栏完整指令，实机显示另行确认。",
+          "case": {
+            "objectName": "Hint Label",
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "cardId": "",
+            "source": "Click a card in the trash not to summon it.",
+            "inCardView": false,
+            "expected": null
+          }
+        },
+        {
+          "id": "summon-zone-unknown",
+          "status": "excluded",
+          "view": "synthetic",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "完整召唤提示按牌区区分。只匹配提示栏完整指令，实机显示另行确认。",
+          "case": {
+            "objectName": "Hint Label",
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "cardId": "",
+            "source": "Click a card in the vault to summon it.",
+            "inCardView": false,
             "expected": null
           }
         }

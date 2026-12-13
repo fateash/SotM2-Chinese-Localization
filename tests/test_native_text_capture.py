@@ -45,7 +45,7 @@ class NativeTextTests(unittest.TestCase):
         def produce(kind, result, **args):
             return add(kind, name=kind, result=result, **dict(dict(call=len(events)+1, outer=0, truncated=False), **args))
 
-        add('setup', version='0.1.54-diag.3', build='27076461')
+        add('setup', version='0.1.54-diag.4', build='27076461')
         for kind in ('hint','body','effect','damage','friendly'):
             add('hook', name=kind, family=kind, status='installed')
         produce('hint', 'Choose one.')
@@ -80,6 +80,23 @@ class NativeTextTests(unittest.TestCase):
         produce('body','X <b>(0)</b>.',card=7)
         add('coalesced', skipped=1)
         label('body-label',power,card=7)
+        leftname='UsePowerActivationView.GetHintText'
+        rightname='PhaseTriggerActivationView.GetHintText'
+        left='Click a power to use it.'
+        right='Click a card to activate its <nobr><sprite name="PowerPhase"> <b>POWER PHASE</b></nobr> effect.'
+        for name in (leftname,rightname):
+            add('hook',name=name,family='hint',status='installed')
+        l=add('hint',name=leftname,result=left,call=600,outer=0,truncated=False)
+        label('hint-label',left+' '+right)
+        r=add('hint',name=rightname,result=right,call=601,outer=0,truncated=False)
+        compound=label('hint-label',left+' '+right)
+        label('hint-label',left+' '+right+' extra')
+        label('hint-label',left+' '+right,ms=201)
+        h='<style=AbilityHeading><sprite name="Perform"> PERFORM</style>\r\n'
+        c=produce('body','Apply.',card=9)
+        struck=label('body-label','<s>'+h+'Apply.\r\n</s>',card=9)
+        produce('body','Apply.',card=9)
+        label('body-label','<s>'+h+'Apply.\r\n',card=9)
         with tempfile.TemporaryDirectory() as tmp:
             p = Path(tmp)
             (p/'log').write_text(''.join('NATIVE_TEXT ' + json.dumps(e) + '\n' for e in events))
@@ -91,7 +108,10 @@ class NativeTextTests(unittest.TestCase):
             report = json.loads((p/'report').read_text())
         rows = {r['displaySeq']: r for r in report['displayLinks']}
         self.assertEqual(report['damagedOrMissingRecords'], 0)
-        self.assertEqual(report['adjacentBodyCandidates'], [dict(displaySeq=combined,producerSeqs=[a,b],elapsedMs=0)])
+        self.assertEqual(report['adjacentBodyCandidates'], [
+            dict(displaySeq=combined,producerSeqs=[a,b],elapsedMs=0),
+            dict(displaySeq=struck,producerSeqs=[c],elapsedMs=0)])
+        self.assertEqual(report['combinedHintCandidates'], [dict(displaySeq=compound,powerSeqs=[l],phaseSeqs=[r])])
         self.assertEqual(report['nestedCalls'], [dict(parentSeq=friendly, childSeq=damage)])
         self.assertEqual(rows[exact]['links'][0]['relation'], 'named-hint')
         self.assertEqual(rows[repeated]['status'], 'ambiguous')

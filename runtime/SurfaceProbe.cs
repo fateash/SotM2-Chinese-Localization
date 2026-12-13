@@ -237,7 +237,8 @@ internal sealed class SurfaceProbe {
     string clipped=source.Length>3072?source.Substring(0,3072):source;
     string key=path+"\0"+clipped;
     counts.TryGetValue(name,out var n);
-    if(seen.Count<1200 && n<200 && seen.Add(key)){
+    int perLabel = name is "Body Label" or "Flavor Text Label" ? 512 : 200;
+    if(seen.Count<2000 && n<perLabel && seen.Add(key)){
      counts[name]=n+1;
      Plugin.Instance.Log.LogInfo("SURFACE_PROBE "+JsonSerializer.Serialize(new{
       objectName=name,path,cardId=card,inCardView=inCard,cardButtonCandidate=cardButton,deckNameTitle,effectTooltip,nemesisTooltip,buttonLabel,environmentDeckTitle,source=clipped,truncated=source.Length>3072,

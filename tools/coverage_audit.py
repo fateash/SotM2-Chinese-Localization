@@ -144,7 +144,11 @@ def intake(paths, existing=None):
         if not n:
             raise ValueError('No surface observations')
         session['observations'] = n
-        session['captureLimitReached'] = n >= 1200 or any(v >= 200 for v in counts.values())
+        # Older evidence must retain its original caps. New budgets only affect the two high-volume labels.
+        expanded = session['version'] == '0.1.54-diag.4' and session['buildId'] == '27076461'
+        session['captureLimitReached'] = n >= (2000 if expanded else 1200) or any(
+            v >= (512 if expanded and key in ('Body Label', 'Flavor Text Label') else 200)
+            for key, v in counts.items())
         if session['captureLimitReached']:
             session['issues'].append('bounded-capture-limit-reached')
         # Even below the limit, excluded controls and unvisited scenes are unknown.
