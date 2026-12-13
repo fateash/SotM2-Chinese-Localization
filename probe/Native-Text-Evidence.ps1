@@ -9,6 +9,7 @@ function Test-BodySequence($batch, $display) {
  $end = '<voffset=-0.3em><space=-1em><sprite name="EndPhase"><space=.5em><style=EndPhase>END PHASE</style></voffset>'
  $power = '<voffset=-0.3em><space=-1em><sprite name="PowerPhase"><space=.5em><style=PowerPhase>POWER PHASE</style></voffset>'
  $play = '<voffset=-0.3em><space=-1em><sprite name="PlayPhase"><space=.5em><style=PlayPhase>PLAY PHASE</style></voffset>'
+ $draw = '<voffset=-0.3em><space=-1em><sprite name="DrawPhase"><space=.5em><style=DrawPhase>DRAW PHASE</style></voffset>'
  $perform = '<style=AbilityHeading><sprite name="Perform"> PERFORM</style>'
  $accompany = '<style=AbilityHeading><sprite name="Accompany"> ACCOMPANY</style>'
  $reaction = '<style=ReactionHeading>REACTION: </style><style=ReactionBody>'
@@ -26,7 +27,7 @@ function Test-BodySequence($batch, $display) {
    $text = $text.Substring($Matches[0].Length)
    if (!$text.StartsWith($prefix,$ordinal)) { return $false }
   }
-  foreach ($heading in @($start,$end,$power,$play,$perform,$accompany)) {
+  foreach ($heading in @($start,$end,$power,$play,$draw,$perform,$accompany)) {
    if ($text.StartsWith($heading + "`r`n",$ordinal)) { $text = $text.Substring($heading.Length + 2); break }
   }
   $part = [string]$item.data.result + "`r`n"
@@ -78,7 +79,7 @@ function Export-NativeTextEvidence([string]$logPath, [string]$outPath) {
    $methods = @{}; $counts = @{}; $calls = @{}; $latestEffect = @{}; $lastSeq = 0
    $batch.Clear(); $ordered.Clear(); $combined.Clear()
    $version = $d.version
-   if ($d.version -cnotin '0.1.54-diag.2','0.1.54-diag.3','0.1.54-diag.4','0.1.54-diag.5' -or $d.build -cne '27076461') { $session = ''; continue }
+   if ($d.version -cnotin '0.1.54-diag.2','0.1.54-diag.3','0.1.54-diag.4','0.1.54-diag.5','0.1.55-diag.1' -or $d.build -cne '27076461') { $session = ''; continue }
   }
   if (!$session -and $kind -eq 'error') { $signals.Add($e); continue }
   if (!$session -or $sid -cne $session -or $seq -le $lastSeq) { $invalid++; continue }

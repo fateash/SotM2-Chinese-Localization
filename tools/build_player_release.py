@@ -8,7 +8,7 @@ import zipfile
 from check_build_compatibility import check as check_compatibility
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = '0.1.54'
+VERSION = '0.1.55'
 INSTALLER_REVISION = 4
 PLUGIN = 'BepInEx/plugins/SotM2ChinesePrototype/'
 PROJECT = ('SotM2ChinesePrototype.dll', 'sample-texts.json', 'display-rules.json',
@@ -22,7 +22,9 @@ def player_dll(path):
     data = path.read_bytes()
     if b'player-no-diagnostics' not in data or b'internal-diagnostics' in data:
         raise ValueError('PlayerRelease=true build required')
-    for marker in ('SURFACE_PROBE ', 'ENV_TITLE_ARGUMENT_DIAGNOSTIC ', 'ENV_TITLE_SNAPSHOT_DIAGNOSTIC ',
+    if b'NativeTextProbe' in data or b'native-text-27076461.json' in data:
+        raise ValueError('Native text diagnostics in player assembly')
+    for marker in ('NATIVE_TEXT ', 'SURFACE_PROBE_ENABLED', 'SURFACE_PROBE ', 'ENV_TITLE_ARGUMENT_DIAGNOSTIC ', 'ENV_TITLE_SNAPSHOT_DIAGNOSTIC ',
                    'ENV_BACK_SNAPSHOT_DIAGNOSTIC ', 'CARD_TRANSLATED ', 'TITLE_INPUT_PROBE ',
                    'CARD_BUILDER_NATIVE_ENTER ', 'CARD_BUILDER_ROUTE ', 'CARD_BUILDER_TEXT_APPLIED ', 'HERO_ART_SEEN ', 'HERO_ART_APPLIED ', 'HERO_ART_REJECTED '):
         if marker.encode('utf-16le') in data:

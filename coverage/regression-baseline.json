@@ -3816,6 +3816,16 @@
       "id": "e14b5e58911c0b22c2decf01",
       "reason": "current-rule-match",
       "target": "<b>致命俯冲:</b> 点击一个目标，将其破坏。"
+    },
+    {
+      "id": "5fd10b1a8dc8301e889b98ee",
+      "reason": "current-rule-match",
+      "target": "<b>连锁闪电:</b> 点击另一个目标，对其造成<nobr>3点闪电伤害</nobr>。"
+    },
+    {
+      "id": "9bbb96208776d731bd91b133",
+      "reason": "current-rule-match",
+      "target": "<b>乐器召唤:</b> 点击弃牌堆中的一张牌以将其召唤。"
     }
   ]
 }

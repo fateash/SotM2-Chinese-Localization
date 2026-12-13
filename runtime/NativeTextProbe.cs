@@ -67,7 +67,7 @@ internal static class NativeTextProbe {
             if (entries.Length != 23 || entries.Select(e => e.GetProperty("rva").GetInt32()).Distinct().Count() != entries.Length)
                 throw new InvalidDataException("Unexpected native entry set");
             enabled = true;
-            Write("setup", new { status = "build-verified", version = "0.1.54-diag.5", build = "27076461", expected = entries.Length });
+            Write("setup", new { status = "build-verified", version = "0.1.55-diag.1", build = "27076461", expected = entries.Length });
             foreach (var entry in entries) {
                 var name = entry.GetProperty("name").GetString()!;
                 var family = entry.GetProperty("family").GetString()!;

@@ -45,7 +45,7 @@ class NativeTextTests(unittest.TestCase):
         def produce(kind, result, **args):
             return add(kind, name=kind, result=result, **dict(dict(call=len(events)+1, outer=0, truncated=False), **args))
 
-        add('setup', version='0.1.54-diag.5', build='27076461')
+        add('setup', version='0.1.55-diag.1', build='27076461')
         for kind in ('hint','body','effect','damage','friendly'):
             add('hook', name=kind, family=kind, status='installed')
         produce('hint', 'Choose one.')
@@ -97,6 +97,11 @@ class NativeTextTests(unittest.TestCase):
         struck=label('body-label','<s>'+h+'Apply.\r\n</s>',card=9)
         produce('body','Apply.',card=9)
         label('body-label','<s>'+h+'Apply.\r\n',card=9)
+        heading='<voffset=-0.3em><space=-1em><sprite name="DrawPhase"><space=.5em><style=DrawPhase>DRAW PHASE</style></voffset>\r\n'
+        draw=produce('body','Draw 1 card.',card=10)
+        drawn=label('body-label',heading+'Draw 1 card.\r\n',card=10)
+        produce('body','Draw 1 card.',card=10)
+        label('body-label',heading+'Draw 2 cards.\r\n',card=10)
         with tempfile.TemporaryDirectory() as tmp:
             p = Path(tmp)
             (p/'log').write_text(''.join('NATIVE_TEXT ' + json.dumps(e) + '\n' for e in events))
@@ -110,7 +115,8 @@ class NativeTextTests(unittest.TestCase):
         self.assertEqual(report['damagedOrMissingRecords'], 0)
         self.assertEqual(report['adjacentBodyCandidates'], [
             dict(displaySeq=combined,producerSeqs=[a,b],elapsedMs=0),
-            dict(displaySeq=struck,producerSeqs=[c],elapsedMs=0)])
+            dict(displaySeq=struck,producerSeqs=[c],elapsedMs=0),
+            dict(displaySeq=drawn,producerSeqs=[draw],elapsedMs=0)])
         self.assertEqual(report['combinedHintCandidates'], [dict(displaySeq=compound,powerSeqs=[l],phaseSeqs=[r])])
         self.assertEqual(report['nestedCalls'], [dict(parentSeq=friendly, childSeq=damage)])
         self.assertEqual(rows[exact]['links'][0]['relation'], 'named-hint')
