@@ -1,3 +1,31 @@
+# A separate, more selective candidate. Preserve the original time-window links.
+# Require complete, consecutive same-card returns and an exact reconstruction
+# with only observed structural wrappers. Never strip tags inside a result.
+function Test-BodySequence($batch, $display) {
+ if (!$batch.Count -or $display.data.truncated -or $display.data.route -cne 'builder') { return $false }
+ $text = [string]$display.data.source
+ $prefix = '<style=PowerHeading>POWER: </style><style=PowerBody>'
+ $start = '<voffset=-0.3em><space=-1em><sprite name="StartPhase"><space=.5em><style=StartPhase>START PHASE</style></voffset>'
+ $end = '<voffset=-0.3em><space=-1em><sprite name="EndPhase"><space=.5em><style=EndPhase>END PHASE</style></voffset>'
+ $ordinal = [StringComparison]::Ordinal
+ $next = [long]$display.seq - $batch.Count
+ foreach ($item in $batch) {
+  $age = [long]$display.ms - [long]$item.ms
+  if ($item.seq -ne $next -or $age -lt 0 -or $age -gt 100 -or $item.data.truncated -or
+      $null -eq $item.data.card -or $item.data.card -ne $display.data.card -or
+      [string]::IsNullOrWhiteSpace($item.data.result)) { return $false }
+  $next++
+  foreach ($heading in @($start,$end)) {
+   if ($text.StartsWith($heading + "`r`n",$ordinal)) { $text = $text.Substring($heading.Length + 2); break }
+  }
+  $part = [string]$item.data.result + "`r`n"
+  if ($text.StartsWith($prefix,$ordinal)) { $part = $prefix + $part + '</style>' }
+  if (!$text.StartsWith($part,$ordinal)) { return $false }
+  $text = $text.Substring($part.Length)
+ }
+ return $text.Length -eq 0
+}
+
 # Keep event matching off the game thread. All IDs are local to one process.
 function Export-NativeTextEvidence([string]$logPath, [string]$outPath) {
  $byText = [Collections.Generic.Dictionary[string,object]]::new([StringComparer]::Ordinal)
@@ -14,6 +42,9 @@ function Export-NativeTextEvidence([string]$logPath, [string]$outPath) {
  $interrupted = $false
  $windowMs = 3000
  $expected = 23
+ $batch = [Collections.Generic.List[object]]::new()
+ $ordered = [Collections.Generic.List[object]]::new()
+ $version = ''
  foreach ($line in [IO.File]::ReadLines($logPath)) {
   if ($line -notmatch 'NATIVE_TEXT (\{.*)$') { continue }
   try {
@@ -29,20 +60,27 @@ function Export-NativeTextEvidence([string]$logPath, [string]$outPath) {
    $session = $sid
    $byText.Clear(); $rows.Clear(); $signals.Clear(); $linked.Clear()
    $methods = @{}; $counts = @{}; $calls = @{}; $latestEffect = @{}; $lastSeq = 0
-   if ($d.version -cne '0.1.54-diag.2' -or $d.build -cne '27076461') { $session = ''; continue }
+   $batch.Clear(); $ordered.Clear()
+   $version = $d.version
+   if ($d.version -cnotin '0.1.54-diag.2','0.1.54-diag.3' -or $d.build -cne '27076461') { $session = ''; continue }
   }
   if (!$session -and $kind -eq 'error') { $signals.Add($e); continue }
   if (!$session -or $sid -cne $session -or $seq -le $lastSeq) { $invalid++; continue }
   if ($seq -ne $lastSeq + 1) { $invalid++ }
   $lastSeq = $seq
   $counts[$kind] = 1 + [long]$counts[$kind]
+  if ($kind -eq 'body-label' -and (Test-BodySequence $batch $e)) {
+   $ordered.Add(@{displaySeq=$seq; producerSeqs=@($batch | ForEach-Object { $_.seq }); elapsedMs=$time - [long]$batch[0].ms})
+  }
+  if ($kind -ne 'body') { $batch.Clear() }
   if ($kind -eq 'hook') {
    $methods[$d.name] = @{hook=$d.status; family=$d.family; entered=$false; recorded=0; withDisplayCandidate=0; truncated=0; empty=0}
   }
   if ($kind -eq 'enter' -and $methods.ContainsKey($d.name)) { $methods[$d.name].entered = $true }
-  if ($kind -in 'setup','hook','enter','limit','error') { $signals.Add($e); continue }
+  if ($kind -in 'setup','hook','enter','limit','error','coalesced') { $signals.Add($e); continue }
   if ($kind -in 'hint','body','effect','damage','friendly') {
    if (!$methods.ContainsKey($d.name)) { $invalid++; continue }
+   if ($kind -eq 'body') { $batch.Add($e) }
    $stat = $methods[$d.name]
    $stat.recorded++
    $calls[[long]$d.call] = @{name=$d.name; seq=$seq; outer=[long]$d.outer}
@@ -122,7 +160,7 @@ function Export-NativeTextEvidence([string]$logPath, [string]$outPath) {
   }
  }
  $installed = @($methods.Values | Where-Object { $_.hook -eq 'installed' }).Count
- $report = @{schema=2; session=$session; previousSessionInLog=$interrupted; damagedOrMissingRecords=$invalid;
+ $report = @{schema=3; version=$version; adjacentBodyCandidates=$ordered.ToArray(); adjacentWindowMs=100; session=$session; previousSessionInLog=$interrupted; damagedOrMissingRecords=$invalid;
   expectedHooks=$expected; installedHooks=$installed; methods=$methods; nestedCalls=$nested.ToArray();
   windowMs=$windowMs; effectWindowMs=60000; counts=$counts; signals=$signals.ToArray(); displayLinks=$rows.ToArray();
   interpretation='Sequence IDs refer to NATIVE_TEXT records in LogOutput.log. Matching text is a candidate, not proof of visual acceptance. Counts are capped per method.'}

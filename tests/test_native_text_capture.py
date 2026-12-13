@@ -39,13 +39,13 @@ class NativeTextTests(unittest.TestCase):
             return seq
 
         def label(kind, source, **args):
-            return add(kind, source=source, route='pre-render', outcome='unchanged',
+            return add(kind, source=source, route='builder' if kind=='body-label' else 'pre-render', outcome='unchanged',
                        **dict(dict(card=None, label=3, truncated=False), **args))
 
         def produce(kind, result, **args):
             return add(kind, name=kind, result=result, **dict(dict(call=len(events)+1, outer=0, truncated=False), **args))
 
-        add('setup', version='0.1.54-diag.2', build='27076461')
+        add('setup', version='0.1.54-diag.3', build='27076461')
         for kind in ('hint','body','effect','damage','friendly'):
             add('hook', name=kind, family=kind, status='installed')
         produce('hint', 'Choose one.')
@@ -67,6 +67,19 @@ class NativeTextTests(unittest.TestCase):
         hover = label('effect-label', 'Immune.', ms=5000)
         produce('effect', 'Changed.', label=3, status='bound-snapshot', ms=5100)
         recycled = label('effect-label', 'Immune.', ms=5200)
+        power = '<style=PowerHeading>POWER: </style><style=PowerBody>X <b>(0)</b>.\r\n</style>'
+        a = produce('body', 'A.', card=7)
+        b = produce('body', 'X <b>(0)</b>.', card=7)
+        combined = label('body-label', 'A.\r\n'+power, card=7)
+        for change, text in [({'card':8}, power), ({'card':7,'truncated':True}, power),
+                             ({'card':7}, power.replace('(0)', '(3)')), ({'card':7}, power+'extra')]:
+            produce('body','X <b>(0)</b>.', **change)
+            label('body-label',text,card=7)
+        produce('body','X <b>(0)</b>.',card=7)
+        label('body-label',power,card=7,ms=201)
+        produce('body','X <b>(0)</b>.',card=7)
+        add('coalesced', skipped=1)
+        label('body-label',power,card=7)
         with tempfile.TemporaryDirectory() as tmp:
             p = Path(tmp)
             (p/'log').write_text(''.join('NATIVE_TEXT ' + json.dumps(e) + '\n' for e in events))
@@ -78,6 +91,7 @@ class NativeTextTests(unittest.TestCase):
             report = json.loads((p/'report').read_text())
         rows = {r['displaySeq']: r for r in report['displayLinks']}
         self.assertEqual(report['damagedOrMissingRecords'], 0)
+        self.assertEqual(report['adjacentBodyCandidates'], [dict(displaySeq=combined,producerSeqs=[a,b],elapsedMs=0)])
         self.assertEqual(report['nestedCalls'], [dict(parentSeq=friendly, childSeq=damage)])
         self.assertEqual(rows[exact]['links'][0]['relation'], 'named-hint')
         self.assertEqual(rows[repeated]['status'], 'ambiguous')

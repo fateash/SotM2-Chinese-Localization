@@ -67,7 +67,7 @@ internal static class NativeTextProbe {
             if (entries.Length != 23 || entries.Select(e => e.GetProperty("rva").GetInt32()).Distinct().Count() != entries.Length)
                 throw new InvalidDataException("Unexpected native entry set");
             enabled = true;
-            Write("setup", new { status = "build-verified", version = "0.1.54-diag.2", build = "27076461", expected = entries.Length });
+            Write("setup", new { status = "build-verified", version = "0.1.54-diag.3", build = "27076461", expected = entries.Length });
             foreach (var entry in entries) {
                 var name = entry.GetProperty("name").GetString()!;
                 var family = entry.GetProperty("family").GetString()!;
@@ -116,7 +116,7 @@ internal static class NativeTextProbe {
                     using var scope = new Scope(name);
                     var result = hook.Original(card, controller, text, resolve, color, ignore, accents, white, method);
                     try {
-                        if (Sample(name, 4096)) {
+                        if (Sample(name, 8192)) {
                             string? template = Read(text), output = Read(result);
                             Write(family, new { name, scope.call, scope.outer, card = Token(card), gameText = Token(controller),
                                 template = Clip(template), result = Clip(output), resolveH = resolve != 0, ignoreH = ignore != 0,
@@ -232,6 +232,26 @@ internal static class NativeTextProbe {
         }
     }
 
+    // Only coalesce successive identical refreshes of the temporary description.
+    // Never suppress a setter, another label, a visibility transition or a long value.
+    private static readonly Dictionary<nint,(string text, bool active)> Descriptions = new();
+    private static long repeatedDescriptions;
+    private static bool RepeatDescription(nint label, string source, string? applied, string outcome, bool active) {
+        lock (Gate) {
+            if (outcome != "unchanged" || source.Length > MaxText || (applied != null && applied != source)) {
+                Descriptions.Remove(label);
+                return false;
+            }
+            if (Descriptions.TryGetValue(label, out var last) && last == (source, active)) {
+                if (++repeatedDescriptions == 1 || repeatedDescriptions % 2048 == 0)
+                    Write("coalesced", new { channel = "temporary-description", skipped = repeatedDescriptions });
+                return true;
+            }
+            if (Descriptions.Count < 64 || Descriptions.ContainsKey(label)) Descriptions[label] = (source, active);
+            return false;
+        }
+    }
+
     private static bool Sample(string channel, int limit) {
         lock (Gate) {
             Counts.TryGetValue(channel, out long n);
@@ -288,10 +308,13 @@ internal static class NativeTextProbe {
             else if (SurfaceProbe.IsEffectTooltip(label)) channel = "effect-label";
             else if (name is "Message Label" or "Heading Label" or "Info Label" or "Description Label" or "Tooltip Label") channel = "result-label";
             else return;
-            if (!Sample(channel, channel == "body-label" ? 4096 : 2048)) return;
+            var active = label.gameObject.activeInHierarchy;
+            bool temporary = channel == "result-label" && path == "Canvas/Temporary Full Card Panel/Description Label";
+            if (temporary && RepeatDescription(label.Pointer, source, applied, outcome, active)) return;
+            if (!Sample(temporary ? "temporary-description" : channel, channel == "body-label" ? 4096 : 2048)) return;
             var card = view?.Card;
             Write(channel, new { path, card = Token(card?.Pointer ?? IntPtr.Zero), cardId = card?.Card?.CardDefinition?.Identifier,
-                label = Token(label.Pointer), active = label.gameObject.activeInHierarchy, route = builderOwner == null ? "pre-render" : "builder",
+                label = Token(label.Pointer), active, route = builderOwner == null ? "pre-render" : "builder",
                 source = Clip(source), display = Clip(applied ?? source), outcome,
                 truncated = source.Length > MaxText || applied?.Length > MaxText });
         } catch (Exception ex) { Error("display", ex); }
