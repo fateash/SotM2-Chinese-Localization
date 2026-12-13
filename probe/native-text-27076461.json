@@ -1,0 +1,216 @@
+{
+  "buildId": "27076461",
+  "files": {
+    "GameAssembly.dll": "6e68b891563a3445f8b9f13b55619cb02bbb7fa56ffd31052fba2d3b8481c4e8",
+    "Sentinels2_Data/il2cpp_data/Metadata/global-metadata.dat": "107e74c3a9a232d142c4f99f6ee4df74d65d13f7c0ec1b64e7246954b34d1c82"
+  },
+  "entries": [
+    {
+      "name": "ChooseDamageTypeActivationView.GetHintText",
+      "family": "hint",
+      "module": "Sentinels2.dll",
+      "methodIndex": 100,
+      "signature": "System.String Handelabra.Sentinels2.View.ChooseDamageTypeActivationView::GetHintText(Handelabra.Sentinels2.Engine.Controller.Activation)",
+      "rva": 23199920,
+      "prologue": "4883ec28803dc7e80a0200751ab20148"
+    },
+    {
+      "name": "ChooseNumbersActivationView.GetHintText",
+      "family": "hint",
+      "module": "Sentinels2.dll",
+      "methodIndex": 129,
+      "signature": "System.String Handelabra.Sentinels2.View.ChooseNumbersActivationView::GetHintText(Handelabra.Sentinels2.Engine.Controller.Activation)",
+      "rva": 23209856,
+      "prologue": "40534883ec60803d04c20a0200488bda"
+    },
+    {
+      "name": "DealDamageActivationView.GetHintText",
+      "family": "hint",
+      "module": "Sentinels2.dll",
+      "methodIndex": 190,
+      "signature": "System.String Handelabra.Sentinels2.View.DealDamageActivationView::GetHintText(Handelabra.Sentinels2.Engine.Controller.Activation)",
+      "rva": 23230016,
+      "prologue": "488954241048894c24085355564881ec"
+    },
+    {
+      "name": "PhaseTriggerActivationView.GetHintText",
+      "family": "hint",
+      "module": "Sentinels2.dll",
+      "methodIndex": 223,
+      "signature": "System.String Handelabra.Sentinels2.View.PhaseTriggerActivationView::GetHintText(Handelabra.Sentinels2.Engine.Controller.Activation)",
+      "rva": 23246064,
+      "prologue": "40534883ec60803dc4340a0200488bda"
+    },
+    {
+      "name": "PlayCardActivationView.GetHintText",
+      "family": "hint",
+      "module": "Sentinels2.dll",
+      "methodIndex": 246,
+      "signature": "System.String Handelabra.Sentinels2.View.PlayCardActivationView::GetHintText(Handelabra.Sentinels2.Engine.Controller.Activation)",
+      "rva": 23255152,
+      "prologue": "48895c241048896c2418574883ec3080"
+    },
+    {
+      "name": "SelectCardActivationView.GetHintText",
+      "family": "hint",
+      "module": "Sentinels2.dll",
+      "methodIndex": 281,
+      "signature": "System.String Handelabra.Sentinels2.View.SelectCardActivationView::GetHintText(Handelabra.Sentinels2.Engine.Controller.Activation)",
+      "rva": 23271472,
+      "prologue": "488954241048894c2408555357415648"
+    },
+    {
+      "name": "SelectEffectActivationView.GetHintText",
+      "family": "hint",
+      "module": "Sentinels2.dll",
+      "methodIndex": 336,
+      "signature": "System.String Handelabra.Sentinels2.View.SelectEffectActivationView::GetHintText(Handelabra.Sentinels2.Engine.Controller.Activation)",
+      "rva": 26297488,
+      "prologue": "48895c2408574883ec20803de4b6db01"
+    },
+    {
+      "name": "SelectLocationActivationView.GetHintText",
+      "family": "hint",
+      "module": "Sentinels2.dll",
+      "methodIndex": 363,
+      "signature": "System.String Handelabra.Sentinels2.View.SelectLocationActivationView::GetHintText(Handelabra.Sentinels2.Engine.Controller.Activation)",
+      "rva": 26308944,
+      "prologue": "40534881ec90000000803d328adb0100"
+    },
+    {
+      "name": "SelectTurnTakerActivationView.GetHintText",
+      "family": "hint",
+      "module": "Sentinels2.dll",
+      "methodIndex": 396,
+      "signature": "System.String Handelabra.Sentinels2.View.SelectTurnTakerActivationView::GetHintText(Handelabra.Sentinels2.Engine.Controller.Activation)",
+      "rva": 26333520,
+      "prologue": "40534881ec80000000803d402adb0100"
+    },
+    {
+      "name": "UseAbilityActivationView.GetHintText",
+      "family": "hint",
+      "module": "Sentinels2.dll",
+      "methodIndex": 419,
+      "signature": "System.String Handelabra.Sentinels2.View.UseAbilityActivationView::GetHintText(Handelabra.Sentinels2.Engine.Controller.Activation)",
+      "rva": 26345104,
+      "prologue": "4883ec28803d11fdda0100751ab20148"
+    },
+    {
+      "name": "UseIncapacitatedAbilityActivationView.GetHintText",
+      "family": "hint",
+      "module": "Sentinels2.dll",
+      "methodIndex": 446,
+      "signature": "System.String Handelabra.Sentinels2.View.UseIncapacitatedAbilityActivationView::GetHintText(Handelabra.Sentinels2.Engine.Controller.Activation)",
+      "rva": 26355104,
+      "prologue": "4883ec28803d0ed6da0100751ab20148"
+    },
+    {
+      "name": "UsePowerActivationView.GetHintText",
+      "family": "hint",
+      "module": "Sentinels2.dll",
+      "methodIndex": 469,
+      "signature": "System.String Handelabra.Sentinels2.View.UsePowerActivationView::GetHintText(Handelabra.Sentinels2.Engine.Controller.Activation)",
+      "rva": 26363632,
+      "prologue": "48895c241048896c2418574883ec3080"
+    },
+    {
+      "name": "WouldBeDealtDamageTriggerActivationView.GetHintText",
+      "family": "hint",
+      "module": "Sentinels2.dll",
+      "methodIndex": 497,
+      "signature": "System.String Handelabra.Sentinels2.View.WouldBeDealtDamageTriggerActivationView::GetHintText(Handelabra.Sentinels2.Engine.Controller.Activation)",
+      "rva": 26374096,
+      "prologue": "40534881ec80000000803df38bda0100"
+    },
+    {
+      "name": "EffectView.ConfigureImmuneToDamage",
+      "family": "effect",
+      "module": "Sentinels2.dll",
+      "methodIndex": 1139,
+      "signature": "System.Void Handelabra.Sentinels2.View.EffectView::ConfigureImmuneToDamage(Handelabra.Sentinels2.Engine.Controller.CardController,Il2CppSystem.Nullable`1<Handelabra.Sentinels2.Engine.DamageType>,Il2CppSystem.Nullable`1<Handelabra.Sentinels2.Engine.DeckType>)",
+      "rva": 26693632,
+      "prologue": "48895c24084c894c24204c8944241855"
+    },
+    {
+      "name": "EffectView.ConfigureDamageAmount",
+      "family": "effect",
+      "module": "Sentinels2.dll",
+      "methodIndex": 1140,
+      "signature": "System.Void Handelabra.Sentinels2.View.EffectView::ConfigureDamageAmount(Handelabra.Sentinels2.Engine.Controller.CardController,System.Boolean,System.Int32,Il2CppSystem.Nullable`1<Handelabra.Sentinels2.Engine.DamageType>)",
+      "rva": 26695072,
+      "prologue": "48895424105553565741554156415748"
+    },
+    {
+      "name": "EffectView.ConfigureCannotDealDamage",
+      "family": "effect",
+      "module": "Sentinels2.dll",
+      "methodIndex": 1141,
+      "signature": "System.Void Handelabra.Sentinels2.View.EffectView::ConfigureCannotDealDamage(Handelabra.Sentinels2.Engine.Controller.CardController)",
+      "rva": 26697104,
+      "prologue": "48895c24084889742410574883ec2080"
+    },
+    {
+      "name": "EffectView.ConfigureIrreducibleDamage",
+      "family": "effect",
+      "module": "Sentinels2.dll",
+      "methodIndex": 1142,
+      "signature": "System.Void Handelabra.Sentinels2.View.EffectView::ConfigureIrreducibleDamage(Handelabra.Sentinels2.Engine.Controller.CardController,System.Boolean)",
+      "rva": 26697504,
+      "prologue": "48895c240848896c2410488974241857"
+    },
+    {
+      "name": "EffectView.ConfigureNoGameText",
+      "family": "effect",
+      "module": "Sentinels2.dll",
+      "methodIndex": 1143,
+      "signature": "System.Void Handelabra.Sentinels2.View.EffectView::ConfigureNoGameText(Handelabra.Sentinels2.Engine.Controller.CardController)",
+      "rva": 26698448,
+      "prologue": "48895c240848896c2410488974241857"
+    },
+    {
+      "name": "TextHelper.ReplaceTemplatesAndInsertSpecifics",
+      "family": "body",
+      "module": "Sentinels2.dll",
+      "methodIndex": 1774,
+      "signature": "System.String Handelabra.Sentinels2.View.TextHelper::ReplaceTemplatesAndInsertSpecifics(Handelabra.Sentinels2.Engine.Controller.CardController,Handelabra.Sentinels2.Engine.Controller.GameTextController,System.String,System.Boolean,System.String,System.Boolean,System.Boolean,System.Boolean)",
+      "rva": 27079056,
+      "prologue": "48895c241856574154415541564883ec"
+    },
+    {
+      "name": "DealDamageData.GetDealDamageString",
+      "family": "damage",
+      "module": "Sentinels2Engine.dll",
+      "methodIndex": 1193,
+      "signature": "System.String Handelabra.Sentinels2.Engine.Model.Data.DealDamageData::GetDealDamageString(Il2CppSystem.Nullable`1<System.Boolean>)",
+      "rva": 23538240,
+      "prologue": "66895424105657415541564883ec7880"
+    },
+    {
+      "name": "DealDamageAction.ToFriendlyString",
+      "family": "friendly",
+      "module": "Sentinels2Engine.dll",
+      "methodIndex": 1712,
+      "signature": "System.String Handelabra.Sentinels2.Engine.Controller.DealDamageAction::ToFriendlyString(System.Boolean)",
+      "rva": 25030512,
+      "prologue": "4883ec28488b496088542439c6442438"
+    },
+    {
+      "name": "ModifyDamageAmountAction.ToFriendlyString",
+      "family": "friendly",
+      "module": "Sentinels2Engine.dll",
+      "methodIndex": 2019,
+      "signature": "System.String Handelabra.Sentinels2.Engine.Controller.ModifyDamageAmountAction::ToFriendlyString(System.Boolean)",
+      "rva": 25266752,
+      "prologue": "48896c2418565741564883ec60803d1e"
+    },
+    {
+      "name": "DealDamageDataController.GetDealDamageString",
+      "family": "damage",
+      "module": "Sentinels2Engine.dll",
+      "methodIndex": 3825,
+      "signature": "System.String Handelabra.Sentinels2.Engine.Controller.DealDamageDataController::GetDealDamageString(Il2CppSystem.Nullable`1<System.Boolean>)",
+      "rva": 25698432,
+      "prologue": "668954241053574881ec88000000803d"
+    }
+  ]
+}

@@ -8,6 +8,9 @@
   <PropertyGroup Condition="'$(PlayerRelease)' != 'true'">
     <DefineConstants>$(DefineConstants);SOTM_DIAGNOSTICS</DefineConstants>
   </PropertyGroup>
+  <ItemGroup Condition="'$(PlayerRelease)' != 'true'">
+    <EmbeddedResource Include="../probe/native-text-27076461.json" LogicalName="native-text-27076461.json" />
+  </ItemGroup>
   <ItemGroup>
     <Reference Include="$(SotM2InteropDir)/*.dll"><Private>false</Private></Reference>
     <Reference Include="$(BepInExReferenceDir)/*.dll" Exclude="$(BepInExReferenceDir)/dobby.dll"><Private>false</Private></Reference>

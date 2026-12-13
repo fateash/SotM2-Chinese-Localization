@@ -1,0 +1,90 @@
+from collections import Counter
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+PWSH = os.environ.get('SOTM2_PWSH') or shutil.which('pwsh')
+
+
+class NativeTextTests(unittest.TestCase):
+    def test_pinned_entry_points(self):
+        table = json.loads((ROOT / 'probe/native-text-27076461.json').read_text())
+        lock = json.loads((ROOT / 'release/runtime-lock.json').read_text())
+        self.assertEqual(table['files'], lock['gameFiles'])
+        self.assertEqual(table['buildId'], lock['buildId'])
+        entries = table['entries']
+        self.assertEqual(Counter(e['family'] for e in entries), dict(hint=13, body=1, effect=5, damage=2, friendly=2))
+        self.assertEqual(len(set(e['rva'] for e in entries)), 23)
+        self.assertEqual(len(set(e['name'] for e in entries)), 23)
+        for entry in entries:
+            self.assertNotEqual(entry['name'], 'ActivationView.GetHintText')
+            self.assertEqual(len(bytes.fromhex(entry['prologue'])), 16)
+        probe = (ROOT/'runtime/NativeTextProbe.cs').read_text()
+        self.assertTrue(probe.startswith('#if SOTM_DIAGNOSTICS\n') and probe.rstrip().endswith('#endif'))
+        self.assertNotIn('.text=', probe)
+        self.assertNotIn('.text;', probe)
+
+    @unittest.skipUnless(PWSH, 'PowerShell required')
+    def test_link_scopes(self):
+        events = []
+
+        def add(kind, ms=100, **data):
+            seq = len(events) + 1
+            events.append(dict(kind=kind, ms=ms, seq=seq, session='test', data=data))
+            return seq
+
+        def label(kind, source, **args):
+            return add(kind, source=source, route='pre-render', outcome='unchanged',
+                       **dict(dict(card=None, label=3, truncated=False), **args))
+
+        def produce(kind, result, **args):
+            return add(kind, name=kind, result=result, **dict(dict(call=len(events)+1, outer=0, truncated=False), **args))
+
+        add('setup', version='0.1.54-diag.2', build='27076461')
+        for kind in ('hint','body','effect','damage','friendly'):
+            add('hook', name=kind, family=kind, status='installed')
+        produce('hint', 'Choose one.')
+        exact = label('hint-label', '<b>Ra:</b> Choose one.')
+        produce('hint', 'Choose one.')
+        repeated = label('hint-label', 'Choose one.')
+        case = label('hint-label', 'CHOOSE ONE.')
+        sub = label('hint-label', 'Choose one. More instructions.')
+        produce('body', 'A body.', card=7)
+        card = label('body-label', 'Heading\r\nA body.\r\n', card=7)
+        wrong = label('body-label', 'A body.', card=8)
+        unknown = label('body-label', 'A body.')
+        clipped = label('body-label', 'A body.', card=7, truncated=True)
+        damage = produce('damage', 'A dealt 2 damage.', outer=500)
+        friendly = produce('friendly', 'Modified.', call=500)
+        message = label('result-label', 'Modified.')
+        produce('effect', 'Immune.', label=3, status='bound-snapshot')
+        old = label('body-label', 'A body.', card=7, ms=3101)
+        hover = label('effect-label', 'Immune.', ms=5000)
+        produce('effect', 'Changed.', label=3, status='bound-snapshot', ms=5100)
+        recycled = label('effect-label', 'Immune.', ms=5200)
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp)
+            (p/'log').write_text(''.join('NATIVE_TEXT ' + json.dumps(e) + '\n' for e in events))
+            script = p/'run.ps1'
+            script.write_text("param($helper,$src,$outPath)\nSet-StrictMode -Version 2\n"
+                              "$ErrorActionPreference='Stop'\n. $helper\nExport-NativeTextEvidence $src $outPath\n")
+            subprocess.run([PWSH, '-NoProfile', '-File', str(script), str(ROOT/'probe/Native-Text-Evidence.ps1'),
+                            str(p/'log'), str(p/'report')], check=True)
+            report = json.loads((p/'report').read_text())
+        rows = {r['displaySeq']: r for r in report['displayLinks']}
+        self.assertEqual(report['damagedOrMissingRecords'], 0)
+        self.assertEqual(report['nestedCalls'], [dict(parentSeq=friendly, childSeq=damage)])
+        self.assertEqual(rows[exact]['links'][0]['relation'], 'named-hint')
+        self.assertEqual(rows[repeated]['status'], 'ambiguous')
+        self.assertEqual(rows[repeated]['links'][0]['candidateCount'], 2)
+        self.assertEqual(rows[message]['links'][0]['producerSeqs'], [friendly])
+        self.assertEqual(rows[card]['links'][0]['relation'], 'whole-line')
+        self.assertEqual(rows[hover]['status'], 'candidate')
+        self.assertEqual(rows[clipped]['status'], 'truncated')
+        for seq in (case, sub, wrong, unknown, old, recycled):
+            self.assertEqual(rows[seq]['status'], 'unpaired')
