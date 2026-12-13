@@ -34,7 +34,7 @@ class CoverageAuditTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             path = Path(d) / 'evidence.zip'
             for version, label, count, limited in [('3','Body Label',200,True),('4','Body Label',200,False),
-                    ('4','Flavor Text Label',511,False),('4','Flavor Text Label',512,True),('4','Hint Label',200,True)]:
+                    ('4','Flavor Text Label',511,False),('4','Flavor Text Label',512,True),('4','Hint Label',200,True),('5','Body Label',511,False),('5','Body Label',512,True)]:
                 manifest = dict(version='0.1.54-diag.'+version, pluginVersion='0.1.54', buildId='27076461',
                                 sourceCommit='fixture',dllSha256='dll',probeSha256='probe')
                 row = dict(objectName=label,path='Fixture/'+label,cardId='',inCardView=False,

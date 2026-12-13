@@ -45,7 +45,7 @@ class NativeTextTests(unittest.TestCase):
         def produce(kind, result, **args):
             return add(kind, name=kind, result=result, **dict(dict(call=len(events)+1, outer=0, truncated=False), **args))
 
-        add('setup', version='0.1.54-diag.4', build='27076461')
+        add('setup', version='0.1.54-diag.5', build='27076461')
         for kind in ('hint','body','effect','damage','friendly'):
             add('hook', name=kind, family=kind, status='installed')
         produce('hint', 'Choose one.')

@@ -78,7 +78,7 @@ function Export-NativeTextEvidence([string]$logPath, [string]$outPath) {
    $methods = @{}; $counts = @{}; $calls = @{}; $latestEffect = @{}; $lastSeq = 0
    $batch.Clear(); $ordered.Clear(); $combined.Clear()
    $version = $d.version
-   if ($d.version -cnotin '0.1.54-diag.2','0.1.54-diag.3','0.1.54-diag.4' -or $d.build -cne '27076461') { $session = ''; continue }
+   if ($d.version -cnotin '0.1.54-diag.2','0.1.54-diag.3','0.1.54-diag.4','0.1.54-diag.5' -or $d.build -cne '27076461') { $session = ''; continue }
   }
   if (!$session -and $kind -eq 'error') { $signals.Add($e); continue }
   if (!$session -or $sid -cne $session -or $seq -le $lastSeq) { $invalid++; continue }

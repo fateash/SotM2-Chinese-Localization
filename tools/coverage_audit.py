@@ -145,7 +145,7 @@ def intake(paths, existing=None):
             raise ValueError('No surface observations')
         session['observations'] = n
         # Older evidence must retain its original caps. New budgets only affect the two high-volume labels.
-        expanded = session['version'] == '0.1.54-diag.4' and session['buildId'] == '27076461'
+        expanded = session['version'] in ('0.1.54-diag.4', '0.1.54-diag.5') and session['buildId'] == '27076461'
         session['captureLimitReached'] = n >= (2000 if expanded else 1200) or any(
             v >= (512 if expanded and key in ('Body Label', 'Flavor Text Label') else 200)
             for key, v in counts.items())
