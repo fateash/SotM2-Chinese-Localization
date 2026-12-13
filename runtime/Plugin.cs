@@ -13,7 +13,7 @@ using Handelabra.Sentinels2.View;
 using UObj=UnityEngine.Object;
 namespace SotM2Chinese;
 
-[BepInPlugin("sotm2.zh.prototype", "SotM2 Chinese Localization", "0.1.54")]
+[BepInPlugin("sotm2.zh.prototype", "SotM2 Chinese Localization", "0.1.55")]
 public sealed class Plugin:BasePlugin {
  internal static Plugin Instance=null!;
  internal static Catalog Texts=new();
@@ -36,8 +36,8 @@ public sealed class Plugin:BasePlugin {
 #endif
   if(File.Exists(surfacePath)){Surface=new SurfaceProbe(surfacePath);Diagnostics.Info("SURFACE_PROBE_ENABLED configured-pilot bounded-capture");}
   UiSources=new HashSet<string>(Texts.Ui.Select(e=>e.Source),StringComparer.Ordinal);
-  Diagnostics.Info("PROTOTYPE_LOADED 0.1.54 build=27076461 mode="+(Chinese?"Chinese":"Probe"));
-  Log.LogMessage("SotM2 Chinese Localization 0.1.54; game build 27076461");
+  Diagnostics.Info("PROTOTYPE_LOADED 0.1.55 build=27076461 mode="+(Chinese?"Chinese":"Probe"));
+  Log.LogMessage("SotM2 Chinese Localization 0.1.55; game build 27076461");
   AddComponent<ProbeBehaviour>();
   if(Chinese) {
    var harmony=new Harmony("sotm2.zh.prototype");
@@ -51,7 +51,7 @@ public sealed class Plugin:BasePlugin {
     harmony.Patch(loadImage,prefix:new HarmonyMethod(typeof(Plugin),nameof(DeckBackImageLoading)));
     var sprite=typeof(UnityEngine.UI.Image).GetProperty("sprite")!.GetSetMethod()!;
     harmony.Patch(sprite,prefix:new HarmonyMethod(typeof(Plugin),nameof(LogoSpriteInput)));
-    HeroArtwork.Report("hooks","HERO_ART_HOOK_INSTALLED version=0.1.54 build=27076461 assets=36 lazy-load");
+    HeroArtwork.Report("hooks","HERO_ART_HOOK_INSTALLED version=0.1.55 build=27076461 assets=36 lazy-load");
     Diagnostics.Info("VILLAIN_LOGO_HOOK_INSTALLED exact-name + bound-LogoImage; VILLAIN_DECKBACK_HOOK_INSTALLED LoadCardImage + bound-MainImage + small-deckback + atlas-dimensions; HERO_ART_HOOK_INSTALLED bound-MainImage + static-base-front/full-deckback/thumbnail + native-dimensions");
    }catch(Exception e){Log.LogWarning("VILLAIN_LOGO_HOOK_FALLBACK original artwork retained: "+e);}
    // This build writes card titles through the virtual text property setter.
@@ -84,6 +84,9 @@ public sealed class Plugin:BasePlugin {
     Diagnostics.Info("UI_RENDER_HOOK_INSTALLED "+render.DeclaringType!.Name+"."+render.Name);
    }
   }
+#if SOTM_DIAGNOSTICS
+  if(Chinese)NativeTextProbe.Install();
+#endif
   Diagnostics.Info("PROTOTYPE_READY component registered; awaiting Unity Update");
  }
  public static void RegisterEnvironmentBack(CardBackView __instance){
@@ -114,6 +117,11 @@ public sealed class Plugin:BasePlugin {
   Once("builder-enter","CARD_BUILDER_ENTER revision=5 chinese="+Chinese+" recursive="+inBuilderInput+" hasText="+(__instance!=null)+" hasArgument="+(__0!=null));
   if(!Chinese || inBuilderInput || __instance==null || __0==null)return;
   inBuilderInput=true;
+#if SOTM_DIAGNOSTICS
+  string? observed=null, supplied=null;
+  CardView? owner=null;
+  string outcome="unchanged";
+#endif
   try {
    string name=__instance.gameObject.name;
    // Full-card prefabs may receive their body before inactive ancestors become visible.
@@ -137,18 +145,37 @@ public sealed class Plugin:BasePlugin {
    }
    // Copy only the explicit slice supplied by the game. Never mutate its builder.
    string source=__0.ToString(__1,__2);
+#if SOTM_DIAGNOSTICS
+   observed=source;owner=view;
+#endif
    bool approved;
    var marker=Surface?.ObserveAndApply(__instance,source,out approved,"StringBuilderArgument",view);
    var translated=Texts.DisplayRules.Apply(name,card,source)??marker;
    translated=Surface?.Complete(__instance,source,translated,view)??translated;
    if(translated==null || translated==source){Once("builder-unmatched|"+card+"|"+name,"CARD_BUILDER_UNMATCHED revision=5 card="+card+" object="+name+" source="+Clip(source));return;}
-   if(!FontSupport.EnsureReady()){Once("builder-font-wait","CARD_BUILDER_FONT_WAIT revision=5");return;}
+   if(!FontSupport.EnsureReady()){
+#if SOTM_DIAGNOSTICS
+    outcome="font-pending";
+#endif
+    Once("builder-font-wait","CARD_BUILDER_FONT_WAIT revision=5");return;}
    var replacement=new Il2CppSystem.Text.StringBuilder(translated);
    FontSupport.AttachFallback(__instance,translated);
    __0=replacement;__1=0;__2=translated.Length;
+#if SOTM_DIAGNOSTICS
+   supplied=translated;outcome="builder-argument";
+#endif
    Once("builder-applied|"+card+"|"+name+source,"CARD_BUILDER_TEXT_APPLIED revision=5 card="+card+" object="+name+" source="+Clip(source));
-  }catch(Exception e){Once("builder-input-error","CARD_BUILDER_INPUT_FALLBACK "+e);}
-  finally{inBuilderInput=false;}
+  }catch(Exception e){
+#if SOTM_DIAGNOSTICS
+   outcome="builder-error";
+#endif
+   Once("builder-input-error","CARD_BUILDER_INPUT_FALLBACK "+e);
+  }finally{
+#if SOTM_DIAGNOSTICS
+   NativeTextProbe.Display(__instance,observed,supplied,outcome,owner);
+#endif
+   inBuilderInput=false;
+  }
  }
  public static void EnvironmentTitleStringInput(TMP_Text __instance,ref string __0){
   if(!Chinese || __instance==null || string.IsNullOrEmpty(__0))return;
@@ -163,9 +190,16 @@ public sealed class Plugin:BasePlugin {
  public static void BeforeTextRender(TMP_Text __instance) {
   if(!Chinese || inRender || __instance==null)return;
   inRender=true;
+#if SOTM_DIAGNOSTICS
+  string? observed=null, applied=null;
+  string outcome="unchanged";
+#endif
   try {
    if(!TryReadStringLabel(__instance,out var source)){Surface?.ObserveBlockedTitle(__instance);return;}
    if(__instance.GetComponentInParent<TMP_InputField>()!=null)return;
+#if SOTM_DIAGNOSTICS
+   observed=source;
+#endif
    bool approvedDeckName=false;
    var marker=Surface?.ObserveAndApply(__instance,source,out approvedDeckName);
    var translated=UiSources.Contains(source)?Texts.UiText(__instance.gameObject.name,source):null;
@@ -182,15 +216,32 @@ public sealed class Plugin:BasePlugin {
    // Numeric / formatted buffers are excluded before reading the backing string.
    if(translated==null && !DisplayScope.ContainsHan(source))return;
    if(__instance.GetComponentInParent<TMP_InputField>()!=null)return;
-   if(!FontSupport.EnsureReady())return;
+   if(!FontSupport.EnsureReady()){
+#if SOTM_DIAGNOSTICS
+    outcome="font-pending";
+#endif
+    return;
+   }
    FontSupport.AttachFallback(__instance,translated??source);
    Surface?.ApplySectionLayout(__instance,translated??source);
    if(translated==null)return;
    __instance.text=translated;
+#if SOTM_DIAGNOSTICS
+   applied=translated;outcome="setter-completed";
+#endif
    if(marker!=null && translated==marker)Once("surface-applied|"+__instance.gameObject.name+source,"SURFACE_DISPLAY_APPLIED object="+__instance.gameObject.name+" source="+Clip(source));
    Once("render-ui|"+__instance.gameObject.name+source,"UI_TRANSLATED_BEFORE_RENDER object="+__instance.gameObject.name+" source="+Clip(source));
-  } catch(Exception e) {Once("render-error","UI_RENDER_FALLBACK "+e);}
-  finally {inRender=false;}
+  } catch(Exception e) {
+#if SOTM_DIAGNOSTICS
+   outcome="render-error";
+#endif
+   Once("render-error","UI_RENDER_FALLBACK "+e);
+  } finally {
+#if SOTM_DIAGNOSTICS
+   NativeTextProbe.Display(__instance,observed,applied,outcome);
+#endif
+   inRender=false;
+  }
  }
  // TMP get_text is NOT a pure read in this pinned game build: it clears the
  // backing-string dirty flag without updating m_text. Do not call it, including

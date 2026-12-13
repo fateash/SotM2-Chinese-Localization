@@ -136,6 +136,30 @@
       "authorization": "非开启汉化引起的问题我们目前暂时不投入精力处理，先把我们截至目前我们修复的内容同步至main分支并更新release包和各个相关说明，后续我将采用刚才的0.1.51-diag.1诊断包继续做测试",
       "reason": "已在交付中明确告知本次三份历史日志达到采集上限、覆盖审计尚未整体通过；用户随后明确要求将截至0.1.51的修复合并main并更新Release，且继续诊断测试。按此授权仅放行本次合并，不认定采集完整或实机验收通过。",
       "scope": "merge-only-not-live-acceptance"
+    },
+    {
+      "file": "SotM2-Dynamic-Evidence-20261213-111809-f49c5b.zip",
+      "sha256": "b26e06ef55cf95657bc6a52f78d61c159e6ade69cc2d4df4ab3654b7b559967c",
+      "version": "0.1.54-diag.3",
+      "buildId": "27076461",
+      "issue": "bounded-capture-limit-reached",
+      "approvedBy": "项目维护者（用户）",
+      "approvedAt": "2026-12-13",
+      "authorization": "同意，仅放行这两项合并检查",
+      "reason": "本次仅放行两份 diag.3 日志的采集上限。保留已记录样本和超限标记，未采集部分不计入实机验收。",
+      "scope": "merge-only-not-live-acceptance"
+    },
+    {
+      "file": "SotM2-Dynamic-Evidence-20261213-113025-6b71a7.zip",
+      "sha256": "837d0d81e49ca1b204e80890713e46419055d6e60d7e59bbf2ab3a2eb6bedf1a",
+      "version": "0.1.54-diag.3",
+      "buildId": "27076461",
+      "issue": "bounded-capture-limit-reached",
+      "approvedBy": "项目维护者（用户）",
+      "approvedAt": "2026-12-13",
+      "authorization": "同意，仅放行这两项合并检查",
+      "reason": "本次仅放行两份 diag.3 日志的采集上限。保留已记录样本和超限标记，未采集部分不计入实机验收。",
+      "scope": "merge-only-not-live-acceptance"
     }
   ]
 }

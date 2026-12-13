@@ -181,7 +181,7 @@ internal sealed class SurfaceProbe {
  }
  static bool IsButtonLabel(TMP_Text text)=>DynamicDisplayRules.IsButtonLabelName(text.gameObject.name)
   && text.GetComponentInParent<UnityEngine.UI.Button>()!=null && text.GetComponentInParent<TMP_InputField>()==null;
- static bool IsEffectTooltip(TMP_Text text){
+ internal static bool IsEffectTooltip(TMP_Text text){
   var effect=text.GetComponentInParent<EffectView>();
   if(effect!=null && effect.TooltipLabel==text)return true;
   var helper=TooltipHelper.ShowingTooltipHelper;
@@ -197,7 +197,7 @@ internal sealed class SurfaceProbe {
   icon=helper==null?null:helper.GetComponentInParent<NemesisIconView>();
   return icon!=null && icon.TooltipLabel==text;
  }
- static string PathOf(TMP_Text text){
+ internal static string PathOf(TMP_Text text){
   var parts=new List<string>();var node=text.transform;
   while(node!=null && parts.Count<32){parts.Add(node.name);node=node.parent;}
   if(node!=null)return "";parts.Reverse();return string.Join("/",parts);
@@ -237,7 +237,8 @@ internal sealed class SurfaceProbe {
     string clipped=source.Length>3072?source.Substring(0,3072):source;
     string key=path+"\0"+clipped;
     counts.TryGetValue(name,out var n);
-    if(seen.Count<1200 && n<200 && seen.Add(key)){
+    int perLabel = name is "Body Label" or "Flavor Text Label" ? 512 : 200;
+    if(seen.Count<2000 && n<perLabel && seen.Add(key)){
      counts[name]=n+1;
      Plugin.Instance.Log.LogInfo("SURFACE_PROBE "+JsonSerializer.Serialize(new{
       objectName=name,path,cardId=card,inCardView=inCard,cardButtonCandidate=cardButton,deckNameTitle,effectTooltip,nemesisTooltip,buttonLabel,environmentDeckTitle,source=clipped,truncated=source.Length>3072,

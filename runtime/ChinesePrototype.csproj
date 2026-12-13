@@ -3,11 +3,14 @@
     <TargetFramework>net6.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
-    <AssemblyName>SotM2ChinesePrototype</AssemblyName><Version>0.1.54</Version>
+    <AssemblyName>SotM2ChinesePrototype</AssemblyName><Version>0.1.55</Version>
   </PropertyGroup>
   <PropertyGroup Condition="'$(PlayerRelease)' != 'true'">
     <DefineConstants>$(DefineConstants);SOTM_DIAGNOSTICS</DefineConstants>
   </PropertyGroup>
+  <ItemGroup Condition="'$(PlayerRelease)' != 'true'">
+    <EmbeddedResource Include="../probe/native-text-27076461.json" LogicalName="native-text-27076461.json" />
+  </ItemGroup>
   <ItemGroup>
     <Reference Include="$(SotM2InteropDir)/*.dll"><Private>false</Private></Reference>
     <Reference Include="$(BepInExReferenceDir)/*.dll" Exclude="$(BepInExReferenceDir)/dobby.dll"><Private>false</Private></Reference>

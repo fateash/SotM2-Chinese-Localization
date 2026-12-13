@@ -12,6 +12,22 @@ audit = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(audit)
 
 class CoverageAuditTests(unittest.TestCase):
+    def test_advanced_rule_variable_requires_a_bound_definition_and_an_amount(self):
+        row = dict(objectName='Advanced Label', cardId='AkashBhutaCharacter', inCardView=True,
+                   path='Card/Advanced Box/Expander/Advanced Label', source='X melee damage, where X is the maximum HP divided by 2.')
+        target = '造成X点近战伤害，X为生命值上限除以2。'
+        def residual(item, text):
+            return audit.translation_completeness(item, dict(reason='current-rule-match', target=text))['residualTokens']
+        self.assertEqual(residual(row, target), [])
+        self.assertEqual(residual(row | dict(source=target), target), [])
+        for changes in [dict(objectName='Button'), dict(cardId=''), dict(inCardView=False),
+                        dict(path='Other/Advanced Label'), dict(source='X damage')]:
+            self.assertEqual(residual(row | changes, target), ['X'])
+        self.assertEqual(residual(row, '造成X点近战伤害。'), ['X'])
+        self.assertEqual(residual(row, 'X为生命值上限。'), ['X'])
+        self.assertEqual(residual(row, target + ' damage'), ['damage'])
+        self.assertEqual(residual(row, target + ' X'), ['X'])
+
     def test_diagnostic_kit_version_retains_exact_plugin_identity_check(self):
         with tempfile.TemporaryDirectory() as d:
             path = Path(d) / 'diagnostic.zip'
@@ -29,6 +45,25 @@ class CoverageAuditTests(unittest.TestCase):
                 self.assertEqual(session['version'], '0.1.46-diag.1')
                 self.assertEqual(session['pluginVersion'], '0.1.46')
                 self.assertEqual('loaded-version-or-mode-unverified' in session['issues'], expected_issue)
+
+    def test_label_budgets_preserve_old_limits(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / 'evidence.zip'
+            for version, label, count, limited in [('3','Body Label',200,True),('4','Body Label',200,False),
+                    ('4','Flavor Text Label',511,False),('4','Flavor Text Label',512,True),('4','Hint Label',200,True),('5','Body Label',511,False),('5','Body Label',512,True),
+                    ('0.1.55-diag.1','Body Label',511,False),('0.1.55-diag.1','Body Label',512,True)]:
+                version = version if '-diag.' in version else '0.1.54-diag.'+version
+                plugin = version.split('-')[0]
+                manifest = dict(version=version, pluginVersion=plugin, buildId='27076461',
+                                sourceCommit='fixture',dllSha256='dll',probeSha256='probe')
+                row = dict(objectName=label,path='Fixture/'+label,cardId='',inCardView=False,
+                           inputSource='TextString',truncated=False,markerCandidate=False)
+                with zipfile.ZipFile(path,'w') as z:
+                    z.writestr('manifest.json',json.dumps(manifest))
+                    z.writestr('installed-hashes.json',json.dumps({'SotM2ChinesePrototype.dll':'dll','surface-probe.json':'probe'}))
+                    z.writestr('LogOutput.log',f'PROTOTYPE_LOADED {plugin} build=27076461 mode=Chinese\n'+
+                               ''.join('SURFACE_PROBE '+json.dumps(dict(row,source=str(i)))+'\n' for i in range(count)))
+                self.assertEqual(audit.intake([path])['sessions'][0]['captureLimitReached'],limited)
 
     def test_nemesis_component_evidence_is_optional_and_not_inferred(self):
         with tempfile.TemporaryDirectory() as d:

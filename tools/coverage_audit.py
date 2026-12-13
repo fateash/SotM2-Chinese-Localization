@@ -144,7 +144,11 @@ def intake(paths, existing=None):
         if not n:
             raise ValueError('No surface observations')
         session['observations'] = n
-        session['captureLimitReached'] = n >= 1200 or any(v >= 200 for v in counts.values())
+        # Older evidence must retain its original caps. New budgets only affect the two high-volume labels.
+        expanded = session['version'] in ('0.1.54-diag.4', '0.1.54-diag.5', '0.1.55-diag.1') and session['buildId'] == '27076461'
+        session['captureLimitReached'] = n >= (2000 if expanded else 1200) or any(
+            v >= (512 if expanded and key in ('Body Label', 'Flavor Text Label') else 200)
+            for key, v in counts.items())
         if session['captureLimitReached']:
             session['issues'].append('bounded-capture-limit-reached')
         # Even below the limit, excluded controls and unvisited scenes are unknown.
@@ -424,7 +428,13 @@ def translation_completeness(row, result):
             allowed.append(name)
             visible = visible.replace(name, '')
     # X must remain a defined rule variable in the same card body, not arbitrary English.
-    if row.get('objectName') in ('Body Label', 'Label') and row.get('cardId') and 'X为' in visible:
+    # Advanced text is a separate label. Require the card binding, the rule box,
+    # both the amount and the definition, and preserve the source's variable count.
+    advanced_x = (row.get('objectName') == 'Advanced Label' and row.get('inCardView') is True
+                  and row.get('path', '').endswith('/Advanced Box/Expander/Advanced Label')
+                  and 'X点' in visible and 'X为' in visible
+                  and visible.count('X') == row.get('source', '').count('X') == 2)
+    if (row.get('objectName') in ('Body Label', 'Label') or advanced_x) and row.get('cardId') and 'X为' in visible:
         allowed.append('X（正文明确给出定义）')
         visible = re.sub(r'(?<![A-Za-z])X(?![A-Za-z])', '', visible)
     tokens = sorted(set(re.findall(r'[A-Za-z]+(?:[-’\'][A-Za-z]+)*', visible)))

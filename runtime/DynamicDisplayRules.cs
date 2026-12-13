@@ -141,6 +141,7 @@ public sealed class DynamicDisplayRules {
   ["button.deal.amount"]=(1,""),
   ["hint.play"]=(0,""),["hint.power.drag"]=(0,""),["hint.power.click"]=(0,""),
   ["finish.damage"]=(1,""),["hint.attack.single"]=(3,"<nobr></nobr>"),
+  ["hint.attack.another"]=(3,"<nobr></nobr>"),
   ["hint.attack.multiple"]=(4,"<nobr></nobr>"),["hint.effect"]=(2,""),
   ["hint.draw-discard"]=(2,""),["button.draw"]=(0,""),["button.discard"]=(0,""),
   ["button.skip.play"]=(0,""),["button.skip.power"]=(0,""),
@@ -152,7 +153,7 @@ public sealed class DynamicDisplayRules {
   ["hint.hero.play"]=(0,""),
   ["hint.hero.power"]=(0,""),
   ["hint.ability"]=(0,""),
-  ["hint.summon"]=(0,""),
+  ["hint.summon"]=(0,""),["hint.summon.trash"]=(0,""),
   ["hint.hero.topdeck"]=(0,""),
   ["hint.trash.topdeck"]=(0,""),
   ["hint.discard.single"]=(0,""),
@@ -193,6 +194,8 @@ public sealed class DynamicDisplayRules {
   return new(m.Groups["action"].Value,number,unit,unit=="HP"?"hp-amount":unit.StartsWith("card",StringComparison.Ordinal)?"card-count":"target-count");
  }
  static readonly Regex Header=Rx(@"\A(?<prefix><b>[^<>\r\n]{1,200}:</b> )(?<body>.+)\z");
+ // A subsequent single target is distinct from the first target and from a remaining count.
+ static readonly Regex AnotherTarget=Rx(@"\AClick another target to deal it (?<wrap><nobr>)?(?<n>[0-9]{1,6}) (?<type>[a-z]{1,24})(?(wrap)</nobr>) damage\.\z");
  static readonly Regex Single=Rx(@"\AClick a target to deal it <nobr>(?<n>[0-9]{1,6}) (?<type>fire|melee|cold|energy|infernal|lightning|projectile|psychic|radiant|sonic|toxic)</nobr> damage\.\z");
  static readonly Regex Multiple=Rx(@"\AClick up to (?<count>[0-9]{1,6}) targets to deal them <nobr>(?<n>[0-9]{1,6}) (?<type>fire|melee|cold|energy|infernal|lightning|projectile|psychic|radiant|sonic|toxic)</nobr> damage\.\z");
  static readonly Regex Effect=Rx(@"\AClick a button on (?<card>[^<>\r\n]{1,200}) to choose an effect\.\z");
@@ -479,6 +482,7 @@ public sealed class DynamicDisplayRules {
    "Click a hero to discard a card."=>"hint.hero.discard",
    "Click a card in hand to put it under a card."=>"hint.hand.under",
    "Click a card in the deck to collect it."=>"hint.collect.deck",
+   "Click a card in the trash to summon it."=>"hint.summon.trash",
    "Click a card in the deck or in the trash to summon it."=>"hint.summon.deck.trash",
    "Click a target to prevent it from dealing damage."=>"hint.prevent.dealing",
    SurfaceProbeRules.PlayHint=>"hint.play", "Click a card to play it."=>"hint.play.click",
@@ -618,6 +622,9 @@ public sealed class DynamicDisplayRules {
    return Format("hint.attack.required",prefix,match.Groups["target"].Value,match.Groups["count"].Value,match.Groups["n"].Value,requiredType);
   match=UnspecifiedOrder.Match(body);
   if(match.Success && DamageNames.TryGetValue(match.Groups["type"].Value,out var orderType))return Format("hint.attack.order.unspecified",prefix,orderType);
+  match=AnotherTarget.Match(body);
+  if(match.Success && DamageNames.TryGetValue(match.Groups["type"].Value,out var anotherType))
+   return Format("hint.attack.another",prefix,match.Groups["n"].Value,anotherType);
   match=Single.Match(body);
   if(match.Success)return Format("hint.attack.single",prefix,match.Groups["n"].Value,(match.Groups["modifier"].Value switch {"fixed "=>"固定","irreducible "=>"不可削减的",_=>""})+DamageNames[match.Groups["type"].Value]);
   match=Multiple.Match(body);

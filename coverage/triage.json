@@ -4215,6 +4215,14 @@
         "status": "implemented-pending-live-test",
         "evidence": "SotM2-Startup-Evidence-20261203-194316-bd6897.zip"
       }
+    },
+    {
+      "id": "da29dd9167747aed14833a85",
+      "reviewedReason": "unresolved-full-string",
+      "disposition": "pending-diagnosis",
+      "reason": "快子手牌合并动画临时对象两次出现 Body Label 占位文本，正常手牌对象存在正确的中文正文。无实机画面，暂未确认肉眼可见。",
+      "owner": "本地化维护者",
+      "nextAction": "自然复现抽取同名突触阻断时，查看手牌合并动画是否闪现英文占位符。若可见，核对动画副本的初始化和可见性，不全局翻译组件名。"
     }
   ]
 }

@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "reviewedFiles": {
-    "runtime/DynamicDisplayRules.cs": "d8fe26cd4aa2d2c46c6a075c5f7e9a1586a9b19700b6e78ea1bad5adf1e6f882",
+    "runtime/DynamicDisplayRules.cs": "e516cb9558762729a580f054867abd6906ad8a9ae1c09b5a4aa84391864c5674",
     "runtime/SurfaceProbeRules.cs": "bb83824602daaf41c2fabe0cae03faf8505f5b757409be27f18be5cd5754234d",
-    "runtime/SurfaceProbe.cs": "d4058f6f25ea363aeeeb93b0b5d8827893a3f372c8ec07d7c6129fada85b7ad0",
-    "runtime/Plugin.cs": "41f659aef4370fa69f8147fd568d5c853ffaeeee8affdcad61b5a990ed64de88",
+    "runtime/SurfaceProbe.cs": "4d7c17f1bc2ad35ad39446121b19ce66b3601bf1e7fcd699d581ad8fb1536a38",
+    "runtime/Plugin.cs": "5cee721404031813c3c710e942ced238f6c8187a3d3e43021b5fcf1a0b064fc2",
     "runtime/DisplayRules.cs": "a2d9ce20b06781608cdd07b35eb364c7ea930f0d5934a7e8a124655d253ca6a4",
-    "probe/dynamic-pilot.json": "1f8807875587c6f50863b49a88a4c33d3eeba83a99682b69688c5a6c9e2dcfb4",
+    "probe/dynamic-pilot.json": "6a54c668d9387bfca0376bb38b46d490dcc8734c40dae420ee381d2d3e739d36",
     "runtime/RenderedDisplayRules.cs": "758865009a44fe358f0735f38eaf699a3d1c4f835bf41ebe3e65d5824e8346e3",
     "runtime/EnvironmentTitleFont.cs": "6a83ff32aba9e014a85fa58f243e6872570fb907ec0132828e173da48fe78796",
     "runtime/VillainLogoRules.cs": "a60a35f1dc9ad9d6a77218c0a12b1e5433a3c6ace8377744a70fd4c0f6fb5dee",
@@ -138,7 +138,9 @@
         "hint.hero.discard.hand",
         "hint.attack.remaining.upto",
         "hint.attack.remaining.upto.dual",
-        "hint.attack.remaining.upto.triple"
+        "hint.attack.remaining.upto.triple",
+        "hint.summon.trash",
+        "hint.attack.another"
       ],
       "contexts": [
         {
@@ -8334,6 +8336,920 @@
             "cardId": "",
             "inCardView": false,
             "source": "<b>Throwing Knives:</b> Click up to 2 more targets to deal them <nobr>1 projectile</nobr> damage.",
+            "expected": null
+          }
+        },
+        {
+          "id": "summon-zone-named",
+          "status": "offline-covered",
+          "view": "observed-control",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "完整召唤提示按牌区区分。只匹配提示栏完整指令，实机显示另行确认。",
+          "case": {
+            "objectName": "Hint Label",
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "cardId": "",
+            "source": "<b>Instrumental Conjuration:</b> Click a card in the trash to summon it.",
+            "inCardView": false,
+            "expected": "<b>乐器召唤:</b> 点击弃牌堆中的一张牌以将其召唤。",
+            "observationId": "9bbb96208776d731bd91b133"
+          }
+        },
+        {
+          "id": "summon-zone-unnamed",
+          "status": "offline-covered",
+          "view": "synthetic",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "完整召唤提示按牌区区分。只匹配提示栏完整指令，实机显示另行确认。",
+          "case": {
+            "objectName": "Hint Label",
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "cardId": "",
+            "source": "Click a card in the trash to summon it.",
+            "inCardView": false,
+            "expected": "点击弃牌堆中的一张牌以将其召唤。"
+          }
+        },
+        {
+          "id": "summon-zone-other-card",
+          "status": "offline-covered",
+          "view": "synthetic",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "完整召唤提示按牌区区分。只匹配提示栏完整指令，实机显示另行确认。",
+          "case": {
+            "objectName": "Hint Label",
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "cardId": "",
+            "source": "<b>By Flame Reformed!:</b> Click a card in the trash to summon it.",
+            "inCardView": false,
+            "expected": "<b>烈火重铸！:</b> 点击弃牌堆中的一张牌以将其召唤。"
+          }
+        },
+        {
+          "id": "summon-zone-deck",
+          "status": "offline-covered",
+          "view": "synthetic",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "完整召唤提示按牌区区分。只匹配提示栏完整指令，实机显示另行确认。",
+          "case": {
+            "objectName": "Hint Label",
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "cardId": "",
+            "source": "<b>Instrumental Conjuration:</b> Click a card in the deck to summon it.",
+            "inCardView": false,
+            "expected": "<b>乐器召唤:</b> 点击牌库中的一张牌以将其召唤。"
+          }
+        },
+        {
+          "id": "summon-zone-either",
+          "status": "offline-covered",
+          "view": "synthetic",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "完整召唤提示按牌区区分。只匹配提示栏完整指令，实机显示另行确认。",
+          "case": {
+            "objectName": "Hint Label",
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "cardId": "",
+            "source": "<b>Instrumental Conjuration:</b> Click a card in the deck or in the trash to summon it.",
+            "inCardView": false,
+            "expected": "<b>乐器召唤:</b> 点击牌库或弃牌堆中的一张牌以将其召唤。"
+          }
+        },
+        {
+          "id": "summon-zone-unrelated",
+          "status": "excluded",
+          "view": "synthetic",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "完整召唤提示按牌区区分。只匹配提示栏完整指令，实机显示另行确认。",
+          "case": {
+            "objectName": "Hint Label",
+            "path": "Other/Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "cardId": "",
+            "source": "<b>Instrumental Conjuration:</b> Click a card in the trash to summon it.",
+            "inCardView": false,
+            "expected": null
+          }
+        },
+        {
+          "id": "summon-zone-extended",
+          "status": "excluded",
+          "view": "synthetic",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "完整召唤提示按牌区区分。只匹配提示栏完整指令，实机显示另行确认。",
+          "case": {
+            "objectName": "Hint Label",
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "cardId": "",
+            "source": "<b>Instrumental Conjuration:</b> Click a card in the trash to summon it. Then draw.",
+            "inCardView": false,
+            "expected": null
+          }
+        },
+        {
+          "id": "summon-zone-negated",
+          "status": "excluded",
+          "view": "synthetic",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "完整召唤提示按牌区区分。只匹配提示栏完整指令，实机显示另行确认。",
+          "case": {
+            "objectName": "Hint Label",
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "cardId": "",
+            "source": "Click a card in the trash not to summon it.",
+            "inCardView": false,
+            "expected": null
+          }
+        },
+        {
+          "id": "summon-zone-unknown",
+          "status": "excluded",
+          "view": "synthetic",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "完整召唤提示按牌区区分。只匹配提示栏完整指令，实机显示另行确认。",
+          "case": {
+            "objectName": "Hint Label",
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "cardId": "",
+            "source": "Click a card in the vault to summon it.",
+            "inCardView": false,
+            "expected": null
+          }
+        },
+        {
+          "id": "attack-another-chain",
+          "status": "offline-covered",
+          "view": "observed-control",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "单数追加目标保留“另一个”的限制和伤害参数，限定完整 HUD 提示。",
+          "case": {
+            "objectName": "Hint Label",
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "cardId": "",
+            "source": "<b>Chain Lightning:</b> Click another target to deal it <nobr>3 lightning</nobr> damage.",
+            "inCardView": false,
+            "expected": "<b>连锁闪电:</b> 点击另一个目标，对其造成<nobr>3点闪电伤害</nobr>。",
+            "observationId": "5fd10b1a8dc8301e889b98ee"
+          }
+        },
+        {
+          "id": "attack-another-plain",
+          "status": "offline-covered",
+          "view": "synthetic",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "单数追加目标保留“另一个”的限制和伤害参数，限定完整 HUD 提示。",
+          "case": {
+            "objectName": "Hint Label",
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "cardId": "",
+            "source": "Click another target to deal it 3 lightning damage.",
+            "inCardView": false,
+            "expected": "点击另一个目标，对其造成<nobr>3点闪电伤害</nobr>。"
+          }
+        },
+        {
+          "id": "attack-another-first",
+          "status": "offline-covered",
+          "view": "synthetic",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "单数追加目标保留“另一个”的限制和伤害参数，限定完整 HUD 提示。",
+          "case": {
+            "objectName": "Hint Label",
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "cardId": "",
+            "source": "<b>Chain Lightning:</b> Click a target to deal it <nobr>3 lightning</nobr> damage.",
+            "inCardView": false,
+            "expected": "<b>连锁闪电:</b> 点击一个目标，对其造成<nobr>3点闪电伤害</nobr>。"
+          }
+        },
+        {
+          "id": "attack-another-multiple",
+          "status": "offline-covered",
+          "view": "synthetic",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "单数追加目标保留“另一个”的限制和伤害参数，限定完整 HUD 提示。",
+          "case": {
+            "objectName": "Hint Label",
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "cardId": "",
+            "source": "Click up to 2 more targets to deal them <nobr>1 fire</nobr> damage.",
+            "inCardView": false,
+            "expected": "再点击至多2个目标，对其各造成<nobr>1点火焰伤害</nobr>。"
+          }
+        },
+        {
+          "id": "attack-another-fire1",
+          "status": "offline-covered",
+          "view": "synthetic",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "单数追加目标保留“另一个”的限制和伤害参数，限定完整 HUD 提示。",
+          "case": {
+            "objectName": "Hint Label",
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "cardId": "",
+            "source": "Click another target to deal it <nobr>1 fire</nobr> damage.",
+            "inCardView": false,
+            "expected": "点击另一个目标，对其造成<nobr>1点火焰伤害</nobr>。"
+          }
+        },
+        {
+          "id": "attack-another-fire12",
+          "status": "offline-covered",
+          "view": "synthetic",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "单数追加目标保留“另一个”的限制和伤害参数，限定完整 HUD 提示。",
+          "case": {
+            "objectName": "Hint Label",
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "cardId": "",
+            "source": "<b>Ra:</b> Click another target to deal it <nobr>12 fire</nobr> damage.",
+            "inCardView": false,
+            "expected": "<b>拉神:</b> 点击另一个目标，对其造成<nobr>12点火焰伤害</nobr>。"
+          }
+        },
+        {
+          "id": "attack-another-fire999999",
+          "status": "offline-covered",
+          "view": "synthetic",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "单数追加目标保留“另一个”的限制和伤害参数，限定完整 HUD 提示。",
+          "case": {
+            "objectName": "Hint Label",
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "cardId": "",
+            "source": "<b>Tempest:</b> Click another target to deal it <nobr>999999 fire</nobr> damage.",
+            "inCardView": false,
+            "expected": "<b>风暴:</b> 点击另一个目标，对其造成<nobr>999999点火焰伤害</nobr>。"
+          }
+        },
+        {
+          "id": "attack-another-melee1",
+          "status": "offline-covered",
+          "view": "synthetic",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "单数追加目标保留“另一个”的限制和伤害参数，限定完整 HUD 提示。",
+          "case": {
+            "objectName": "Hint Label",
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "cardId": "",
+            "source": "Click another target to deal it <nobr>1 melee</nobr> damage.",
+            "inCardView": false,
+            "expected": "点击另一个目标，对其造成<nobr>1点近战伤害</nobr>。"
+          }
+        },
+        {
+          "id": "attack-another-melee12",
+          "status": "offline-covered",
+          "view": "synthetic",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "单数追加目标保留“另一个”的限制和伤害参数，限定完整 HUD 提示。",
+          "case": {
+            "objectName": "Hint Label",
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "cardId": "",
+            "source": "<b>Ra:</b> Click another target to deal it <nobr>12 melee</nobr> damage.",
+            "inCardView": false,
+            "expected": "<b>拉神:</b> 点击另一个目标，对其造成<nobr>12点近战伤害</nobr>。"
+          }
+        },
+        {
+          "id": "attack-another-melee999999",
+          "status": "offline-covered",
+          "view": "synthetic",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "单数追加目标保留“另一个”的限制和伤害参数，限定完整 HUD 提示。",
+          "case": {
+            "objectName": "Hint Label",
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "cardId": "",
+            "source": "<b>Tempest:</b> Click another target to deal it <nobr>999999 melee</nobr> damage.",
+            "inCardView": false,
+            "expected": "<b>风暴:</b> 点击另一个目标，对其造成<nobr>999999点近战伤害</nobr>。"
+          }
+        },
+        {
+          "id": "attack-another-cold1",
+          "status": "offline-covered",
+          "view": "synthetic",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "单数追加目标保留“另一个”的限制和伤害参数，限定完整 HUD 提示。",
+          "case": {
+            "objectName": "Hint Label",
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "cardId": "",
+            "source": "Click another target to deal it <nobr>1 cold</nobr> damage.",
+            "inCardView": false,
+            "expected": "点击另一个目标，对其造成<nobr>1点寒冷伤害</nobr>。"
+          }
+        },
+        {
+          "id": "attack-another-cold12",
+          "status": "offline-covered",
+          "view": "synthetic",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "单数追加目标保留“另一个”的限制和伤害参数，限定完整 HUD 提示。",
+          "case": {
+            "objectName": "Hint Label",
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "cardId": "",
+            "source": "<b>Ra:</b> Click another target to deal it <nobr>12 cold</nobr> damage.",
+            "inCardView": false,
+            "expected": "<b>拉神:</b> 点击另一个目标，对其造成<nobr>12点寒冷伤害</nobr>。"
+          }
+        },
+        {
+          "id": "attack-another-cold999999",
+          "status": "offline-covered",
+          "view": "synthetic",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "单数追加目标保留“另一个”的限制和伤害参数，限定完整 HUD 提示。",
+          "case": {
+            "objectName": "Hint Label",
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "cardId": "",
+            "source": "<b>Tempest:</b> Click another target to deal it <nobr>999999 cold</nobr> damage.",
+            "inCardView": false,
+            "expected": "<b>风暴:</b> 点击另一个目标，对其造成<nobr>999999点寒冷伤害</nobr>。"
+          }
+        },
+        {
+          "id": "attack-another-energy1",
+          "status": "offline-covered",
+          "view": "synthetic",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "单数追加目标保留“另一个”的限制和伤害参数，限定完整 HUD 提示。",
+          "case": {
+            "objectName": "Hint Label",
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "cardId": "",
+            "source": "Click another target to deal it <nobr>1 energy</nobr> damage.",
+            "inCardView": false,
+            "expected": "点击另一个目标，对其造成<nobr>1点能量伤害</nobr>。"
+          }
+        },
+        {
+          "id": "attack-another-energy12",
+          "status": "offline-covered",
+          "view": "synthetic",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "单数追加目标保留“另一个”的限制和伤害参数，限定完整 HUD 提示。",
+          "case": {
+            "objectName": "Hint Label",
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "cardId": "",
+            "source": "<b>Ra:</b> Click another target to deal it <nobr>12 energy</nobr> damage.",
+            "inCardView": false,
+            "expected": "<b>拉神:</b> 点击另一个目标，对其造成<nobr>12点能量伤害</nobr>。"
+          }
+        },
+        {
+          "id": "attack-another-energy999999",
+          "status": "offline-covered",
+          "view": "synthetic",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "单数追加目标保留“另一个”的限制和伤害参数，限定完整 HUD 提示。",
+          "case": {
+            "objectName": "Hint Label",
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "cardId": "",
+            "source": "<b>Tempest:</b> Click another target to deal it <nobr>999999 energy</nobr> damage.",
+            "inCardView": false,
+            "expected": "<b>风暴:</b> 点击另一个目标，对其造成<nobr>999999点能量伤害</nobr>。"
+          }
+        },
+        {
+          "id": "attack-another-infernal1",
+          "status": "offline-covered",
+          "view": "synthetic",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "单数追加目标保留“另一个”的限制和伤害参数，限定完整 HUD 提示。",
+          "case": {
+            "objectName": "Hint Label",
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "cardId": "",
+            "source": "Click another target to deal it <nobr>1 infernal</nobr> damage.",
+            "inCardView": false,
+            "expected": "点击另一个目标，对其造成<nobr>1点邪能伤害</nobr>。"
+          }
+        },
+        {
+          "id": "attack-another-infernal12",
+          "status": "offline-covered",
+          "view": "synthetic",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "单数追加目标保留“另一个”的限制和伤害参数，限定完整 HUD 提示。",
+          "case": {
+            "objectName": "Hint Label",
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "cardId": "",
+            "source": "<b>Ra:</b> Click another target to deal it <nobr>12 infernal</nobr> damage.",
+            "inCardView": false,
+            "expected": "<b>拉神:</b> 点击另一个目标，对其造成<nobr>12点邪能伤害</nobr>。"
+          }
+        },
+        {
+          "id": "attack-another-infernal999999",
+          "status": "offline-covered",
+          "view": "synthetic",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "单数追加目标保留“另一个”的限制和伤害参数，限定完整 HUD 提示。",
+          "case": {
+            "objectName": "Hint Label",
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "cardId": "",
+            "source": "<b>Tempest:</b> Click another target to deal it <nobr>999999 infernal</nobr> damage.",
+            "inCardView": false,
+            "expected": "<b>风暴:</b> 点击另一个目标，对其造成<nobr>999999点邪能伤害</nobr>。"
+          }
+        },
+        {
+          "id": "attack-another-lightning1",
+          "status": "offline-covered",
+          "view": "synthetic",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "单数追加目标保留“另一个”的限制和伤害参数，限定完整 HUD 提示。",
+          "case": {
+            "objectName": "Hint Label",
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "cardId": "",
+            "source": "Click another target to deal it <nobr>1 lightning</nobr> damage.",
+            "inCardView": false,
+            "expected": "点击另一个目标，对其造成<nobr>1点闪电伤害</nobr>。"
+          }
+        },
+        {
+          "id": "attack-another-lightning12",
+          "status": "offline-covered",
+          "view": "synthetic",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "单数追加目标保留“另一个”的限制和伤害参数，限定完整 HUD 提示。",
+          "case": {
+            "objectName": "Hint Label",
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "cardId": "",
+            "source": "<b>Ra:</b> Click another target to deal it <nobr>12 lightning</nobr> damage.",
+            "inCardView": false,
+            "expected": "<b>拉神:</b> 点击另一个目标，对其造成<nobr>12点闪电伤害</nobr>。"
+          }
+        },
+        {
+          "id": "attack-another-lightning999999",
+          "status": "offline-covered",
+          "view": "synthetic",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "单数追加目标保留“另一个”的限制和伤害参数，限定完整 HUD 提示。",
+          "case": {
+            "objectName": "Hint Label",
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "cardId": "",
+            "source": "<b>Tempest:</b> Click another target to deal it <nobr>999999 lightning</nobr> damage.",
+            "inCardView": false,
+            "expected": "<b>风暴:</b> 点击另一个目标，对其造成<nobr>999999点闪电伤害</nobr>。"
+          }
+        },
+        {
+          "id": "attack-another-projectile1",
+          "status": "offline-covered",
+          "view": "synthetic",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "单数追加目标保留“另一个”的限制和伤害参数，限定完整 HUD 提示。",
+          "case": {
+            "objectName": "Hint Label",
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "cardId": "",
+            "source": "Click another target to deal it <nobr>1 projectile</nobr> damage.",
+            "inCardView": false,
+            "expected": "点击另一个目标，对其造成<nobr>1点投射伤害</nobr>。"
+          }
+        },
+        {
+          "id": "attack-another-projectile12",
+          "status": "offline-covered",
+          "view": "synthetic",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "单数追加目标保留“另一个”的限制和伤害参数，限定完整 HUD 提示。",
+          "case": {
+            "objectName": "Hint Label",
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "cardId": "",
+            "source": "<b>Ra:</b> Click another target to deal it <nobr>12 projectile</nobr> damage.",
+            "inCardView": false,
+            "expected": "<b>拉神:</b> 点击另一个目标，对其造成<nobr>12点投射伤害</nobr>。"
+          }
+        },
+        {
+          "id": "attack-another-projectile999999",
+          "status": "offline-covered",
+          "view": "synthetic",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "单数追加目标保留“另一个”的限制和伤害参数，限定完整 HUD 提示。",
+          "case": {
+            "objectName": "Hint Label",
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "cardId": "",
+            "source": "<b>Tempest:</b> Click another target to deal it <nobr>999999 projectile</nobr> damage.",
+            "inCardView": false,
+            "expected": "<b>风暴:</b> 点击另一个目标，对其造成<nobr>999999点投射伤害</nobr>。"
+          }
+        },
+        {
+          "id": "attack-another-psychic1",
+          "status": "offline-covered",
+          "view": "synthetic",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "单数追加目标保留“另一个”的限制和伤害参数，限定完整 HUD 提示。",
+          "case": {
+            "objectName": "Hint Label",
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "cardId": "",
+            "source": "Click another target to deal it <nobr>1 psychic</nobr> damage.",
+            "inCardView": false,
+            "expected": "点击另一个目标，对其造成<nobr>1点精神伤害</nobr>。"
+          }
+        },
+        {
+          "id": "attack-another-psychic12",
+          "status": "offline-covered",
+          "view": "synthetic",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "单数追加目标保留“另一个”的限制和伤害参数，限定完整 HUD 提示。",
+          "case": {
+            "objectName": "Hint Label",
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "cardId": "",
+            "source": "<b>Ra:</b> Click another target to deal it <nobr>12 psychic</nobr> damage.",
+            "inCardView": false,
+            "expected": "<b>拉神:</b> 点击另一个目标，对其造成<nobr>12点精神伤害</nobr>。"
+          }
+        },
+        {
+          "id": "attack-another-psychic999999",
+          "status": "offline-covered",
+          "view": "synthetic",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "单数追加目标保留“另一个”的限制和伤害参数，限定完整 HUD 提示。",
+          "case": {
+            "objectName": "Hint Label",
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "cardId": "",
+            "source": "<b>Tempest:</b> Click another target to deal it <nobr>999999 psychic</nobr> damage.",
+            "inCardView": false,
+            "expected": "<b>风暴:</b> 点击另一个目标，对其造成<nobr>999999点精神伤害</nobr>。"
+          }
+        },
+        {
+          "id": "attack-another-radiant1",
+          "status": "offline-covered",
+          "view": "synthetic",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "单数追加目标保留“另一个”的限制和伤害参数，限定完整 HUD 提示。",
+          "case": {
+            "objectName": "Hint Label",
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "cardId": "",
+            "source": "Click another target to deal it <nobr>1 radiant</nobr> damage.",
+            "inCardView": false,
+            "expected": "点击另一个目标，对其造成<nobr>1点光耀伤害</nobr>。"
+          }
+        },
+        {
+          "id": "attack-another-radiant12",
+          "status": "offline-covered",
+          "view": "synthetic",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "单数追加目标保留“另一个”的限制和伤害参数，限定完整 HUD 提示。",
+          "case": {
+            "objectName": "Hint Label",
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "cardId": "",
+            "source": "<b>Ra:</b> Click another target to deal it <nobr>12 radiant</nobr> damage.",
+            "inCardView": false,
+            "expected": "<b>拉神:</b> 点击另一个目标，对其造成<nobr>12点光耀伤害</nobr>。"
+          }
+        },
+        {
+          "id": "attack-another-radiant999999",
+          "status": "offline-covered",
+          "view": "synthetic",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "单数追加目标保留“另一个”的限制和伤害参数，限定完整 HUD 提示。",
+          "case": {
+            "objectName": "Hint Label",
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "cardId": "",
+            "source": "<b>Tempest:</b> Click another target to deal it <nobr>999999 radiant</nobr> damage.",
+            "inCardView": false,
+            "expected": "<b>风暴:</b> 点击另一个目标，对其造成<nobr>999999点光耀伤害</nobr>。"
+          }
+        },
+        {
+          "id": "attack-another-sonic1",
+          "status": "offline-covered",
+          "view": "synthetic",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "单数追加目标保留“另一个”的限制和伤害参数，限定完整 HUD 提示。",
+          "case": {
+            "objectName": "Hint Label",
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "cardId": "",
+            "source": "Click another target to deal it <nobr>1 sonic</nobr> damage.",
+            "inCardView": false,
+            "expected": "点击另一个目标，对其造成<nobr>1点音波伤害</nobr>。"
+          }
+        },
+        {
+          "id": "attack-another-sonic12",
+          "status": "offline-covered",
+          "view": "synthetic",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "单数追加目标保留“另一个”的限制和伤害参数，限定完整 HUD 提示。",
+          "case": {
+            "objectName": "Hint Label",
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "cardId": "",
+            "source": "<b>Ra:</b> Click another target to deal it <nobr>12 sonic</nobr> damage.",
+            "inCardView": false,
+            "expected": "<b>拉神:</b> 点击另一个目标，对其造成<nobr>12点音波伤害</nobr>。"
+          }
+        },
+        {
+          "id": "attack-another-sonic999999",
+          "status": "offline-covered",
+          "view": "synthetic",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "单数追加目标保留“另一个”的限制和伤害参数，限定完整 HUD 提示。",
+          "case": {
+            "objectName": "Hint Label",
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "cardId": "",
+            "source": "<b>Tempest:</b> Click another target to deal it <nobr>999999 sonic</nobr> damage.",
+            "inCardView": false,
+            "expected": "<b>风暴:</b> 点击另一个目标，对其造成<nobr>999999点音波伤害</nobr>。"
+          }
+        },
+        {
+          "id": "attack-another-toxic1",
+          "status": "offline-covered",
+          "view": "synthetic",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "单数追加目标保留“另一个”的限制和伤害参数，限定完整 HUD 提示。",
+          "case": {
+            "objectName": "Hint Label",
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "cardId": "",
+            "source": "Click another target to deal it <nobr>1 toxic</nobr> damage.",
+            "inCardView": false,
+            "expected": "点击另一个目标，对其造成<nobr>1点毒素伤害</nobr>。"
+          }
+        },
+        {
+          "id": "attack-another-toxic12",
+          "status": "offline-covered",
+          "view": "synthetic",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "单数追加目标保留“另一个”的限制和伤害参数，限定完整 HUD 提示。",
+          "case": {
+            "objectName": "Hint Label",
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "cardId": "",
+            "source": "<b>Ra:</b> Click another target to deal it <nobr>12 toxic</nobr> damage.",
+            "inCardView": false,
+            "expected": "<b>拉神:</b> 点击另一个目标，对其造成<nobr>12点毒素伤害</nobr>。"
+          }
+        },
+        {
+          "id": "attack-another-toxic999999",
+          "status": "offline-covered",
+          "view": "synthetic",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "单数追加目标保留“另一个”的限制和伤害参数，限定完整 HUD 提示。",
+          "case": {
+            "objectName": "Hint Label",
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "cardId": "",
+            "source": "<b>Tempest:</b> Click another target to deal it <nobr>999999 toxic</nobr> damage.",
+            "inCardView": false,
+            "expected": "<b>风暴:</b> 点击另一个目标，对其造成<nobr>999999点毒素伤害</nobr>。"
+          }
+        },
+        {
+          "id": "attack-another-negative",
+          "status": "excluded",
+          "view": "synthetic",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "单数追加目标保留“另一个”的限制和伤害参数，限定完整 HUD 提示。",
+          "case": {
+            "objectName": "Hint Label",
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "cardId": "",
+            "source": "<b>Chain Lightning:</b> Click another target to deal it <nobr>-3 lightning</nobr> damage.",
+            "inCardView": false,
+            "expected": null
+          }
+        },
+        {
+          "id": "attack-another-overflow",
+          "status": "excluded",
+          "view": "synthetic",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "单数追加目标保留“另一个”的限制和伤害参数，限定完整 HUD 提示。",
+          "case": {
+            "objectName": "Hint Label",
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "cardId": "",
+            "source": "<b>Chain Lightning:</b> Click another target to deal it <nobr>1000000 lightning</nobr> damage.",
+            "inCardView": false,
+            "expected": null
+          }
+        },
+        {
+          "id": "attack-another-pronoun",
+          "status": "excluded",
+          "view": "synthetic",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "单数追加目标保留“另一个”的限制和伤害参数，限定完整 HUD 提示。",
+          "case": {
+            "objectName": "Hint Label",
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "cardId": "",
+            "source": "<b>Chain Lightning:</b> Click another target to deal them <nobr>3 lightning</nobr> damage.",
+            "inCardView": false,
+            "expected": null
+          }
+        },
+        {
+          "id": "attack-another-unknown",
+          "status": "excluded",
+          "view": "synthetic",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "单数追加目标保留“另一个”的限制和伤害参数，限定完整 HUD 提示。",
+          "case": {
+            "objectName": "Hint Label",
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "cardId": "",
+            "source": "<b>Chain Lightning:</b> Click another target to deal it <nobr>3 unknown</nobr> damage.",
+            "inCardView": false,
+            "expected": null
+          }
+        },
+        {
+          "id": "attack-another-plural",
+          "status": "excluded",
+          "view": "synthetic",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "单数追加目标保留“另一个”的限制和伤害参数，限定完整 HUD 提示。",
+          "case": {
+            "objectName": "Hint Label",
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "cardId": "",
+            "source": "<b>Chain Lightning:</b> Click another targets to deal it <nobr>3 lightning</nobr> damage.",
+            "inCardView": false,
+            "expected": null
+          }
+        },
+        {
+          "id": "attack-another-open",
+          "status": "excluded",
+          "view": "synthetic",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "单数追加目标保留“另一个”的限制和伤害参数，限定完整 HUD 提示。",
+          "case": {
+            "objectName": "Hint Label",
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "cardId": "",
+            "source": "<b>Chain Lightning:</b> Click another target to deal it <nobr>3 lightning damage.",
+            "inCardView": false,
+            "expected": null
+          }
+        },
+        {
+          "id": "attack-another-close",
+          "status": "excluded",
+          "view": "synthetic",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "单数追加目标保留“另一个”的限制和伤害参数，限定完整 HUD 提示。",
+          "case": {
+            "objectName": "Hint Label",
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "cardId": "",
+            "source": "<b>Chain Lightning:</b> Click another target to deal it 3 lightning</nobr> damage.",
+            "inCardView": false,
+            "expected": null
+          }
+        },
+        {
+          "id": "attack-another-tail",
+          "status": "excluded",
+          "view": "synthetic",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "单数追加目标保留“另一个”的限制和伤害参数，限定完整 HUD 提示。",
+          "case": {
+            "objectName": "Hint Label",
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "cardId": "",
+            "source": "<b>Chain Lightning:</b> Click another target to deal it <nobr>3 lightning</nobr> damage. Draw a card.",
+            "inCardView": false,
+            "expected": null
+          }
+        },
+        {
+          "id": "attack-another-negation",
+          "status": "excluded",
+          "view": "synthetic",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "单数追加目标保留“另一个”的限制和伤害参数，限定完整 HUD 提示。",
+          "case": {
+            "objectName": "Hint Label",
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "cardId": "",
+            "source": "<b>Chain Lightning:</b> Do not click another target to deal it <nobr>3 lightning</nobr> damage.",
+            "inCardView": false,
+            "expected": null
+          }
+        },
+        {
+          "id": "attack-another-wrong-verb",
+          "status": "excluded",
+          "view": "synthetic",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "单数追加目标保留“另一个”的限制和伤害参数，限定完整 HUD 提示。",
+          "case": {
+            "objectName": "Hint Label",
+            "path": "Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "cardId": "",
+            "source": "<b>Chain Lightning:</b> Click another target to prevent it <nobr>3 lightning</nobr> damage.",
+            "inCardView": false,
+            "expected": null
+          }
+        },
+        {
+          "id": "attack-another-role",
+          "status": "excluded",
+          "view": "synthetic",
+          "heroState": "not-applicable",
+          "layout": "shared",
+          "reason": "单数追加目标保留“另一个”的限制和伤害参数，限定完整 HUD 提示。",
+          "case": {
+            "objectName": "Hint Label",
+            "path": "Other/Canvas/HUD Panel/Hint Panel/Hint Box/Hint Label",
+            "cardId": "",
+            "source": "<b>Chain Lightning:</b> Click another target to deal it <nobr>3 lightning</nobr> damage.",
+            "inCardView": false,
             "expected": null
           }
         }
